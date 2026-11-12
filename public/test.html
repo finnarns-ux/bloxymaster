@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bloxy Online (Test)</title>
+<style>:root{--bg:#0b111e;--p:#111b33;--t:#eaf0ff;--m:#8fa0c4;--o:#ff9100;--g:#2fe08c;--r:#ff4d6d}body{margin:0;background:var(--bg);color:var(--t);font:14px system-ui,sans-serif;display:grid;grid-template-columns:1fr 280px;height:100vh}main{padding:16px;overflow:auto}aside{border-left:1px solid #25365d;display:flex;flex-direction:column}#log{flex:1;overflow:auto;padding:10px}input,select,button{background:#16213f;color:var(--t);border:1px solid #2b3a5f;border-radius:9px;padding:9px;font:inherit}button{cursor:pointer;font-weight:800}.go{background:var(--o);border-color:var(--o);color:#1a0d00}.row{display:flex;gap:8px;align-items:center;background:var(--p);border:1px solid #25365d;border-radius:10px;padding:10px;margin:6px 0}.row b{flex:1}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.win{color:var(--g)}.loss{color:var(--r)}@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:1fr 220px}aside{border:0;border-top:1px solid #25365d}}</style></head><body>
+<main><h2>Bloxy Online <small style="color:var(--m)">practice Gems only</small></h2><div id="st" style="color:var(--m)">Connecting…</div>
+<div class="bar"><input id="nm" placeholder="Username" maxlength="16"><button class="go" onclick="login()">Play</button></div>
+<div class="bar"><select id="g" onchange="ui()"><option value="coin">Coinflip</option><option value="dice">Dice</option></select><select id="sd"><option>Rot</option><option>Blau</option></select><span id="cl" style="display:none"><label><input type="checkbox" value="Rot">Rot</label> <label><input type="checkbox" value="Blau">Blau</label> <label><input type="checkbox" value="Grün">Grün</label> <label><input type="checkbox" value="Gelb">Gelb</label> <label><input type="checkbox" value="Orange">Orange</label> <label><input type="checkbox" value="Violett">Violett</label></span><input id="bet" value="5M" size="8"><button class="go" onclick="create()">Create room</button></div>
+<div id="res"></div><div id="rooms"></div></main>
+<aside><div id="log"></div><div style="display:flex;gap:6px;padding:8px"><input id="cm" style="flex:1" maxlength="120" placeholder="Send a message..."><button onclick="chat()">➤</button></div></aside>
+<script>
+let ws,me='',bal=0;const $=s=>document.querySelector(s),amt=t=>{t=String(t).toLowerCase().replace(/[\s,_]/g,'');let m=t.match(/^(\d*\.?\d+)([kmbt]?)$/);return m?Math.round(parseFloat(m[1])*{'':1,k:1e3,m:1e6,b:1e9,t:1e12}[m[2]]):NaN},fm=v=>v>=1e9?+(v/1e9).toFixed(2)+'B':v>=1e6?+(v/1e6).toFixed(2)+'M':v;
+const send=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
+function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);ws.onopen=()=>{$('#st').textContent='Connected';const n=localStorage.bloxyName;if(n){$('#nm').value=n;login()}};ws.onclose=()=>{$('#st').textContent='Disconnected – retrying…';setTimeout(connect,2000)};ws.onmessage=e=>on(JSON.parse(e.data))}
+function login(){const n=$('#nm').value.trim();send({t:'login',name:n,token:localStorage['bloxyTok_'+n]})}
+function on(m){
+ if(m.t==='hello'){me=m.name;bal=m.bal;localStorage.bloxyName=me;if(m.token)localStorage['bloxyTok_'+me]=m.token;st()}
+ if(m.t==='bal'){bal=m.bal;st()}
+ if(m.t==='error'){$('#st').textContent='⚠ '+m.msg}
+ if(m.t==='rooms')drawRooms(m.rooms);
+ if(m.t==='result'){$('#res').innerHTML=`<div class="row"><b class="${m.win?'win':'loss'}">${m.win?'YOU WON +':'YOU LOST '}${fm(Math.abs(m.net))} Gems vs ${m.opp}</b><small>${m.win?'fee '+fm(m.fee):''}</small></div>`}
+ if(m.t==='chat'){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=m.name+' ';s.textContent=m.text;d.append(b,s);$('#log').append(d);$('#log').scrollTop=1e9}
+}
+const st=()=>$('#st').textContent=me?`${me} · Balance ${fm(bal)} Gems`:'Not logged in';
+function ui(){const d=$('#g').value==='dice';$('#sd').style.display=d?'none':'';$('#cl').style.display=d?'':'none'}
+function create(){const g=$('#g').value;send({t:'create',game:g,bet:amt($('#bet').value),side:$('#sd').value,colors:[...document.querySelectorAll('#cl input:checked')].map(x=>x.value)})}
+function drawRooms(l){$('#rooms').innerHTML='';l.sort((a,b)=>b.bet-a.bet).forEach(r=>{const d=document.createElement('div');d.className='row';const b=document.createElement('b');b.textContent=`${r.owner} · ${r.game==='coin'?'Coinflip ('+r.side+')':'Dice ('+r.colors.join('/')+')'} · ${fm(r.bet)} Gems`;const x=document.createElement('button');x.className='go';x.textContent=r.owner===me?'Cancel':'Join';x.onclick=()=>{if(r.owner===me)return send({t:'cancel',id:r.id});if(r.game==='dice'){const free=['Rot','Blau','Grün','Gelb','Orange','Violett'].filter(c=>!r.colors.includes(c)).slice(0,r.colors.length);return send({t:'join',id:r.id,colors:free})}send({t:'join',id:r.id})};d.append(b,x);$('#rooms').append(d)})}
+function chat(){const t=$('#cm').value.trim();if(t)send({t:'chat',text:t});$('#cm').value=''}$('#cm').onkeydown=e=>e.key==='Enter'&&chat();
+ui();connect();
+</script></body></html>
