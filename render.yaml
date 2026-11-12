@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bloxy-master
+    runtime: node
+    plan: starter            # Disk (dauerhafter Speicher) gibt es nur bei bezahlten Plänen
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_FILE
+        value: /var/data/data.db
+    disk:
+      name: bloxy-data
+      mountPath: /var/data
+      sizeGB: 1
