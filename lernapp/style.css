@@ -58,9 +58,9 @@ textarea{resize:vertical}label{font-weight:700}
 .arena{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:end}
 @media(max-width:700px){.arena{grid-template-columns:minmax(0,1fr)}.arena>canvas{width:130px;order:-1;margin:auto}}
 .frage{font:800 clamp(22px,3.6vw,30px)/1.2 var(--disp);margin:14px 0 18px}
-.bgr{display:grid;gap:5px;max-width:460px}.bgr button{border-radius:12px;font-size:21px;min-height:54px;box-shadow:none}
-.bgr .ueb{background:#ff5a4d;color:#1c1838;width:62%;margin:auto;border-radius:6px 26px 26px 6px}.bgr .ein{background:#f0a94c;border-radius:70px 70px 12px 12px;padding:20px}.bgr .haupt{background:linear-gradient(#7ed957 0 32%,#ffd02e 32% 66%,#b8734f 66%);min-height:84px}.bgr .schluss{background:#f0a94c;border-radius:10px 10px 34px 34px}
-.bgr .r{outline:5px solid #20a05a;outline-offset:2px}.bgr .f{outline:5px solid #e2263f;outline-offset:2px}.bgr button:disabled{opacity:1}
+.pult{display:grid;gap:10px;max-width:480px;background:#2b2550;border:3px solid #1c1838;border-radius:20px;padding:16px}.pult button{display:grid;grid-template-columns:104px 1fr;align-items:stretch;padding:0;overflow:hidden;font-size:22px;line-height:58px;box-shadow:none;border-radius:14px}
+.pult i{background:#1c1838;color:#fff;font-style:normal;font-size:17px}.pult .ueb{background:#ff7a6e}.pult .ein{background:#ffa64d}.pult .haupt{background:#7ed957}.pult .schluss{background:#7fd0ff}
+.pult .r{outline:5px solid #4be08a;outline-offset:1px}.pult .f{outline:5px solid #ff4d63;outline-offset:1px}.pult button:disabled{opacity:1}
 .flip{width:100%;max-width:520px;min-height:210px;border-radius:20px;font-size:26px;background:#7fd0ff;display:grid;place-items:center;text-align:center;padding:24px}.flip.um{background:#fff;font:19px/1.45 Atk,sans-serif}
 .anker{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}.anker a{flex:none;font:700 16px var(--disp);padding:9px 14px;border:2px solid light-dark(#1c1838,#8d83b8);border-radius:20px;color:var(--ink);text-decoration:none}
 .steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:16px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}

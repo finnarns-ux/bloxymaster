@@ -1,20 +1,21 @@
-import sys,json,os,hashlib,numpy as np,soundfile as sf
-sys.path.insert(0,'/tmp/claude-0/s/403605342018/scratchpad/tts'); import tts
-SR=44100; V={'M':(int(os.environ.get('MS','3')),1.0),'K':(8,.92)}; PITCH=1.27
-def synth(T,who,text,seedtry=0):
-    sid,sp=V[who]; os.makedirs('work/c',exist_ok=True)
-    f='work/c/'+hashlib.md5(f'{who}{sid}{sp}{PITCH}{text}{seedtry}'.encode()).hexdigest()+'.wav'
-    if os.path.exists(f): return sf.read(f,dtype='float32')[0]
-    # synthesised slower, then resampled up: a small, squeaky ink blot
-    x,_=tts.say(T(),text,sid,sp/(PITCH if who=='K' else 1)*(1.08 if who=='K' else 1),16+2*seedtry)
-    if who=='K':
-        n=int(len(x)/PITCH); x=np.interp(np.arange(n)*PITCH,np.arange(len(x)),x).astype('f4')
-    e=np.abs(x); k=np.where(e>.012)[0]; x=x[max(0,k[0]-900):k[-1]+2600]
+# Nimmt je Satz die beste Aufnahme (Qwen3-TTS, Apache 2.0) aus tts2/takes, schneidet Stille weg und gleicht die Lautstaerke an.
+import json,numpy as np,soundfile as sf
+from scipy.signal import resample_poly
+SR=44100; TK='/tmp/claude-0/s/403605342018/scratchpad/tts2/'
+def note(c,med):
+    s=c['mos']+min(c['var'],6)*.05-8*max(0,.93-c['asr'])
+    s-=.25*abs(12*np.log2(c['f0']/med))/3                      # Stimme soll gleich klingen
+    s-=.12*max(0,c['cps']-20)+.12*max(0,11-c['cps']); return s  # nicht hetzen, nicht schleppen
+def wahl():
+    C=json.load(open(TK+'bew.json')); med={w:np.median([c['f0'] for c in C.values() if c['w']==w]) for w in 'MK'}; B={}
+    for k,c in C.items():
+        v,i,n=k.split('_'); q=note(c,med[c['w']])
+        if (v,int(i)) not in B or q>B[v,int(i)][0]: B[v,int(i)]=(round(float(q),2),k,c)
+    return B
+B=None
+def synth(v,i):
+    global B; B=B or wahl(); x,sr=sf.read(TK+'takes/'+B[v,i][1]+'.wav',dtype='float32'); x=resample_poly(x,147,80).astype('f4') # 24000 -> 44100
+    e=np.abs(x); k=np.where(e>.02*e.max()+.004)[0]; x=x[max(0,k[0]-1800):k[-1]+4400].copy()
     fr=x[:len(x)//882*882].reshape(-1,882); r=np.sqrt((fr**2).mean(1)); r=np.sqrt((r[r>r.max()*.12]**2).mean())
-    x=x*(.12/r); x=np.tanh(x*1.05)/1.05; h=np.linspace(0,1,300); x[:300]*=h; x[-900:]*=np.linspace(1,0,900)
-    sf.write(f,x,SR); return x
-class Lazy:
-    t=None
-    def __call__(s):
-        if s.t is None: s.t=tts.make(1)
-        return s.t
+    x*=.12/r; p=abs(x).max(); x=np.where(abs(x)>.7,np.sign(x)*(.7+.25*np.tanh((abs(x)-.7)/.25)),x).astype('f4')
+    x[:500]*=np.linspace(0,1,500); x[-2500:]*=np.linspace(1,0,2500); return x

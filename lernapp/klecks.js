@@ -67,16 +67,13 @@ function mika(x,y,s,o={}){const t=T.t,a=T.amp('M'),br=sin(t*2.4+1)*.008;
 
 const HUTE={
  ohne:null,
- koch:()=>{rr(-46,-228,92,34,8,'#fff',7);g.beginPath();g.arc(-28,-240,28,0,2*PI);g.arc(6,-250,32,0,2*PI);g.arc(34,-238,26,0,2*PI);ink('#fff',7);g.fillStyle='#fff';g.fillRect(-38,-248,74,34)},
+ kopf:()=>{g.beginPath();g.moveTo(-98,-118);g.bezierCurveTo(-96,-276,96,-276,98,-118);ink(0,26);g.beginPath();g.moveTo(-98,-118);g.bezierCurveTo(-96,-276,96,-276,98,-118);ink(0,13,'#ff5a4d');for(const d of[-1,1])rr(d*98-19,-146,38,66,17,'#ffd02e',7)},
  detektiv:()=>{g.beginPath();g.moveTo(-92,-168);g.quadraticCurveTo(0,-150,92,-168);g.quadraticCurveTo(104,-186,78,-186);g.quadraticCurveTo(66,-262,0,-262);g.quadraticCurveTo(-66,-262,-78,-186);g.quadraticCurveTo(-104,-186,-92,-168);ink('#b9733f',8);g.beginPath();g.moveTo(-77,-190);g.quadraticCurveTo(0,-172,77,-190);ink(0,18,'#7d1f3f')},
  pilot:()=>{g.beginPath();g.moveTo(-88,-166);g.quadraticCurveTo(-96,-236,0,-240);g.quadraticCurveTo(96,-236,88,-166);g.quadraticCurveTo(0,-186,-88,-166);ink('#fff',8);g.beginPath();g.moveTo(-84,-164);g.quadraticCurveTo(0,-186,84,-164);g.quadraticCurveTo(60,-138,0,-146);g.quadraticCurveTo(-60,-138,-84,-164);ink(INK,6);el(0,-206,17,17,'#ffd02e',6)},
  krone:()=>at(0,-190,1.1,0,()=>{poly([[-56,10],[-62,-56],[-28,-22],[0,-70],[28,-22],[62,-56],[56,10]],'#ffd02e',8);el(0,-6,8,8,'#e2263f',4)})};
-function burger(x,y,s){at(x,y,s,0,()=>{shadow(0,30,250,26);el(0,22,270,20,'#fff',7);
- g.beginPath();g.roundRect(-220,-52,440,58,[10,10,34,34]);ink('#f0a94c',8);txt('Schluss',0,-20,42);
- rr(-215,-112,430,58,22,'#7a3b22',8);txt('Schwerpunkt 3',0,-80,36,{c:'#fff'});
- rr(-196,-128,392,18,9,'#ff3f4f',7);poly([[-225,-166],[225,-166],[205,-126],[150,-128],[120,-104],[70,-128],[-60,-126],[-100,-104],[-150,-128],[-205,-126]],'#ffd02e',8);txt('Schwerpunkt 2',0,-144,34);
- rr(-196,-186,392,18,9,'#ff3f4f',7);g.beginPath();g.moveTo(-226,-216);for(let i=0;i<9;i++)g.quadraticCurveTo(-200+i*50,i%2?-246:-236,-176+i*50,-218);g.quadraticCurveTo(240,-194,214,-178);for(let i=0;i<8;i++)g.quadraticCurveTo(190-i*52,i%2?-160:-172,162-i*52,-180);g.closePath();ink('#7ed957',8);txt('Schwerpunkt 1',0,-200,34);
- g.beginPath();g.moveTo(0,-330);g.lineTo(0,-450);ink(0,11);const f=Math.sin(T.t*4)*7;g.beginPath();g.moveTo(4,-448);g.quadraticCurveTo(110,-464+f,236,-438);g.lineTo(208,-408);g.lineTo(236,-374);g.quadraticCurveTo(110,-400+f,4,-378);g.closePath();ink('#ff5a4d',8);txt('Überschrift',112,-414,36,{c:'#fff'});
- g.beginPath();g.moveTo(-222,-232);g.bezierCurveTo(-226,-366,226,-366,222,-232);g.quadraticCurveTo(0,-216,-222,-232);ink('#f0a94c',8);for(let i=0;i<9;i++)el(-130+i*32,-302-14*Math.sin(i*.8)-(i%2)*8,9,5,'#fff3d1',4,i);txt('Einleitung',0,-258,48)})}
-return{HUTE,draw(ctx,t,talk,fn){g=ctx;T={t,amp:w=>talk===w?.25+.35*Math.abs(Math.sin(t*9)*Math.sin(t*5.3)):0};fn({klecks,mika,burger,rr,el,txt,poly,at})}};
+const CLIPS=[['Titel','Überschrift','#ff5a4d','#fff'],['Intro','Einleitung','#ffa64d',INK],['Kapitel 1','Schwerpunkt 1','#7ed957',INK],['Kapitel 2','Schwerpunkt 2','#ffd02e',INK],['Kapitel 3','Schwerpunkt 3','#7fd0ff',INK],['Outro','Schluss','#3f5bff','#fff']];
+function clipzeile(i,x,y,k){const[a,b,f,c]=CLIPS[i];at(x,y,k,0,()=>{rr(-245,-28,490,56,13,f,7);g.save();g.beginPath();g.roundRect(-241,-24,482,48,10);g.clip();g.fillStyle=INK;g.fillRect(-250,-40,166,80);g.restore();txt(a,-165,2,30,{c:'#fff'});txt(b,82,2,38,{c})})}
+function bildschirm(){rr(-44,205,88,84,8,'#8d86b5',8);rr(-120,268,240,24,12,'#b9b3d8',8);rr(-326,-262,652,486,26,'#2b2550',9);rr(-300,-206,600,408,12,'#efeaff',6);for(let i=0;i<3;i++)el(-288+i*30,-234,9,9,['#ff5a4d','#ffd02e','#7ed957'][i],0);txt('Text-Studio',20,-232,32,{c:'#fff'})}
+function studio(x,y,s){at(x,y,s,0,()=>{bildschirm();for(let i=0;i<6;i++)clipzeile(i,-20,-167+i*66,1+.018*Math.max(0,Math.sin(T.t*1.6-i*.7)));for(let i=0;i<2;i++){const x=232,y=-35+i*66;g.beginPath();for(let j=0;j<=16;j++)g[j?'lineTo':'moveTo'](x+Math.sin(j/16*PI)*40,y+66*j/16);ink(0,20);ink(0,10,'#ff3f4f');poly([[x+20,y+48],[x-10,y+70],[x+26,y+80]],'#ff3f4f',6)}})}
+return{HUTE,draw(ctx,t,talk,fn){g=ctx;T={t,amp:w=>talk===w?.25+.35*Math.abs(Math.sin(t*9)*Math.sin(t*5.3)):0};fn({klecks,mika,studio,rr,el,txt,poly,at})}};
 })();

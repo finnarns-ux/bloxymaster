@@ -1,7 +1,7 @@
 // Alle Lerninhalte. zusatz:1 = steht nicht auf den Blättern, wurde ergänzt.
 
 const STATIONEN = [
-  { id: 'aufbau', name: 'Aufbau', kurz: 'Der Text ist ein Burger', spiel: 'burger' },
+  { id: 'aufbau', name: 'Aufbau', kurz: 'Dein Text ist wie ein Video', spiel: 'schnitt' },
   { id: 'einleitung', name: 'Einleitung', kurz: 'Köder, Schnur, Haken', spiel: 'fehler' },
   { id: 'hauptteil', name: 'Hauptteil', kurz: 'Sortieren, verbinden, belegen', spiel: 'quellen' },
   { id: 'schluss', name: 'Schluss', kurz: 'Sicher landen', spiel: 'konnektoren' },
@@ -123,7 +123,7 @@ const CHECK = [
 
 // ---------- Spiele: [Frage, [richtige Antwort, falsche …], Erklärung] ----------
 const TEILE = { ueb: 'Überschrift', ein: 'Einleitung', haupt: 'Hauptteil', schluss: 'Schluss' };
-const BURGER = [
+const SCHNITT = [
   ['Papier oder Bildschirm: Wie lesen wir morgen?', 'ueb'], ['Schlaf: Zahlen, Fakten, Hintergründe', 'ueb'], ['Was steckt hinter Fast Fashion?', 'ueb'],
   ['Habt ihr euch schon einmal gefragt, wie viel Zeit ihr am Handy verbringt?', 'ein'], ['Im folgenden Text erfahrt ihr, was E-Books können und worauf ihr achten solltet.', 'ein'], ['Über künstliche Intelligenz wird derzeit viel diskutiert. Doch was steckt eigentlich dahinter?', 'ein'], ['Plastikmüll betrifft mehr Menschen, als viele denken.', 'ein'],
   ['Wie die Infografik in M2 zeigt, liest fast die Hälfte der Befragten digital.', 'haupt'], ['Unter Mikroplastik versteht man winzige Kunststoffteilchen.', 'haupt'], ['Die Forscherin betont, Pausen seien besonders wichtig (vgl. M3).', 'haupt'], ['Im Gegensatz zum Buch bietet das Tablet eine Suchfunktion.', 'haupt'], ['Da es sich um einen Werbetext handelt, ist die Aussage mit Vorsicht zu betrachten.', 'haupt'], ['Ein weiterer wichtiger Aspekt ist der Stromverbrauch (vgl. M1).', 'haupt'],
@@ -200,7 +200,7 @@ FRAGEN.konnektoren = KONNEKTOREN.flatMap(([f, w], i) => w.slice(0, 4).map((x, j)
 FRAGEN.begriffe = BEGRIFFE.map(([b, d], i) => [`${d.replace(/ \(.*\)$/, '')}: Wie heißt das?`, [b, BEGRIFFE[(i + 4) % BEGRIFFE.length][0], BEGRIFFE[(i + 9) % BEGRIFFE.length][0]], `${b}: ${d}.`]);
 
 const SPIELE = [
-  ['burger', 'Burger bauen', 'In welchen Teil gehört der Satz?', '#ff8a5c'],
+  ['schnitt', 'Schnittpult', 'In welchen Teil gehört der Satz?', '#ff8a5c'],
   ['fehler', 'Fehlerjagd', 'So nicht! Finde den besseren Satz.', '#ff9ac2'],
   ['konjunktiv', 'Konjunktor', 'Aus „ist“ wird „sei“.', '#7ff0d4'],
   ['quellen', 'Quellen-Detektiv', 'Glauben oder lieber vorsichtig sein?', '#b9a3ff'],

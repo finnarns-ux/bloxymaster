@@ -14,7 +14,7 @@ FX={'pop':lambda:glide(380,860,.12,.05),'tick':lambda:np.r_[mar(84,.12),mar(91,.
  'crunch':lambda:sum(np.pad(noise(.09,900,6500)*env(int(.09*SR),.002,.03)*1.6,(int(i*.13*SR),int((3-i)*.13*SR))) for i in range(4)),'boing':lambda:glide(260,130,.5,.2)*(1+.6*np.sin(2*np.pi*17*T(.5))),
  'snore':lambda:noise(1.1,90,420)*np.sin(np.pi*T(1.1)/1.1)**2*2,'snip':lambda:np.r_[noise(.05,2500,9000)*2,np.zeros(int(.07*SR)),noise(.06,2500,9000)*2.4],'machine':lambda:sum(np.pad(glide(200+60*i,300+80*i,.1,.06),(int(i*.1*SR),int((5-i)*.1*SR))) for i in range(6)),
  'clap':lambda:sum(np.pad(noise(.05,900,4200)*env(int(.05*SR),.001,.015),(int(p*SR),int((1.5-p)*SR))) for p in R.uniform(0,1.45,70))*.8,'land':lambda:np.r_[noise(.25,1500,5500)*env(int(.25*SR),.01,.1),np.zeros(3000),noise(1.2,60,500)*env(int(1.2*SR),.05,.5)*2],'ding':lambda:mar(88,.7)+.5*mar(76,.7),'down':lambda:glide(520,170,.45,.3)}
-EXTRA={'aufbau':[(1,0,'boing'),(2,.35,'buzz'),(5,.02,'whoosh'),(6,.02,'thud'),(8,.04,'thud'),(8,.28,'thud'),(8,.55,'thud'),(10,.02,'splash'),(11,.1,'thud'),(14,.8,'thud'),(15,.02,'crunch')],
+EXTRA={'aufbau':[(1,0,'boing'),(2,.3,'buzz'),(4,.05,'whoosh'),(5,.8,'tick'),(7,.45,'thud'),(10,.1,'whoosh'),(12,.3,'boing'),(13,.0,'snip'),(14,.62,'thud'),(15,.12,'ding')],
 'einleitung':[(1,.3,'snore'),(3,.1,'whoosh'),(4,.0,'ding'),(11,0,'splash'),(13,.7,'burst'),(14,0,'splash'),(14,.1,'boing')],
 'hauptteil':[(1,.02,'buzz'),(3,.1,'whoosh'),(3,.35,'whoosh'),(3,.6,'whoosh'),(4,.05,'whoosh'),(7,.02,'buzz'),(7,.9,'tick'),(9,.55,'thud'),(11,.3,'whoosh'),(12,.74,'thud'),(13,.02,'down')],
 'schluss':[(0,0,'whoosh'),(1,.0,'buzz'),(2,.0,'whoosh'),(9,.3,'thud'),(10,.02,'buzz'),(10,.3,'whoosh'),(12,.72,'land'),(13,.35,'clap')],

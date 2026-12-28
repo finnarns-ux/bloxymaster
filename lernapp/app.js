@@ -7,8 +7,10 @@ const main = $('#main'), ruhig = matchMedia('(prefers-reduced-motion:reduce)').m
 // ---------- Speichern: sofort im Browser, zusätzlich privat im Konto ----------
 const KEY = 'textwerkstatt';
 const leer = { xp: 0, video: {}, spiel: {}, hut: 'ohne', check: {}, texte: {}, karten: {}, datum: '', stopps: true, zeit: 0 };
-let S = { ...leer };
-try { S = { ...leer, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch {}
+// Alte Spielstände übernehmen (Spiel und Hut hießen früher anders)
+const laden = t => { const s = { ...leer, ...JSON.parse(t || '{}') }; if (s.spiel.burger != null) { s.spiel = { ...s.spiel, schnitt: Math.max(s.spiel.burger, s.spiel.schnitt || 0) }; delete s.spiel.burger } if (s.hut === 'koch') s.hut = 'kopf'; return s };
+let S = laden();
+try { S = laden(localStorage.getItem(KEY)) } catch {}
 let doc = null, timer;
 function save() {
   S.zeit = Date.now();
@@ -27,7 +29,7 @@ async function sync() {
     const alt = snap.exists ? snap.data() : null;
     doc = d;
     if (alt && alt.zeit > S.zeit) {
-      S = { ...leer, ...JSON.parse(alt.s) };
+      S = laden(alt.s);
       try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {}
       if (!/TEXTAREA|INPUT/.test(document.activeElement?.tagName)) route();
     } else if (S.zeit) save();
@@ -36,7 +38,7 @@ async function sync() {
 
 let tt;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('an'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('an'), 2600) };
-const HUTINFO = [['ohne', 'Ohne Hut', 0], ['koch', 'Kochmütze', 60], ['detektiv', 'Detektivhut', 180], ['pilot', 'Kapitänsmütze', 350], ['krone', 'Krone', 600]];
+const HUTINFO = [['ohne', 'Ohne Hut', 0], ['kopf', 'Kopfhörer', 60], ['detektiv', 'Detektivhut', 180], ['pilot', 'Kapitänsmütze', 350], ['krone', 'Krone', 600]];
 function plus(n) {
   const vor = S.xp; S.xp += n;
   const neu = HUTINFO.find(h => vor < h[2] && S.xp >= h[2]);
@@ -87,7 +89,7 @@ function start() {
   <p>Klecks und Mika bringen dir alles für die Deutscharbeit bei: mit Cartoons, Spielen und einer Probearbeit.</p>
   <div class="row"><a class="btn" href="${next ? '#video-' + next.id : '#test'}">${next ? (p ? 'Weiter: ' : 'Los geht’s: ') + next.name : 'Zum Abschlusstest'}</a></div>
   <p style="margin:18px 0 6px"><b>${p} von 12 Schritten geschafft, ${S.xp}&nbsp;Punkte</b></p><div class="bar"><i style="width:${p / 12 * 100}%"></i></div></div>
-  <div><canvas id="buehne" width="1180" height="760" role="img" aria-label="Klecks und Mika neben einem Burger mit den Schichten Überschrift, Einleitung, drei Schwerpunkten und Schluss"></canvas></div></div></section>
+  <div><canvas id="buehne" width="1250" height="760" role="img" aria-label="Klecks und Mika neben einem Bildschirm. Darauf steht der Aufbau: Überschrift, Einleitung, drei Schwerpunkte und Schluss"></canvas></div></div></section>
   <section class="band"><h2>Dein Weg zur Arbeit</h2><p>Jede Station hat ein Video und ein Spiel. Ab 70 Prozent im Spiel ist sie geschafft.</p>
   <ol class="weg">${STATIONEN.map((s, i) => { const f = fertig(s.id), sp = SPIELE.find(x => x[0] === s.spiel); return `<li class="${['', 'halb', 'voll'][f]}"><span class="nr">${f === 2 ? '✓' : i + 1}</span><span><b>${s.name}</b>${s.kurz}</span><span class="row"><a class="btn" style="background:#7fd0ff" href="#video-${s.id}">${S.video[s.id] ? '✓ ' : ''}Video</a><a class="btn" href="#spiel-${s.spiel}">${(S.spiel[s.spiel] || 0) >= 70 ? '✓ ' : ''}${sp[1]}</a></span></li>` }).join('')}
   <li><span class="nr">7</span><span><b>Probearbeit</b>Schreib selbst einen Text aus vier Materialien</span><span class="row"><a class="btn" href="#schreiben">Schreiben</a></span></li>
@@ -95,9 +97,9 @@ function start() {
   <section class="band tint"><div class="grid"><div><h2>Lernplan</h2><div class="feld" style="max-width:260px"><label for="datum">Wann ist die Arbeit?</label><input type="date" id="datum" value="${esc(S.datum)}"></div><div id="plan">${plan()}</div></div>
   <div><h2>Hüte für Klecks</h2><p>Mit jeder richtigen Antwort sammelst du Punkte und schaltest Hüte frei.</p><div class="hut">${HUTINFO.map(([h, n, x]) => `<button class="b2" data-hut="${h}" aria-pressed="${S.hut === h}" ${S.xp < x ? 'disabled' : ''}><canvas></canvas>${S.xp < x ? 'ab ' + x : n}</button>`).join('')}</div></div></div></section>`;
   figur($('#buehne'), (x, t, look) => Cartoon.draw(x, t, Math.floor(t / 3) % 2 ? 'K' : 'M', c => {
-    c.burger(590, 690, 1.28);
-    c.klecks(150, 735, 1.25, { mood: 'happy', r: 'wave', l: 'hip', look, hat: Cartoon.HUTE[S.hut === 'ohne' ? 'koch' : S.hut] });
-    c.mika(1040, 740, 1.32, { flip: 1, mood: 'ok', r: 'point', look: [-look[0], look[1]] });
+    c.studio(632, 385, 1.13);
+    c.klecks(158, 735, 1.2, { mood: 'happy', r: 'wave', l: 'hip', look, hat: Cartoon.HUTE[S.hut === 'ohne' ? 'kopf' : S.hut] });
+    c.mika(1104, 740, 1.3, { flip: 1, mood: 'ok', r: 'point', look: [-look[0], look[1]] });
   }));
   $$('[data-hut]').forEach(b => { klecksBild($('canvas', b), { mood: 'ok' }, b.dataset.hut); b.onclick = () => { S.hut = b.dataset.hut; save(); $$('[data-hut]').forEach(q => q.setAttribute('aria-pressed', q === b)) } });
   $('#datum').onchange = e => { S.datum = e.target.value; save(); $('#plan').innerHTML = plan() };
@@ -194,19 +196,19 @@ function spiele() {
 }
 function spiel(id) {
   const test = id === 'test', info = SPIELE.find(x => x[0] === id); if (!test && !info) return spiele();
-  const frage = (k, q) => ({ k, q }), pool = k => k === 'burger' ? BURGER.map(b => frage(k, b)) : FRAGEN[k].map(q => frage(k, q));
+  const frage = (k, q) => ({ k, q }), pool = k => k === 'schnitt' ? SCHNITT.map(b => frage(k, b)) : FRAGEN[k].map(q => frage(k, q));
   const runde = test ? mix(SPIELE.flatMap(s => mix(pool(s[0])).slice(0, 2))).slice(0, 15) : mix(pool(id)).slice(0, 8);
   let i = 0, gut = 0, serie = 0; const falsch = [], K = { mood: 'ok', r: 'down', l: 'down' };
-  main.innerHTML = `<section class="band hero"><p><a href="#spiele" style="color:inherit"><b>Alle Spiele</b></a></p><h1>${test ? 'Abschlusstest' : info[1]}</h1><div class="bar" style="max-width:520px"><i id="fort" style="width:0"></i></div></section><section class="band"><div class="arena"><div id="feld"></div><canvas id="kl" aria-hidden="true"></canvas></div></section>`;
+  main.innerHTML = `<section class="band hero"><p><a href="#spiele" style="color:inherit"><b>Alle Spiele</b></a></p><h1>${test ? 'Abschlusstest' : info[1]}</h1><div><div class="bar" style="max-width:520px"><i id="fort" style="width:0"></i></div></div></section><section class="band"><div class="arena"><div id="feld"></div><canvas id="kl" aria-hidden="true"></canvas></div></section>`;
   klecksBild($('#kl'), K);
   const F = $('#feld');
   function weiter() {
     if (i >= runde.length) return ende();
     Object.assign(K, { mood: 'ok', r: 'think', l: 'down', talk: 0 });
-    const { k, q } = runde[i]; F.innerHTML = `<b>Frage ${i + 1} von ${runde.length}</b><p class="frage"></p>`; $('.frage', F).textContent = k === 'burger' ? '„' + q[0] + '“' : q[0];
-    if (k === 'burger') {
-      const d = document.createElement('div'); d.className = 'bgr'; F.append(d);
-      d.innerHTML = Object.entries(TEILE).map(([a, n]) => `<button class="${a}" data-t="${a}">${n}</button>`).join('');
+    const { k, q } = runde[i]; F.innerHTML = `<b>Frage ${i + 1} von ${runde.length}</b><p class="frage"></p>`; $('.frage', F).textContent = k === 'schnitt' ? '„' + q[0] + '“' : q[0];
+    if (k === 'schnitt') {
+      const d = document.createElement('div'); d.className = 'pult'; F.append(d);
+      d.innerHTML = Object.entries(TEILE).map(([a, n]) => `<button class="${a}" data-t="${a}"><i>${{ ueb: 'Titel', ein: 'Intro', haupt: 'Kapitel', schluss: 'Outro' }[a]}</i>${n}</button>`).join('');
       $$('button', d).forEach(b => b.onclick = () => { const ok = b.dataset.t === q[1]; $$('button', d).forEach(x => { x.disabled = true; if (x.dataset.t === q[1]) x.classList.add('r') }); if (!ok) b.classList.add('f'); const p = document.createElement('p'); p.className = 'erk'; p.setAttribute('role', 'status'); p.textContent = (ok ? 'Richtig! ' : 'Leider nein. ') + 'Das gehört in den Teil ' + TEILE[q[1]] + '.'; F.append(p); danach(ok) });
     } else antworten(F, q[1], q[2], danach, k === 'quellen' ? ['Gut nutzbar', 'Mit Vorsicht nutzen'] : 0);
   }
