@@ -4,7 +4,7 @@ from scipy.signal import resample_poly
 SR=44100; TK='/tmp/claude-0/s/403605342018/scratchpad/tts2/'
 def note(c,med):
     s=c['mos']+min(c['var'],6)*.05-8*max(0,.93-c['asr'])
-    s-=.25*abs(12*np.log2(c['f0']/med))/3                      # Stimme soll gleich klingen
+    s-=.5*abs(12*np.log2(c['f0']/med))/3                      # Stimme soll gleich klingen
     s-=.12*max(0,c['cps']-20)+.12*max(0,11-c['cps']); return s  # nicht hetzen, nicht schleppen
 def wahl():
     C=json.load(open(TK+'bew.json')); med={w:np.median([c['f0'] for c in C.values() if c['w']==w]) for w in 'MK'}; B={}
