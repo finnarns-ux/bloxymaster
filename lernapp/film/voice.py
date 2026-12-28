@@ -9,6 +9,7 @@ def note(c,med):
 def wahl():
     C=json.load(open(TK+'bew.json')); med={w:np.median([c['f0'] for c in C.values() if c['w']==w]) for w in 'MK'}; B={}
     for k,c in C.items():
+        if k=='konjunktiv_12_2': continue  # klingt nach Clegg
         v,i,n=k.split('_'); q=note(c,med[c['w']])
         if (v,int(i)) not in B or q>B[v,int(i)][0]: B[v,int(i)]=(round(float(q),2),k,c)
     return B
