@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Grand;src:url(grand.woff2);font-weight:100 900}@font-face{font-family:Atk;src:url(atkinson-hyperlegible-latin-700-normal.woff2);font-weight:700}body{margin:0}</style><canvas id=c></canvas><script src=engine.js></script><script src=scenes.js></script><script>
+const F={};window.boot=async v=>{await Promise.all([document.fonts.load('800 40px Grand'),document.fonts.load('700 40px Atk')]);window.D=await(await fetch('/work/'+v+'.json')).json();window.V=v};
+window.draw=t=>{T=mkT(D,t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);g.save();SCENES[V]();g.restore();
+ // Titelkarte und Abspann
+ const q=t-0;if(q<.5){g.fillStyle=INK;g.globalAlpha=1;g.beginPath();g.rect(0,0,W,H);g.arc(W/2,H/2,out(q/.5)*760,0,2*PI,true);g.fill()}
+ const e=D.dur-t;if(e<.45){g.fillStyle=INK;g.beginPath();g.rect(0,0,W,H);g.arc(W/2,H/2,Math.max(1,out(e/.45)*760),0,2*PI,true);g.fill()}};
+window.shot=(t,q)=>{draw(t);return cv.toDataURL('image/jpeg',q||.93)}</script>
