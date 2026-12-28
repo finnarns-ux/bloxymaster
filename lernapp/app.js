@@ -125,6 +125,12 @@ function video(id) {
   const z = t => new Date(t * 1000).toISOString().slice(11, 23);
   try { const tr = document.createElement('track'); tr.kind = 'subtitles'; tr.srclang = 'de'; tr.label = 'Deutsch'; tr.src = URL.createObjectURL(new Blob(['WEBVTT\n\n' + V.lines.map(l => z(l[0]) + ' --> ' + z(l[1] + .2) + '\n' + l[3]).join('\n\n')], { type: 'text/vtt' })); v.append(tr) } catch {}
   $('#mitfragen').onchange = e => { S.stopps = e.target.checked; save() };
+  v.onended = () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+    box.hidden = false; box.innerHTML = `<h3>Alles verstanden?</h3><div class="row"><button id="unklar" style="background:#7fd0ff">Ich habe eine Frage</button><a class="btn" href="#spiel-${s.spiel}">Ja, jetzt üben</a></div>`;
+    $('#unklar').onclick = () => fkAuf(true); box.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' });
+  };
+  v.onplay = () => { if ($('#unklar')) box.hidden = true };
   v.ontimeupdate = () => {
     const t = v.currentTime, st = S.stopps && !v.seeking && offen.find(o => !o.weg && last < o.t && t >= o.t && t - last < 1.5); last = t;
     if (t > V.dur * .9 && !S.video[id]) { S.video[id] = 1; plus(20); toast('Video geschafft! 20 Punkte') }
@@ -206,6 +212,7 @@ function spiel(id) {
     if (i >= runde.length) return ende();
     Object.assign(K, { mood: 'ok', r: 'think', l: 'down', talk: 0 });
     const { k, q } = runde[i]; F.innerHTML = `<b>Frage ${i + 1} von ${runde.length}</b><p class="frage"></p>`; $('.frage', F).textContent = k === 'schnitt' ? '„' + q[0] + '“' : q[0];
+    frageJetzt = k === 'schnitt' ? `In welchen Teil gehört der Satz „${q[0]}“? Lösung: ${TEILE[q[1]]}` : `${q[0]} Antworten: ${q[1].join(' / ')}. Lösung: ${q[1][0]}. ${q[2]}`;
     if (k === 'schnitt') {
       const d = document.createElement('div'); d.className = 'pult'; F.append(d);
       d.innerHTML = Object.entries(TEILE).map(([a, n]) => `<button class="${a}" data-t="${a}"><i>${{ ueb: 'Titel', ein: 'Intro', haupt: 'Kapitel', schluss: 'Outro' }[a]}</i>${n}</button>`).join('');
@@ -296,11 +303,75 @@ async function rueckmeldung(A, text) {
   };
 }
 
+// ---------- Frag Klecks ----------
+let frageJetzt = ''; // die Spielfrage, die gerade zu sehen ist
+const FK = $('#fkp'), fkVerlauf = [];
+let fkLaeuft = false;
+const ort = () => { const [a, b] = (location.hash.slice(1) || 'start').split(/-(.*)/); return a === 'video' ? b : a === 'spiel' ? (STATIONEN.find(s => s.spiel === b) || { id: 'spiele' }).id : a === 'aufgabe' ? 'schreiben' : /^(test|karten|videos)$/.test(a) ? 'spiele' : a };
+function umgebung() {
+  const [a, b] = (location.hash.slice(1) || 'start').split(/-(.*)/);
+  if (a === 'video' && VIDEO[b]) { const v = $('#v'), t = v ? v.currentTime : 0, z = VIDEO[b].lines.filter(l => l[0] <= t).pop(); return `Lernvideo "${VIDEO[b].title}". Text des Videos:\n${VIDEO[b].lines.map(l => (l[2] === 'M' ? 'Mika: ' : 'Klecks: ') + l[3]).join('\n')}${z ? '\nZuletzt gehört: ' + z[3] : ''}` }
+  if (a === 'spiel' || a === 'test') return 'Lernspiel. Gerade zu sehen: ' + frageJetzt;
+  if (a === 'schreiben' || a === 'aufgabe') { const A = AUFGABEN.find(x => x.id === b) || AUFGABEN[0]; return `Probearbeit "${A.titel}": ${A.situation} Schwerpunkte: ${A.s.join(' | ')} Materialien: ${JSON.stringify(A.m)}` }
+  return 'Seite "' + a + '" der Lern-App.';
+}
+// zur letzten Frage rollen, damit man die Antwort von oben lesen kann
+const fkRoll = () => { const q = $$('.fkf').pop(); if (q) $('#fkr').scrollTop = q.offsetTop - 4 };
+function fkZeigen() {
+  const V = $('#fkv'); V.replaceChildren(...fkVerlauf.flatMap(x => [['fkf', x.f], ['fka', x.a || 'Klecks denkt nach …']].map(([c, t]) => { const p = document.createElement('p'); p.className = c; p.textContent = t; return p })));
+  const o = ort(), da = new Set(fkVerlauf.map(x => x.f)), l = [...FAQ.filter(x => x[0].split(' ').includes(o)), ...FAQ.filter(x => x[0].includes('start'))].filter((x, i, a) => a.indexOf(x) === i && !da.has(x[1])).slice(0, 3);
+  $('#fkc').replaceChildren(...l.map(x => { const b = document.createElement('button'); b.textContent = x[1]; b.onclick = () => { fkVerlauf.push({ f: x[1], a: x[2] }); fkZeigen() }; return b }));
+  fkRoll();
+}
+function fkAuf(auf) {
+  FK.hidden = !auf; $('#fk').hidden = auf; $('#fk').setAttribute('aria-expanded', auf);
+  if (auf) { const v = $('#v'); if (v) v.pause(); fkZeigen(); if (matchMedia('(hover:hover)').matches) $('#fki').focus() } else $('#fk').focus({ preventScroll: true });
+}
+// Ohne Claude: die Antwort mit den meisten gemeinsamen Wörtern
+function fkNotfall(f) {
+  const leerw = /^(muss|kann|darf|soll|wird|eine?[nmrs]?|schreib.*|mach.*|nicht|wenn|dann|dass|oder|auch|über|unter|mein.*|dein.*|text.*|welche.*|bitte|verste.*|heißt|bedeutet|erklär.*)$/;
+  const w = [...new Set((f.toLowerCase().match(/[a-zäöüß]{4,}/g) || []).filter(x => !leerw.test(x)).map(x => x.slice(0, Math.max(4, x.length - 2))))];
+  const alle = [...FAQ.map(x => [x[1], x[2], x[1] + '\n' + x[2]]), ...BEGRIFFE.map(b => [b[0], b[1], b.join(': ')])], hat = (s, x) => s.toLowerCase().includes(x);
+  const [p, , t] = alle.map(([k, s, t], i) => [w.reduce((n, x) => n + (hat(k, x) ? 3 : hat(s, x) ? 1 : 0), 0), -i, t]).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0];
+  return p ? 'Das könnte dir helfen:\n' + t : 'Dazu habe ich hier keine fertige Antwort. Schau unter „Wissen“ nach oder frag deine Lehrkraft.';
+}
+async function fkFragen(f) {
+  if (fkLaeuft) return; fkLaeuft = true; $('#fks').disabled = true;
+  const x = { f, a: '' }, vor = fkVerlauf.slice(-3); fkVerlauf.push(x); fkZeigen();
+  const setz = t => { x.a = t; const l = $('#fkv').lastElementChild; if (l) l.textContent = t; fkRoll() };
+  let sample = null; try { sample = await Promise.race([window.claude?.use?.('sample'), new Promise(r => setTimeout(r, 10000, null))]) } catch {}
+  if (!sample) setz(fkNotfall(f));
+  else try {
+    const r = await sample(`Du bist Klecks, ein freundlicher Tintenklecks und Deutsch-Coach in einer Lern-App. Du hilfst jemandem aus Klasse 9 (Gymnasium) beim materialgestützten informierenden Schreiben (Aufgabentyp 2).
+Regeln: Antworte auf Deutsch, per Du, in einfachen, kurzen Sätzen, höchstens 110 Wörter, reiner Text ohne Markdown. Beantworte zuerst direkt die Frage, dann gib ein kurzes Beispiel. Die Frage kann Tippfehler haben, errate, was gemeint ist. Halte dich an das Wissen unten. Wenn etwas von der Aufgabe oder der Lehrkraft abhängt, sag das. Erfinde nichts. Schreib keine ganzen Absätze oder Aufsätze für die Person, gib lieber Tipps. Passt die Frage nicht zur Schule, lenke freundlich zum Lernen zurück.
+
+WISSEN
+Schritte: ${SCHRITTE.map(s => s.join(': ')).join(' | ')}
+Häufige Fragen: ${FAQ.map(q => q[1] + ' ' + q[2]).join(' | ')}
+Fehler und bessere Lösung: ${FEHLER.map(q => q.join(' → ')).join(' | ')}
+Checkliste: ${CHECK.map(c => c[0] + ': ' + c[1].join('; ')).join(' | ')}
+
+WO DIE PERSON GERADE IST
+${umgebung()}
+${vor.length ? '\nBISHER\n' + vor.map(v => 'Frage: ' + v.f + '\nAntwort: ' + v.a).join('\n') + '\n' : ''}
+FRAGE
+${f}`, { cache: false, onText: ({ text }) => setz(text) });
+    setz(r.text.trim() || fkNotfall(f));
+  } catch (e) { setz((e?.code === 'rate_limited' ? 'Ich brauche gerade eine kurze Pause.' : 'Ich konnte gerade nicht richtig nachdenken.') + ' ' + fkNotfall(f)) }
+  fkLaeuft = false; $('#fks').disabled = false; fkZeigen();
+}
+klecksBild($('#fk canvas'), { mood: 'happy', r: 'wave' });
+$('#fk').onclick = () => fkAuf(true); $('#fkzu').onclick = () => fkAuf(false);
+FK.onkeydown = e => { if (e.key === 'Escape') fkAuf(false) };
+$('#fkf').onsubmit = e => { e.preventDefault(); const i = $('#fki'), f = i.value.trim(); if (!f || fkLaeuft) return; i.value = ''; fkFragen(f) };
+$('#fki').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#fkf').requestSubmit() } };
+
 // ---------- Seitenwechsel ----------
 function route() {
   const h = location.hash.slice(1) || 'start', [a, b] = h.split(/-(.*)/); clearInterval(uhr); main.onclick = null;
   ({ start, videos, video: () => video(b), wissen, spiele, spiel: () => spiel(b), test: () => spiel('test'), karten, schreiben: () => schreiben(), aufgabe: () => schreiben(b) }[a] || start)();
   const tab = { video: 'videos', spiel: 'spiele', test: 'spiele', karten: 'spiele', aufgabe: 'schreiben' }[a] || a;
+  if (!FK.hidden) fkZeigen();
   $$('#nav a').forEach(x => x.hash === '#' + tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); main.focus({ preventScroll: true }) });

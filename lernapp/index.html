@@ -12,6 +12,12 @@
   <a href="#start">Start</a><a href="#videos">Videos</a><a href="#wissen">Wissen</a><a href="#spiele">Spiele</a><a href="#schreiben">Schreiben</a>
 </nav>
 <main id="main" tabindex="-1"></main>
+<button id="fk" aria-expanded="false" aria-controls="fkp"><canvas aria-hidden="true"></canvas>Frag Klecks</button>
+<section id="fkp" aria-label="Frag Klecks" hidden>
+  <header><h2>Frag Klecks</h2><button id="fkzu" class="b2">Schließen</button></header>
+  <div id="fkr"><div id="fkv" aria-live="polite"></div><div id="fkc"></div></div>
+  <form id="fkf"><label for="fki">Was hast du nicht verstanden?</label><div><textarea id="fki" rows="2" maxlength="500" placeholder="Schreib deine Frage"></textarea><button id="fks">Fragen</button></div></form>
+</section>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="klecks.js"></script>
 <script src="videodaten.js"></script>

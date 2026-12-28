@@ -279,3 +279,25 @@ const APPS = [
     ['Direkte in indirekte Rede umformen', 'https://studyflix.de/deutsch/indirekte-rede-3619/wie-formt-man-direkte-rede-in-indirekte-rede-um']]],
   ['sofatutor', 'Videos mit Übungen. Vieles braucht ein Abo.', [['Schritt für Schritt Texte verfassen', 'https://www.sofatutor.com/deutsch/videos/schritt-fuer-schritt-texte-verfassen']]],
 ];
+
+// ---------- Frag Klecks: häufige Fragen mit fertigen Antworten [Orte, Frage, Antwort] ----------
+const FAQ = [
+  ['hauptteil aufbau schreiben', 'Schreibt man im Hauptteil über beide Seiten?', 'Ja, wenn deine Aufgabe danach fragt, zum Beispiel nach Unterschieden oder nach Chancen und Risiken. Dann beschreibst du beide Seiten sachlich und etwa gleich ausführlich. Du sagst aber nicht, welche Seite besser ist, denn du informierst nur. Beispiel: „Das E-Book ist leicht und praktisch. Gedruckte Bücher helfen dagegen vielen beim Erinnern (vgl. M3).“'],
+  ['hauptteil aufbau', 'Wie lang ist der Hauptteil?', 'Er ist der längste Teil. Pro Schwerpunkt aus der Aufgabe schreibst du einen eigenen Absatz. Bei drei Schwerpunkten sind das also drei Absätze. Einleitung und Schluss sind viel kürzer, oft reichen dort drei bis fünf Sätze.'],
+  ['hauptteil schreiben', 'Muss ich alle Materialien benutzen?', 'Schau in die Aufgabe, dort steht oft eine Mindestzahl. Nimm nur, was zu deinen Schwerpunkten passt. Bei Werbung oder sehr alten Quellen bist du vorsichtig und schreibst das auch dazu.'],
+  ['hauptteil konjunktiv schreiben', 'Wie gebe ich die Quelle an?', 'Zum Beispiel so: „Laut der Umfrage in M2 …“ oder am Satzende „(vgl. M2)“. Bei einem wörtlichen Zitat kommen Anführungszeichen und die Zeile dazu: (M3, Z. 5).'],
+  ['einleitung aufbau', 'Womit fange ich die Einleitung an?', 'Mit etwas, das neugierig macht: einer Frage an die Leser oder einer überraschenden Zahl aus dem Material. Danach nennst du das Thema und sagst kurz, was im Text kommt.'],
+  ['einleitung', 'Schreibe ich „ihr“ oder „Sie“?', 'Das hängt davon ab, wer den Text liest. In der Schülerzeitung passt „ihr“, bei Eltern oder Lehrkräften „Sie“. Wichtig ist, dass du im ganzen Text dabei bleibst.'],
+  ['einleitung', 'Darf in die Einleitung schon eine Zahl?', 'Ja, eine überraschende Zahl ist ein guter Einstieg. Nenn auch hier die Quelle. Die genaue Erklärung kommt erst im Hauptteil.'],
+  ['schluss aufbau', 'Darf ich meine Meinung schreiben?', 'Nur wenn die Aufgabe danach fragt. Dann kommt sie kurz und klar erkennbar in den Schluss. In der Einleitung und im Hauptteil bleibst du sachlich.'],
+  ['schluss', 'Was mache ich, wenn mir am Ende noch etwas einfällt?', 'Neue Informationen gehören in den Hauptteil, nicht in den Schluss. Lass deshalb beim Schreiben unter jedem Absatz ein paar Zeilen frei. Dann kannst du dort noch etwas ergänzen.'],
+  ['schluss', 'Brauche ich Ausblick und Tipp?', 'Eins davon reicht. Zuerst fasst du das Wichtigste zusammen. Danach schreibst du entweder einen Ausblick in die Zukunft oder einen Tipp für die Leser.'],
+  ['konjunktiv', 'Wann brauche ich den Konjunktiv?', 'Immer wenn du wiedergibst, was jemand anderes sagt: „Die Forscherin betont, Pausen seien wichtig.“ Damit zeigst du, dass es nicht deine eigene Aussage ist.'],
+  ['konjunktiv', 'Wann nehme ich Konjunktiv II?', 'Wenn der Konjunktiv I genauso klingt wie die normale Form. Aus „sie haben“ wird dann „sie hätten“, aus „sie können“ wird „sie könnten“.'],
+  ['diagramm', 'Was sind Prozentpunkte?', 'So nennt man den Abstand zwischen zwei Prozentwerten. Von 40 Prozent auf 60 Prozent sind es 20 Prozentpunkte mehr.'],
+  ['diagramm', 'Muss ich alle Zahlen nennen?', 'Nein. Nimm den höchsten Wert, den niedrigsten oder eine große Veränderung, je nachdem, was zu deinem Schwerpunkt passt. Sag auch, was die Zahl bedeutet.'],
+  ['aufbau start wissen', 'Was ist eine Überleitung?', 'Ein Satz oder Satzanfang, der zwei Absätze verbindet. Beispiele: „Ein weiterer wichtiger Aspekt ist …“ oder „Damit eng verbunden ist …“.'],
+  ['start wissen schreiben', 'Was ist der Unterschied zwischen Informieren und Argumentieren?', 'Beim Informieren erklärst du ein Thema sachlich. Beim Argumentieren willst du jemanden von deiner Meinung überzeugen. In dieser Arbeit informierst du nur.'],
+  ['start wissen schreiben', 'Welche Zeitform nehme ich?', 'Das Präsens: „Die Grafik zeigt …“. Nur wenn du über früher schreibst, nimmst du die Vergangenheit: „2015 waren es noch 62 Prozent.“'],
+  ['start spiele', 'Wie teile ich mir die Zeit ein?', 'Etwa ein Drittel fürs Lesen und Planen, dann schreiben, am Ende zehn bis fünfzehn Minuten zum Überarbeiten. Den genauen Plan für deine Minuten findest du unter „Wissen“.'],
+];
