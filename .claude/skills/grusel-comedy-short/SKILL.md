@@ -29,7 +29,7 @@ Rückmeldung ergänzen.** Vor einem Umbau immer die alte Version sichern: Sagt d
 2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,
    damit sie sich im Bau unterscheiden und keine Vorlage nachmachen.
 3. **Bauplan** ausfüllen (unten). Zuerst das Ende festlegen, denn der Hinweis darauf muss ins erste Bild.
-4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` und `references/comedy-timing.md` lesen. **Erzählt jemand in der Ich-Form (Storytime), dazu `references/storytime.md`**, dort stehen auch Kamera- und Geräuschliste. Neben jede Szene den eigenen kleinen Witz schreiben.
+4. **Skript** schreiben. **Zuerst `references/anfang.md`: Alles passiert gerade jetzt, der Erzähler sagt etwas Harmloses, und das Bild zeigt gleichzeitig die Gefahr. Nie "Neulich ist ... passiert".** Dann `references/dialog-und-mimik.md` und `references/comedy-timing.md` lesen. Für kleine Geschichten im Haus dazu `references/storytime.md` (Kamera- und Geräuschliste). Neben jede Szene den eigenen kleinen Witz schreiben.
 5. **Prüfen:** `python3 scripts/check_script.py <datei.md>` (rechnet aus den Wörtern die Länge, statt sie zu
    raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`

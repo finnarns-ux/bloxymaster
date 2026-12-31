@@ -26,7 +26,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "nicht mehr so wie eine KI anhört" | Mehrere Versuche je Satz, messen, besten nehmen |
 | "mach da gratis" | Nur kostenlose Werkzeuge |
 | "mit den Stimmen machen wir nicht weiter, wir verbessern die Personen" | Brunos Stimme so lassen, Arbeit in Figuren stecken |
-| Lange Liste: Storytime, Ich-Erzähler, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
+| Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
 **Umbau von "Ein Stern." zu Version 2** (Nutzer: "Wie machen wir das noch besser", dann "Mach das mal"). Version 1 ist gesichert.
@@ -68,6 +68,18 @@ Alle Messwerte, Farbpaare und Regler: `farben.md`.
 
 Die Regel "in der ersten halben Sekunde kracht etwas" aus Version 2 ist damit ersetzt: Die Gefahr ist sofort groß zu sehen, darf aber leise sein. Geräusche unter einem Satz (Türknarren, Schritte) leise halten, sonst versteht man das Wort nicht.
 
+**Version 5 von "Ein Stern."** (Nutzer schickt drei Vorbilder noch einmal: "die sind auch in der jetzt Perspektive, also gerade bricht einer ein, guck dir genau an, wie die aufgebaut sind, vom Anfang an").
+Zurücknehmen: `git log --grep "Ein Stern. Version 5"`, dann `git revert <Nummer>`.
+
+| Schwach vorher | Neue Regel | So gebaut |
+|---|---|---|
+| "Neulich ist bei uns einer eingebrochen", alles schon vorbei | **Alles passiert gerade jetzt.** Gegenwart, Er-Form | "Zwei Uhr nachts. Bruno macht sich ein Käsebrot. Sonst ist alles ruhig." |
+| Erzähler sagte dasselbe wie das Bild | **Ton harmlos, Bild gefährlich** | Beim harmlosen Satz schleicht der Einbrecher ins Haus, bei "ruhig" knarrt die Diele |
+| Bruno merkte den Einbrecher erst, als der ihn ansprach | **Der Held stellt müde fest, was gerade passiert** | "Toll. Gerade bricht hier einer ein." |
+| Erzähler sprach fünfmal dazwischen | **Der Erzähler redet am Anfang, danach reden die Figuren** | nur noch drei Einsätze |
+
+Alles zum Anfang: `anfang.md`.
+
 ## Verworfen
 | Was | Warum |
 |---|---|
@@ -75,4 +87,5 @@ Die Regel "in der ersten halben Sekunde kracht etwas" aus Version 2 ist damit er
 | Müllmonster und Zahnfee | zu krass, keine normalen Leute |
 | Bezahlte Dienste | Nutzer möchte kein Geld ausgeben |
 | Blasse, gedämpfte Farben aus Version 3 | "so blass, ich will kräftige". Die Ordnung (kühl gegen warm, blaue Schatten) bleibt |
+| Nacherzählen in der Vergangenheit ("Neulich ..."), Ich-Erzähler | Vorbilder spielen im Jetzt |
 | Einbrecher springt zur Tür herein (Version 2) | soll schleichen |

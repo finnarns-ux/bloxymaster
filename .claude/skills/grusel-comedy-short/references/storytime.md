@@ -1,7 +1,7 @@
-# Storytime-Comedy: einer erzählt, was ihm passiert ist
+# Storytime-Comedy: eine kleine Geschichte, die gerade passiert
 
 Der Nutzer hat diese Form mit einer langen Liste bestellt. Hier steht, wie man jeden Punkt umsetzt.
-Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", Version 4 mit 20 Szenen, kräftigen Farben und Schleich-Anfang, Nacht und Tag, Flur und Küche). Was Version 2 bis 4 anders machen, steht im `lernheft.md` unter "Auf Probe".
+Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", Version 5 mit 19 Szenen, alles passiert gerade jetzt, kräftige Farben, Schleich-Anfang, Nacht und Tag, Flur und Küche). Was Version 2 bis 5 anders machen, steht im `lernheft.md` unter "Auf Probe".
 
 ## Eigene Figuren, auch wenn die Bestellung nach dem Vorbild klingt
 Ein kleiner kahler Junge im blauen Hoodie und ein dünner langhaariger Einbrecher im grünen Mantel sind fast genau Figuren aus den
@@ -10,18 +10,18 @@ blauen Hoodie, dunkle Hose und Turnschuhe, behält aber Haare und Klebeband-Bril
 Dem Nutzer in einem Satz sagen, was man geändert hat.
 
 ## Der Erzähler
-- **Ich-Form, Vergangenheit, sofort rein:** "Neulich ist bei uns einer eingebrochen. Leider war er enttäuscht." Kein "Hallo", kein "Heute erzähle ich euch".
-- **Der zweite Satz ist schon der Witz.** Der erste ist normal, der zweite passt nicht dazu.
-- Er erzählt **untertrieben**, das Bild zeigt das Drama: "Das hat ihn verletzt." und dazu eine einzelne Träne.
-- Höchstens 5 bis 6 Erzählersätze in 45 Sekunden. Den Rest spielen die Figuren selbst, sonst ist es ein Hörbuch.
+- **Gegenwart und Er-Form, sofort rein:** "Zwei Uhr nachts. Bruno macht sich ein Käsebrot. Sonst ist alles ruhig." Kein "Neulich", kein "Hallo", kein "Heute erzähle ich euch". Warum und wie: `anfang.md`. (Ich-Form in der Vergangenheit war Version 1 bis 4, der Nutzer wollte sie nicht. Nur noch, wenn sie ausdrücklich bestellt wird.)
+- **Der Witz ist der Widerspruch zum Bild.** Die Sätze klingen harmlos, das Bild zeigt gleichzeitig die Gefahr.
+- Er erzählt **untertrieben**, das Bild zeigt das Drama: "Das tut ihm weh." und dazu eine einzelne Träne.
+- Höchstens 3 bis 4 Einsätze des Erzählers in 45 Sekunden, der größte ganz am Anfang. Den Rest spielen die Figuren selbst, sonst ist es ein Hörbuch.
 - Er erklärt nie, was man sieht. Er sagt, was er **darüber denkt**.
-- Eigene Stimme, etwas tiefer und ruhiger als die Figur (143 zu rund 200 Hz). Es ist Bruno, der es später erzählt.
+- Eigene Stimme, etwas tiefer und ruhiger als die Figur (143 zu rund 200 Hz). Der Erzähler ist eine eigene Person, nicht Bruno.
 
 ## Bau in 45 Sekunden
 | Teil | Zeit | Beispiel |
 |---|---|---|
-| Absurder Anfang | 0 bis 5 s | Einbrecher in der Tür, enttäuschtes Gesicht |
-| Kleiner Wunsch | bis 8 s | "Ich wollte nur ein Käsebrot." |
+| Harmloser Satz, Gefahr im Bild | 0 bis 5 s | "Sonst ist alles ruhig.", dazu schleicht einer ins Haus |
+| Held stellt es müde fest | bis 9 s | "Toll. Gerade bricht hier einer ein." |
 | Treffen | bis 16 s | "Keine Bewegung!" "Ich kaue nur." |
 | Suche geht schief | bis 25 s | nur Plastik, dann ein Senfglas |
 | Beleidigung trifft | bis 32 s | Wischmopp, Träne |
