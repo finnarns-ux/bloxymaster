@@ -75,3 +75,11 @@ Der Wechsel erzählt allein, dass Zeit vergangen ist. Kein Schriftzug nötig, we
 - **Rückenansicht beim Schimpfen:** Wer etwas über die Schulter wirft, dreht dabei den ganzen Körper zur Kamera.
 - **Salto zu schnell durchs Bild:** Erst fast auf der Stelle drehen, in Zeitlupe schweben, dann erst hinausfliegen. Die Kamera zeigt danach die Tür, sonst knallt sie außerhalb des Bildes.
 - **Perücke sah aus wie ein Helm mit Zöpfen:** Mittelscheitel mit vielen flachen Strähnen und offene Stirn. Weil sie abnehmbar ist, passt sie kleiner auch dem Dackel.
+- **Tür ging durch den Einbrecher durch:** Sie schwingt nach außen. Wer davor wartet, steht mindestens 1,6 m weg und macht erst nach dem Öffnen einen Schritt vor.
+- **Schulter im Vordergrund:** höchstens ein Zehntel des Bildes am Rand, sonst verdeckt sie das Gesicht des Sprechers.
+- **Vier Antworten, viermal dasselbe Bild:** Jede Antwort von Bruno bekommt eine eigene Kamera (gerade, über die Schulter, von unten, ganz nah).
+- **Kurze Sätze klangen tiefer als lange** ("Ich kaue nur." 110 bis 121 Hz, lange Sätze 166 bis 175 Hz). Acht statt vier Versuche machen und den höchsten nehmen (137 Hz).
+- **Zu lang (46,8 s):** Pausen um je 0,05 bis 0,15 s gekürzt, vor den Pointen fast nichts. Ergebnis 45,0 s.
+
+## Messwerte der fertigen Folge
+45,0 s · 19 Szenen (im Schnitt 2,4 s) · 28,6 s Sprache · −14,4 LUFS, Spitze −1,4 dB · alle 18 Sätze mit Musik und Geräuschen verständlich.
