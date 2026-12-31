@@ -59,3 +59,16 @@ Erfahrungswerte, noch nicht an diesen Stimmen getestet. Immer erst einen Satz er
 Clip einer Figur (10 bis 30 s) an `POST https://api.elevenlabs.io/v1/similar-voices` schicken (`audio_file`, `top_k`). Beim
 Test hat die Suche kein Guthaben verbraucht. Standardstimmen wie Will oder Brian tauchen dort nicht auf, sie lagen aber
 bei allen Rollen der Tabelle niedriger. Am nächsten dran war Jessica bei der Mama (0,74 gegen 0,78).
+
+## Deutsch mit kostenlosem Konto (ausprobiert)
+Über das Skript gehen beim kostenlosen Konto nur die Standardstimmen. Timmy und andere Bibliotheksstimmen melden Fehler 402.
+Diese Besetzung lief in der Folge "Die Zahnfee". Eine Abschrift des fertigen Videos traf fast jedes Wort, nur ein gelispelter Satz kam falsch an:
+
+| Rolle | Stimme | voice_id | Einstellung |
+|---|---|---|---|
+| Bruno | Will | bIHbv24MWmeRgasZH58o | Stabilität 0,72, Tempo 0,98, 2 Halbtöne höher |
+| Erzähler | Brian | nPczCjzI2devNBz1zQrb | Stabilität 0,5, Tempo 1,08 |
+| feine, böse Dame | Lily | pFZP5JQG7iQjIQuC4Bku | Stabilität 0,45, für Panik 0,35 |
+| tiefes Monster | Callum | N2lVS1w4EtoT3dr4eOWO | 5 Halbtöne tiefer |
+
+Es sind englische Stimmen, die Deutsch sprechen. Ein leichter Akzent ist möglich. Ob sie passen, entscheidet der Nutzer beim Anhören.

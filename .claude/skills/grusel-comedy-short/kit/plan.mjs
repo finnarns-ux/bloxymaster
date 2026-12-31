@@ -1,0 +1,6 @@
+// node plan.mjs <folge.js> <stimmen-ordner> <plan.json>   macht aus den Szenen den Tonplan für ton.py
+import { readFileSync, writeFileSync } from 'node:fs'; import vm from 'node:vm'; import path from 'node:path';
+const [folge, ordner, ziel] = process.argv.slice(2); if (!ziel) { console.error('Aufruf: node plan.mjs <folge.js> <stimmen-ordner> <plan.json>'); process.exit(2); }
+const S = vm.runInNewContext(readFileSync(path.join(import.meta.dirname, 'studio.js'), 'utf8') + '\n' + readFileSync(folge, 'utf8') + '\nFOLGE', { console }), P = { dauer: 0, musik: { tempo: S.tempo || 116, stopp: [] }, geraeusche: [], stimmen: [] }; let a = 0; const r = x => Math.round(x * 1000) / 1000;
+for (const s of S.szenen) { for (const z of s.zeilen || []) if (z.id) P.stimmen.push([path.relative(path.dirname(path.resolve(ziel)), path.resolve(ordner, z.id + '.wav')), r(a + z.a), z.laut || S.laut?.[z.id] || 1]); for (const [t, n, l] of s.laute || []) P.geraeusche.push([r(a + t), n, l ?? 1]); if (s.stille) { const [x, y] = s.stille === true ? [0, s.dauer] : s.stille, v = P.musik.stopp.at(-1); if (v && Math.abs(v[1] - (a + x)) < .05) v[1] = r(a + y); else P.musik.stopp.push([r(a + x), r(a + y)]); } a += s.dauer; }
+P.dauer = r(a); writeFileSync(ziel, JSON.stringify(P)); console.log(`${S.szenen.length} Szenen, ${P.dauer} s, ${P.stimmen.length} Sätze`);

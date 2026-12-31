@@ -1,0 +1,188 @@
+{
+ "sprache": "de",
+ "besetzung": {
+  "Erzähler": {
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "stabilitaet": 0.5,
+   "tempo": 1.08
+  },
+  "Bruno": {
+   "voice_id": "bIHbv24MWmeRgasZH58o",
+   "stabilitaet": 0.72,
+   "tempo": 0.98,
+   "halbtoene": 2
+  },
+  "Zahnfee": {
+   "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+   "stabilitaet": 0.45,
+   "modell": "eleven_flash_v2_5"
+  },
+  "Bettmonster": {
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "stabilitaet": 0.5,
+   "modell": "eleven_flash_v2_5",
+   "halbtoene": -5
+  }
+ },
+ "zeilen": [
+  {
+   "id": "e1",
+   "wer": "Erzähler",
+   "text": "Unter Brunos Kissen liegt ein Euro. Von der Zahnfee."
+  },
+  {
+   "id": "e2",
+   "wer": "Erzähler",
+   "text": "Das Problem ist nur: Bruno fehlt gar kein Zahn."
+  },
+  {
+   "id": "b1",
+   "wer": "Bruno",
+   "text": "Geld ist Geld."
+  },
+  {
+   "id": "e3",
+   "wer": "Erzähler",
+   "text": "Dann geht das Fenster auf. Sie hat sich nicht geirrt. Sie hat im Voraus bezahlt."
+  },
+  {
+   "id": "f1",
+   "wer": "Zahnfee",
+   "text": "Guten Abend, mein Schatz. Ich hole meine Zähne."
+  },
+  {
+   "id": "b2",
+   "wer": "Bruno",
+   "text": "Alle? Für einen Euro?"
+  },
+  {
+   "id": "e4",
+   "wer": "Erzähler",
+   "text": "Zwanzig Zähne in einer Nacht. Das letzte Kind isst bis heute nur Suppe."
+  },
+  {
+   "id": "b3",
+   "wer": "Bruno",
+   "text": "Welche Suppe?"
+  },
+  {
+   "id": "f2",
+   "wer": "Zahnfee",
+   "text": "Mund auf."
+  },
+  {
+   "id": "b4",
+   "wer": "Bruno",
+   "text": "Haben Sie einen Termin?"
+  },
+  {
+   "id": "f3",
+   "wer": "Zahnfee",
+   "text": "Zucker? Das ist schlecht für meine Zähne."
+  },
+  {
+   "id": "e6",
+   "wer": "Erzähler",
+   "text": "Und sie kippt alles aus dem Fenster."
+  },
+  {
+   "id": "b5",
+   "wer": "Bruno",
+   "text": "Das war noch knusprig."
+  },
+  {
+   "id": "b6",
+   "wer": "Bruno",
+   "text": "Weißt du, wie lange Müsli knusprig bleibt? Drei Minuten! Drei!",
+   "stabilitaet": 0.28
+  },
+  {
+   "id": "b7",
+   "wer": "Bruno",
+   "text": "Kurze Frage. Ein Zahn, ein Euro?"
+  },
+  {
+   "id": "f4",
+   "wer": "Zahnfee",
+   "text": "So ist die Regel."
+  },
+  {
+   "id": "b8",
+   "wer": "Bruno",
+   "text": "Egal, wessen Zahn?"
+  },
+  {
+   "id": "f5",
+   "wer": "Zahnfee",
+   "text": "Egal, wessen... oh.",
+   "stabilitaet": 0.4
+  },
+  {
+   "id": "f6",
+   "wer": "Zahnfee",
+   "text": "Daf ift mein Gebiff!",
+   "stabilitaet": 0.35
+  },
+  {
+   "id": "b9",
+   "wer": "Bruno",
+   "text": "Zweiunddreißig Zähne. Macht zweiunddreißig Euro."
+  },
+  {
+   "id": "f7",
+   "wer": "Zahnfee",
+   "text": "Fo viel hab ich nicht!",
+   "stabilitaet": 0.35
+  },
+  {
+   "id": "b10",
+   "wer": "Bruno",
+   "text": "Dann arbeitest du es ab."
+  },
+  {
+   "id": "e8",
+   "wer": "Erzähler",
+   "text": "Seitdem steht jede Nacht eine Fee an Brunos Bett."
+  },
+  {
+   "id": "f8",
+   "wer": "Zahnfee",
+   "text": "Noch fwei Minuten knufprig."
+  },
+  {
+   "id": "b11",
+   "wer": "Bruno",
+   "text": "Danke."
+  },
+  {
+   "id": "b12",
+   "wer": "Bruno",
+   "text": "Und der Euro? War der im Voraus?"
+  },
+  {
+   "id": "f9",
+   "wer": "Zahnfee",
+   "text": "Ich zahle nie im Vorauf."
+  },
+  {
+   "id": "e9",
+   "wer": "Erzähler",
+   "text": "Moment. Bruno fehlt kein Zahn. Wer hat dann einen verloren?"
+  },
+  {
+   "id": "m1",
+   "wer": "Bettmonster",
+   "text": "Ich."
+  },
+  {
+   "id": "e10",
+   "wer": "Erzähler",
+   "text": "Muss Bruno den Euro teilen? Schreib ja oder nein."
+  },
+  {
+   "id": "b13",
+   "wer": "Bruno",
+   "text": "Nein."
+  }
+ ]
+}

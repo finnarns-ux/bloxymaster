@@ -152,6 +152,8 @@ Ordner `kit/`, geprüft in dieser Umgebung. Braucht Node, Playwright mit Chromiu
 | `studio.js` | zeichnet alles: `bruno`, `monster`, `haus`, `strasse`, `kueche`, `treppe`, `schale`, `packung`, `telefon`, `uhr`, `untertitel`, `karte`, `knoepfe`, `kamera` |
 | `folge-demo.js` | fertiges Beispiel, 24 s, zum Kopieren |
 | `folge-muster.js` | Musterblatt mit allen Gesichtern, Mündern, Monstern und Orten |
+| `folge-zahnfee.js`, `zeilen-zahnfee.json` | ganze Folge auf Deutsch, 81 s, 33 Szenen, eigener Bösewicht und eigenes Zimmer. **Beste Vorlage für neue Folgen** |
+| `plan.mjs` | macht aus den Szenen automatisch den Tonplan |
 | `render.mjs` | macht Kontrollbilder oder das fertige Video |
 | `ton.py`, `ton-demo.json` | Musik, Geräusche, Stimmen mischen |
 | `stimmen.py`, `zeilen-beispiel.json` | Stimmen über ElevenLabs mit Zeiten je Buchstabe |
@@ -173,13 +175,15 @@ Neue Figur: `bruno` kopieren, Haare, Kleidung und Schuhe tauschen, Gesicht und M
 ## 12 Ganze Folge Schritt für Schritt
 1. Skript schreiben und mit `scripts/check_script.py` prüfen.
 2. Zeilen in `zeilen.json` eintragen. `stimmen.py` ohne `--los` zeigt den Preis. Nutzer fragen. Erst **einen** Testsatz erzeugen und
-   anhören lassen, dann den Rest. Der bezahlte Teil des Skripts wurde noch nicht ausprobiert. Kostenlose Konten dürfen manche
-   Bibliotheksstimmen eventuell nur auf der Webseite nutzen. Dann lädt der Nutzer die Töne dort selbst herunter.
-3. Szenenliste anlegen: `zeiten.json` gibt Dauer und Buchstabenzeiten. Pro Satz eine Einstellung, vor jedem Spruch 0,3 bis 0,7 s Luft.
+   anhören lassen, dann den Rest. Kostenlose Konten dürfen über das Skript nur die
+   Standardstimmen nutzen, keine Bibliotheksstimmen (Fehler 402). Welche auf Deutsch funktionieren, steht in `stimmen.md`.
+3. Szenenliste mit `szene({sagt:[pause,'id',pause], uhr, laute, stille, mal})` anlegen. Dauer, Mund und Untertitel rechnet sie aus
+   `zeiten.json` selbst aus. Die Zeiten kommen in `TEXTE`, siehe `folge-zahnfee.js`. Pro Satz eine Einstellung, vor jedem Spruch 0,3 bis 0,7 s Luft.
 4. `folge-demo.js` kopieren und Szenen bauen. Zuerst das erste Bild mit dem versteckten Hinweis und das Schlussbild.
 5. Kontrollbilder rendern, je Szene Mitte und Schluss. **Ansehen** und Fehler beheben. Dem Nutzer die Tafel zeigen.
-6. Tonplan schreiben: Stopps der Musik, Geräusche auf die Bilder, Stimmen mit Startzeit. `ton.py` starten.
-7. Video rendern, Bilder alle 0,5 s ansehen, Länge und Lautheit prüfen, schicken.
+6. Tonplan: `node kit/plan.mjs folge.js stimmen-ordner plan.json`, danach `python3 kit/ton.py plan.json ton.wav`.
+7. Video rendern (81 s Film brauchen etwa 80 s), Bilder ansehen, Standbilder, Länge und Lautheit prüfen. Ton wieder abschreiben
+   lassen (`/v1/speech-to-text`), damit klar ist, dass man jedes Wort über der Musik versteht. Dann schicken.
 
 ## 13 Der 3D-Look (Folge 1 bis 4 und 8)
 Der Baukasten hier macht nur den flachen Look. Für 3D den Skill `cartoon-audio-short` nutzen und so einstellen:
@@ -193,6 +197,8 @@ Der Baukasten hier macht nur den flachen Look. Für 3D den Skill `cartoon-audio-
 - Figur zappelt beim Reden: nimmt ihr die Ruhe und damit den Witz.
 - Augen ganz offen im Normalzustand: wirkt freundlich statt genervt.
 - Monster zu früh ganz sichtbar oder zu niedlich.
-- Uhr überdeckt Gesicht oder Hinweis. Knöpfe liegen auf dem Kopf.
+- Uhr überdeckt Gesicht oder Hinweis. Knöpfe liegen auf dem Kopf. In Totalen große Monster kleiner zeichnen (rund 0,8), damit ihr
+  Kopf unter der Uhr bleibt.
+- Lispeln und Nuscheln als Schreibweise ("Daf ift") nur bei Sätzen, die man auch ohne Ton im Untertitel versteht.
 - Musik läuft über die Pointe.
 - Umlaute stoßen in großen Zahlen und Titeln oben an. Platz lassen.

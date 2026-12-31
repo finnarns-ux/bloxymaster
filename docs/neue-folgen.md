@@ -74,3 +74,39 @@ ernst, bis er bei "Oh nein" selbst nervös wird. Monster zuerst riesig, danach i
 
 **Warum es funktioniert:** "Ich komme jetzt hoch" und "Schuhe aus" kommen beide umgedreht zurück. Bruno gewinnt mit
 dem Telefon des Monsters, ohne Kampf. Die zweite Schüssel sieht man von Anfang an.
+
+## Folge 3: Die Zahnfee (fertig gebaut)
+
+Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter Hinweis: Im ersten Bild lauert unter dem Bett ein Grinsen mit Zahnlücke.
+
+- **Erzähler:** Unter Brunos Kissen liegt ein Euro. Von der Zahnfee.
+- **Erzähler:** Das Problem ist nur: Bruno fehlt gar kein Zahn.
+- **Bruno:** Geld ist Geld.
+- **Erzähler:** Dann geht das Fenster auf. Sie hat sich nicht geirrt. Sie hat im Voraus bezahlt.
+- **Zahnfee:** Guten Abend, mein Schatz. Ich hole meine Zähne.
+- **Bruno:** Alle? Für einen Euro?
+- **Erzähler:** Zwanzig Zähne in einer Nacht. Das letzte Kind isst bis heute nur Suppe.
+- **Bruno:** Welche Suppe?
+- **Zahnfee:** Mund auf.
+- **Bruno:** Haben Sie einen Termin?
+- **Zahnfee:** Zucker? Das ist schlecht für meine Zähne.
+- **Erzähler:** Und sie kippt alles aus dem Fenster.
+- **Bruno:** Das war noch knusprig.
+- **Bruno:** Weißt du, wie lange Müsli knusprig bleibt? Drei Minuten! Drei!
+- **Bruno:** Kurze Frage. Ein Zahn, ein Euro?
+- **Zahnfee:** So ist die Regel.
+- **Bruno:** Egal, wessen Zahn?
+- **Zahnfee:** Egal, wessen... oh.
+- **Zahnfee:** Daf ift mein Gebiff!
+- **Bruno:** Zweiunddreißig Zähne. Macht zweiunddreißig Euro.
+- **Zahnfee:** Fo viel hab ich nicht!
+- **Bruno:** Dann arbeitest du es ab.
+- **Erzähler:** Seitdem steht jede Nacht eine Fee an Brunos Bett.
+- **Zahnfee:** Noch fwei Minuten knufprig.
+- **Bruno:** Danke.
+- **Bruno:** Und der Euro? War der im Voraus?
+- **Zahnfee:** Ich zahle nie im Vorauf.
+- **Erzähler:** Moment. Bruno fehlt kein Zahn. Wer hat dann einen verloren?
+- **Bettmonster:** Ich.
+- **Erzähler:** Muss Bruno den Euro teilen? Schreib ja oder nein.
+- **Bruno:** Nein.

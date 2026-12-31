@@ -27,6 +27,8 @@ def ping(): t = T(.9); return (np.sin(2*np.pi*1318*t) + .5*np.sin(2*np.pi*1976*t
 def steigen(): d = 1.4; e = (T(d) / d) ** 2.4; return (.6 * gleit(80, 460, d) + .5 * tief(rausch(d), 2400)) * e
 def dampf(): d = .9; return hoch(rausch(d), 2600) * ab(d, 3.4) * .7
 def riss(): x = np.zeros(int(.6 * SR)); [x.__setitem__(slice(i, i + 1400), x[i:i+1400] + rng.standard_normal(1400) * np.exp(-np.arange(1400) / 170)) for i in (rng.random(9) ** 2 * (len(x) - 1500)).astype(int)]; return hoch(x, 900) * .8
+def wind(): d = 1.8; t = T(d); return tief(rausch(d), 700 + 0) * np.sin(np.pi * t / d) * (.6 + .4 * np.sin(2*np.pi*2.2*t))
+def kasse(): x = np.zeros(int(1.1 * SR)); k = klick(); x[:len(k)] += k; p = ping(); x[4400:4400+len(p)] += p * 1.4; return x
 def angst(): t = T(1.2); return (np.sin(2*np.pi*(233 + 5*np.sin(2*np.pi*6*t))*t) + np.sin(2*np.pi*247*t)) * np.minimum(1, t * 9) * ab(1.2, 2.4) * .5
 def musik(d, tempo, stopp):
     x = np.zeros(int((d + 2) * SR)); b = 60 / tempo; N = [38, 38, 41, 37]  # Bass: D D F Cis, dadurch leicht schief
@@ -44,11 +46,12 @@ def rms(x): a = x[np.abs(x) > .01 * (np.abs(x).max() + 1e-9)]; return np.sqrt(np
 def main():
     if len(sys.argv) != 3: sys.exit(__doc__)
     ordner = os.path.dirname(os.path.abspath(sys.argv[1])); P = json.load(open(sys.argv[1])); d = P["dauer"]; n = int(d * SR); st = np.zeros(n); g = np.zeros(n)
-    for f, a in P.get("stimmen", []):
+    for e in P.get("stimmen", []):
+        f, a, laut = e[0], e[1], (e[2] if len(e) > 2 else 1)
         with wave.open(os.path.join(ordner, f)) as w:
             if w.getframerate() != SR or w.getsampwidth() != 2: sys.exit(f"{f}: bitte als 16-Bit-WAV mit 44100 Hz speichern")
             y = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1) / 32768
-        y = y * .14 / rms(y); i = int(a * SR); y = y[:max(0, n - i)]; st[i:i+len(y)] += y
+        y = y * .14 * laut / rms(y); i = int(a * SR); y = y[:max(0, n - i)]; st[i:i+len(y)] += y
     m = P.get("musik"); mu = musik(d, m.get("tempo", 116), m.get("stopp", [])) if m else np.zeros(n); mu = mu * (.14 * 10 ** (-14 / 20)) / rms(mu) if m else mu
     for e in P.get("geraeusche", []):
         a, name, laut = e[0], e[1], (e[2] if len(e) > 2 else 1); y = globals()[name](); y = y / np.abs(y).max() * .34 * laut; i = int(a * SR); y = y[:max(0, n - i)]; g[i:i+len(y)] += y

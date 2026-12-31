@@ -58,6 +58,7 @@ function mund(art, w, f = F.linie, schrei = 0) { // Mitte 0,0 ; w = Grundbreite
   if (art === 'strich' || art === 'zu') return strich([[-w / 2, 0], [w / 2, 0]], f, w * .13);
   if (art === 'schief') return strich([[-w / 2, 4], [w * .15, 8], [w / 2, -w * .16]], f, w * .13, 1);
   if (art === 'traurig') return strich([[-w / 2, w * .16], [0, -w * .28], [w / 2, w * .16]], f, w * .13, 1);
+  if (art === 'zaehne') { kasten(-w * .66, -w * .3, w * 1.32, w * .6, innen, w * .26); kasten(-w * .58, -w * .22, w * 1.16, w * .44, F.weiss, w * .18); for (let i = 1; i < 7; i++) strich([[-w * .58 + i * w * .166, -w * .2], [-w * .58 + i * w * .166, w * .2]], '#CDBFA6', 2.5); return strich([[-w * .56, 0], [w * .56, 0]], '#CDBFA6', 3); }
   const m = { klein: [.28, .13], oval: [.22, .24], breit: [.46, .2], auf: [.36, .36], schrei: [.62, .52] }[art];
   const a = w * m[0], b = w * m[1];
   c.save(); c.beginPath(); c.ellipse(0, 0, a, b, 0, 0, 7); c.fillStyle = innen; c.fill(); c.clip();
@@ -263,6 +264,22 @@ function untertitel(s, t, a) { // *Wort* wird farbig. Mitte bei 75 % der Höhe
 function karte(t, titel, wort, sache) { strahlen(t, '#2C1B40', '#4A3148', 540, 930); const p = 1 + .14 * (1 - raus(t / .22)); bei(540, 930, () => { text(titel, 0, -375, 190, '#fff', { osw: 1, rand: 34 }); sache(); kasten(-370, 320, 740, 165, 'rgba(16,9,22,.72)', 82); text(wort, 0, 406, 112, F.gold, { osw: 1 }); }, 0, p * (1 + t * .03)); }
 function knoepfe(t, l, r) { [[l, 300, '#2F9E68', 0], [r, 780, '#CF4B57', .12]].forEach(([s, x, f, d]) => { const k = feder((t - d) / .45); if (k <= 0) return; bei(x, 470, () => { kasten(-206, -70, 412, 140, '#160E1E', 70); kasten(-194, -58, 388, 116, f, 58); kasten(-170, -48, 340, 34, 'rgba(255,255,255,.22)', 17); text(s, 0, 5, 74, '#fff', { osw: 1 }); }, 0, k * (1 + .025 * Math.sin(t * 6 + x))); }); }
 function dampf(x, y, t) { for (const d of [-1, 1]) for (let i = 0; i < 5; i++) { const k = (t * 1.4 + i / 5) % 1; oval(x + d * (40 + k * 190), y - k * 130, 16 + k * 42, 14 + k * 36, `rgba(255,240,230,${.6 * (1 - k)})`); } }
+
+// ---------- Szenen aus Stimmen bauen ----------
+// TEXTE = {id:{wer, text, dauer, zeiten, ut}}. ut = 'Unter Brunos *Kissen* | liegt ein *Euro.*' (| trennt Untertitel, * färbt)
+// szene({sagt:[pause,'id',pause,'id',pause], mal, uhr, oben, laute:[[t,name,stärke]], stille:[a,b]}) rechnet Dauer, Mundzeiten und Untertitel aus.
+function szene(o) {
+  let t = 0; const zeilen = [], ut = [];
+  for (const q of o.sagt || []) { if (typeof q === 'number') { t += q; continue; }
+    const z = TEXTE[q], a = t, b = a + Math.max(.3, z.dauer - .3), teile = (z.ut || z.text).split('|').map(x => x.trim()); let suche = 0;
+    const starts = teile.map(p => { const roh = p.replace(/\*/g, ''), i = Math.max(suche, z.text.indexOf(roh.split(' ')[0], suche)); suche = i + roh.length; return a + (z.zeiten?.[i] ?? 0); });
+    teile.forEach((p, i) => ut.push([starts[i], i + 1 < teile.length ? starts[i + 1] : b + .35, p])); zeilen.push({ id: q, wer: z.wer, text: z.text, a, b, zeiten: z.zeiten?.map(x => x + a) }); t = b; }
+  return { ...o, dauer: o.dauer ?? t, zeilen, ut: ut.map(([a, b, p], i) => [a, Math.min(b, ut[i + 1]?.[0] ?? b), p]) };
+}
+const wer = (t, s, w) => (s.zeilen || []).find(z => z.wer === w && t >= z.a && t <= z.b);
+const mundVon = (t, s, w, ruhe = 'strich') => mundBei(t, wer(t, s, w), ruhe);
+const offen = art => ({ klein: .3, oval: .55, breit: .5, auf: 1, schrei: 1 }[art] || 0);
+const schnitt = (t, ...teile) => { let i = teile.length - 1; while (i && t < teile[i][0]) i--; teile[i][1](t - teile[i][0]); }; // schnitt(t,[0,fnA],[1.6,fnB])
 
 // ---------- Ablauf ----------
 // Folge = {szenen:[{dauer, uhr:[titel, wert], zeilen:[{wer,text,a,b}], ut:[[a,b,'TEXT *WORT*']], mal(t, sz)}]}
