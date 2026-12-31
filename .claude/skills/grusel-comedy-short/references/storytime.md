@@ -81,5 +81,7 @@ Der Wechsel erzählt allein, dass Zeit vergangen ist. Kein Schriftzug nötig, we
 - **Kurze Sätze klangen tiefer als lange** ("Ich kaue nur." 110 bis 121 Hz, lange Sätze 166 bis 175 Hz). Acht statt vier Versuche machen und den höchsten nehmen (137 Hz).
 - **Zu lang (46,8 s):** Pausen um je 0,05 bis 0,15 s gekürzt, vor den Pointen fast nichts. Ergebnis 45,0 s.
 
+- **Gesicht beim Erstarren halb abgeschnitten:** Beim Schleichen lehnt er sich vor, der Kopf ist weiter vorn als die Füße. Kamera auf den Kopf richten, nicht auf die Standstelle.
+
 ## Messwerte der fertigen Folge
-45,0 s · 20 Szenen (im Schnitt 2,2 s) · 28,6 s Sprache · −14,9 LUFS, Spitze −1,6 dB (Begrenzer auf 0,7, weil es gleich im ersten Bild kracht) · alle 18 Sätze mit Musik und Geräuschen verständlich.
+45,0 s · 19 Szenen (im Schnitt 2,4 s) · 28,2 s Sprache · −14,7 LUFS, Spitze −1,3 dB · alle 17 Sätze mit Musik und Geräuschen verständlich.
