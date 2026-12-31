@@ -20,6 +20,10 @@ Mutter, Mr. Nighty und die anderen nicht auftreten lassen, keine Folge nacherzä
 immer eine Tasse Kakao mit der Aufschrift "NEIN.". Dazu gehören seine Mutter, vor der alle Angst haben, und Dackel Wurst. Will der Nutzer eine andere Figur, braucht sie
 dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidung, **eine Sache, die ihr heilig ist**.
 
+## Zuerst lesen: das Lern-Heft
+`references/lernheft.md` sammelt alles, was der Nutzer zum Stil gesagt hat, und was davon gilt, auf Probe ist oder verworfen wurde. **Vor jeder Folge lesen, nach jeder
+Rückmeldung ergänzen.** Vor einem Umbau immer die alte Version sichern: Sagt der Nutzer am Ende "nicht gut", kommt alles zurück.
+
 ## Ablauf
 1. **Wunsch klären.** Neue Idee, fertiges Skript oder Video? Fehlt nur Kleinkram, sinnvoll entscheiden und sagen.
 2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,
