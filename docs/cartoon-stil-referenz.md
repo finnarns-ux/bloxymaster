@@ -2,7 +2,7 @@
 
 Notizen aus vier TikTok-Videos, nur als Vorlage für den **Stil**. Nox, sein Hund und die Namen gehören
 dem Kanal: für eigene Videos eine eigene Figur und eine eigene Stadt bauen.
-Grundlage: Einzelbilder und Untertitel. Der Ton wurde nicht ausgewertet. Farbwerte sind aus
+Grundlage: Einzelbilder, Untertitel, Abschrift des Tons und gemessene Pausen/Tonhöhe. Farbwerte sind aus
 Einzelbildern gemessen und schwanken mit dem Licht.
 
 ## 1. Die Hauptfigur
@@ -135,3 +135,29 @@ gemalte Flächen, heller Rand am Kopf, unscharfer Hintergrund.
 | Park | Maple Park | Skinwalker als Hund | Stock werfen, echter Hund kommt |
 | Fenster | Zimmer, Haus Miller | Stalker im Nachbarhaus | Schuss durchs Fenster |
 | Einbrecher | Flur, Küche | Killer mit Messer | Tritt, dann Pistole |
+
+## 6. Wie Nox redet
+
+**Messwerte:** meist nur 4 Wörter am Stück (Median), etwa 3,5 Wörter pro Sekunde, davor rund 0,7 Sekunden
+Pause. Stimme etwas höher als die des Erzählers (Tonhöhe grob gemessen, Musik läuft mit).
+Er wird fast nie laut. Die Pause vor dem Satz ist der halbe Witz.
+
+**Sieben Arten von Nox-Sätzen**
+| Muster | Beispiel |
+|---|---|
+| Falsche Sorge: ihn stört nur die Kleinigkeit | "You're early. I was still pooping." |
+| Falsches Lob | "Must be a nice-ass park." / "Best driver ever." |
+| Praktische Frage an den Horror | "Does it ever iron it?" / "Does it do homework?" |
+| Den Bösen kleinmachen | "You think you're scaring me with that toothpick?" |
+| Streit mit dem Erzähler | "Nobody does that." / "Whose side are you on?" |
+| Satz kommt als Waffe zurück | "Safety first" (erst Gurt, dann Rauswurf) |
+| Fazit wie ein alter Mann | "Killers these days, pathetic." |
+
+**Blick zum Satz**
+- Vor dem Spruch: erst nur die Augen zum Bösen, Kopf bleibt stehen. Dann langsam blinzeln.
+- Beim Spruch: Lider halb zu, Mund klein, eine Hand zeigt lässig oder Handfläche nach oben.
+- Nach dem Spruch: Mund sofort wieder Strich, 0,5 bis 1 Sekunde nichts tun.
+- Richtig wütend (Brauen schräg) nur kurz vor dem Gegenschlag. Lächeln nur, wenn er schon gewonnen hat.
+
+**Warum es gruselig und lustig zugleich ist:** Bild, Licht, Musik und Monster meinen es ernst. Nur Nox nicht.
+Der Böse wird nach und nach verunsichert, weil keiner Angst hat.
