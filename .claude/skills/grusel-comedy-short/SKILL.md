@@ -1,6 +1,6 @@
 ---
 name: grusel-comedy-short
-description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels), in denen etwas wirklich Gruseliges passiert und die Hauptfigur nur genervt ist. Enthält Humor-Regeln, Satzmuster, Mimik, Figurenbau, Stadt, Look und Folgen-Bauplan aus der Analyse von acht Vorbildern sowie die eigene Figur Bruno. Immer benutzen, wenn es um Bruno, Nox oder "so Videos wie vorhin" geht, um neue Folgen, Ideen, Sprüche, Skripte, Monster oder Storyboards für gruselig-lustige Cartoons, um eine genervte oder coole Figur gegen Monster, oder wenn jemand weitere solche Videos zum Studieren schickt, auch wenn das Wort Skill nicht fällt.
+description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels), in denen etwas wirklich Gruseliges passiert und die Hauptfigur nur genervt ist. Enthält Humor-Regeln, Satzmuster, Mimik, passende ElevenLabs-Stimmen, Figurenbau, Stadt, Look und Folgen-Bauplan aus der Analyse von acht Vorbildern sowie die eigene Figur Bruno. Immer benutzen, wenn es um Bruno, Nox oder "so Videos wie vorhin" geht, um neue Folgen, Ideen, Sprüche, Skripte, Stimmen, Monster oder Storyboards für gruselig-lustige Cartoons, um eine genervte oder coole Figur gegen Monster, oder wenn jemand weitere solche Videos zum Studieren schickt, auch wenn das Wort Skill nicht fällt.
 ---
 
 # Grusel-Comedy-Short
@@ -29,7 +29,7 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
 4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` lesen.
 5. **Prüfen:** `python3 scripts/check_script.py <datei.md>` (rechnet aus den Wörtern die Länge, statt sie zu
    raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
-6. **Video** (wenn gewünscht): `references/welt-und-look.md` lesen und den Skill
+6. **Video** (wenn gewünscht): `references/welt-und-look.md` und `references/stimmen.md` lesen und den Skill
    `cartoon-audio-short` für Bau, Ton und Rendern nutzen, falls vorhanden. Er plant mit nur einer Erzählstimme.
    Hier gibt es mehrere Sprecher, also je Rolle eine Stimme und Untertitel einplanen. Kosten für Stimmen vorher nennen.
 

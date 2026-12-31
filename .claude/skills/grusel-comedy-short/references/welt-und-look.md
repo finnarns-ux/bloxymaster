@@ -3,7 +3,7 @@
 Notizen aus acht Vorbildern von @levrai_nox, nur für die **Machart**. Für eigene Folgen eigene Figuren und Orte bauen.
 Farbwerte sind aus Einzelbildern gemessen und schwanken mit dem Licht.
 
-Inhalt: 1 Figur · 2 Nebenfiguren · 3 Stadt · 4 Farben und Licht · 5 Flacher Look · 6 Umsetzung für Bruno
+Inhalt: 1 Figur · 2 Nebenfiguren · 3 Stadt · 4 Farben und Licht · 5 Flacher Look · 6 Gebäude · 7 Menschen · 8 Umsetzung für Bruno
 
 ## 1. Aufbau der Hauptfigur (am Beispiel Nox)
 
@@ -141,7 +141,46 @@ Einfacher zu bauen als die 3D-Welt und genauso wirksam:
 
 Folge 8 mischt beides: 3D-Straße mit dicken schwarzen Umrissen um die Figuren.
 
-## 6. Umsetzung für Bruno
+**Gemessene Farben, flacher Look:** Haut #D2C192, Hoodie #56596E, Wand lila #493A59, rotes Sofa #7C303C, Haar der Mama
+#9F563A, ihre Jacke etwa #559E96, Haar der falschen Mütter #6D2B28. Schatten im Raum #201020 bis #303040.
+**Folge 8:** Nachthimmel #879CAB, Gehweg #837594, Bademantel #77355A, Bettdecke #593090.
+
+## 6. Baukasten Gebäude
+**So ist ein Haus gebaut**
+1. Einfacher Kasten mit steilem Giebeldach. Waagerechte Bretter als dunkle Linien, dicke helle Leisten an allen Kanten.
+2. Ein rundes Fenster im Giebel, ein großes Sprossenfenster unten, Tür mit Kranz, Fensterläden.
+3. Bunt, aber gedeckt: Rosa, Gelb oder Holz, dazu eine Tür in der Gegenfarbe (Türkis).
+4. Davor immer dieselbe Reihenfolge: Gras, weißer Lattenzaun, Gehweg aus großen Platten, Bordstein, Straße.
+
+**Drei Zustände derselben Straße**
+| Zustand | Himmel | Häuser | Kleinkram |
+|---|---|---|---|
+| Lieb (1) | hellblau, Wolken | frisch, rosa und gelb | Blumen, Hydrant, Kinderbilder |
+| Nacht (2, 3) | tiefblau, Regen | lila im Schatten, warme Fenster | Lichterketten, Laternen, Herbstlaub |
+| Kaputt (8) | graublau, riesiger Mond | grau-lila, Bretter vor Fenstern, leer | kahle Bäume, Risse im Weg, Müllsäcke |
+
+Je gefährlicher, desto weniger Farbe und desto weniger Licht. **Ein warmes Fenster** bleibt fast immer an, dorthin schaut
+das Auge zuerst.
+
+**Innenräume:** Wand immer zweiteilig (Tapete mit Muster oben, Holz unten), breite Dielen, ein runder Teppich, ein Fenster
+nach draußen. Türkis-blaue Wand gegen orange Tür und Holz. Im flachen Look: lila Wand mit feinen Streifen, darin ein Möbel
+in kräftiger Farbe.
+
+**Wiederkehrend im Fenster (6 und 7):** Baum mit roten Früchten und ein Kreuz auf einem Hügel. Man merkt es kaum, es ist
+aber gruselig und zeigt: selbes Haus.
+
+## 7. Baukasten Menschen
+- **Köpfe:** bei Kindern gut ein Viertel der Körperhöhe, bei Erwachsenen weniger. Hals dünn, Schultern schmal, Hände groß
+  und einfach.
+- **Augen verraten alles:** Nox halb zu. Normale Leute offen mit farbiger Iris (Lily grün). Böse haben sehr viel Weiß, kleine
+  Pupillen und dunkle Ringe. Ausnahme Mr. Nighty mit riesigen schwarzen Pupillen.
+- **Haut als Warnung:** lebendig ist warm und hat rosa Wangen. Unecht ist grau, grünlich oder weiß wie Porzellan.
+- **Zähne:** Gute zeigen wenige, kleine und gerade. Bei Bösen sieht man jeden Zahn einzeln, und das Grinsen passt nicht zu den Augen.
+- **Echt und falsch nebeneinander:** gleiche Kleidung, gleiche Form, nur Haut, Zähne und Haarton wechseln (5).
+- **Kleidung:** eine Silhouette, eine Hauptfarbe, ein Merkmal. Nie mehr als drei Farben.
+- **Umriss (8):** Figuren tragen einen dicken schwarzen Rand, die Welt nur dünne Linien. So lösen sie sich vom dunklen Bild.
+
+## 8. Umsetzung für Bruno
 - Augen, Lider und Brauen unter dem Topfschnitt müssen frei bleiben, sie tragen die Mimik.
 - Grüner Bademantel hebt sich von Lila und Blau ab. Hasen-Hausschuhe dürfen mitspielen (Ohren zucken bei Gefahr).
 - Die Müslischüssel ist immer im Bild. Ihr Füllstand kann heimlich die Uhr sein.

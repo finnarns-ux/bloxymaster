@@ -1,0 +1,61 @@
+# Stimmen
+
+Inhalt: Was die Vorbilder machen · Gefundene Stimmen · Besetzung für Bruno · Einstellungen · Selbst suchen
+
+Methode: Sätze jeder Figur aus den Videos geschnitten, in der ElevenLabs-Bibliothek nach ähnlichen Stimmen gesucht und
+zusätzlich mit einem Stimm-Fingerabdruck verglichen (1,0 = gleich). Unter den Clips liegt Musik. Welche Stimme der Kanal
+wirklich benutzt, ist damit **nicht bewiesen**. "Beste gefundene" heißt genau das.
+
+## Was die Vorbilder machen
+| Beobachtung | Wert |
+|---|---|
+| Nox ist in allen acht Folgen dieselbe Stimme | 0,84 bis 0,96 untereinander |
+| Der Erzähler ist in allen acht Folgen dieselbe, andere Stimme | 0,82 bis 0,98 untereinander |
+| Nox gegen Erzähler | nur 0,54 bis 0,75, also klar verschieden |
+| Busfahrer (1) und Einbrecher (4) sind fast gleich | 0,90, wohl eine Stimme für beide Bösen |
+| Der Doppelgänger (6) spricht mit der Stimme von Nox | 0,78 bis 0,93, passend zur Geschichte |
+| Falsche Mütter (5) und echte Mama | 0,79 bis 0,84, ähnlich, aber unterscheidbar |
+| Falscher Vater (5 und 6) | 0,83 untereinander, eigene Stimme |
+| Mr. Nighty (8) | bei keiner anderen Figur über 0,76, eigene Stimme |
+
+Regel daraus: **zwei feste Stimmen** (Hauptfigur, Erzähler) in jeder Folge. Männliche Böse dürfen sich eine tiefe Stimme
+teilen. Wichtige Einzelmonster bekommen eine eigene. Eine Kopie spricht wie das Original, nur viel zu fröhlich.
+
+Klang: Nox jung, nasal, flach. Erzähler männlich, tief, etwa 100 bis 140 Hz. Monster entweder tief und ruhig oder hoch
+und süß. Fast keins brüllt.
+
+## Gefundene Stimmen in der Bibliothek
+"Gratis" heißt: laut ElevenLabs für kostenlose Konten freigegeben. Das gilt für die Webseite, der Weg über die
+Schnittstelle ist nicht getestet.
+
+| Rolle | Stimme | voice_id | Fingerabdruck | Gratis |
+|---|---|---|---|---|
+| Nox | **Timmy - Anxious Nerd** | mrQhZWGbb2k9qWJb5qeA | 0,79 (in 7 von 8 Folgen Platz 1 der Suche) | ja |
+| Nox, 2. Wahl | Goofy - Nasal, Fast-Paced | BRruTxiLM2nszrcCIpz1 | 0,76 | ja |
+| Erzähler | **Hale - Smooth, Confident** | dXtC3XhB9GtPusIpNtQx | 0,82 | ja |
+| Erzähler, 2. Wahl | Dallin | alFofuDn3cOwyoz1i44T | 0,77 (in 4 von 8 Folgen Platz 1 der Suche) | ja |
+| Busfahrer, Einbrecher | Anton - Quality Narration | Oczd9vtoEpTsh7AuR0Kt | 0,72 und 0,74 | ja |
+| Mr. Nighty | Ethereal Husk (rauchige Frauenstimme) | jpUA5miJyO2ygonZPVsO | 0,80, aber nur 3 s Material | ja |
+| Mama | Kristen - Friendly and Casual BFF | Awx8TeMHHpDzbm42nIB6 | 0,78 | ja |
+| Falsche Schwester | Aery - Warm & Friendly | xkdepimrEiIB4ANN0Rqc | 0,83 | nein |
+| Falsche Schwester, gratis | Lola - Soft, Innocent | mHX7OoPk2G45VMAuinIt | 0,76 | ja |
+
+## Besetzung für Bruno
+Nur Stimmen aus der Bibliothek nehmen. Die echte Stimme aus den Videos nicht klonen, sie gehört jemand anderem.
+Bruno soll nach Bruno klingen: Timmy ist ein guter Start, langsamer und müder eingestellt. Klingt es zu sehr nach Nox,
+Goofy probieren. Timmy und Goofy sind nur für Englisch geprüft. Für Deutsch vorher einen kurzen Satz testen, sonst droht
+ein Akzent. Hale, Dallin und Anton sind auch für Deutsch geprüft.
+
+## Einstellungen zum Start
+Erfahrungswerte, noch nicht an diesen Stimmen getestet. Immer erst einen Satz erzeugen und anhören lassen.
+- Hauptfigur: Stabilität hoch (60 bis 75 %), Stil 0, Tempo 0,95. Timmy ist von Natur aus nervös und stottert, hohe
+  Stabilität macht ihn flach. Punkte statt Ausrufezeichen schreiben.
+- Ausraster: eigener Clip mit niedriger Stabilität (30 %) und Ausrufezeichen.
+- Erzähler: Stabilität um 50 %, Tempo 1,0 bis 1,05.
+- Jede Zeile einzeln erzeugen, damit die Pausen im Schnitt genau gesetzt werden können.
+- Kosten: normal etwa 1 Guthabenpunkt pro Buchstabe. Vor dem Erzeugen Buchstaben zählen, Kontostand prüfen, fragen.
+
+## Selbst suchen
+Clip einer Figur (10 bis 30 s) an `POST https://api.elevenlabs.io/v1/similar-voices` schicken (`audio_file`, `top_k`). Beim
+Test hat die Suche kein Guthaben verbraucht. Standardstimmen wie Will oder Brian tauchen dort nicht auf, sie lagen aber
+bei allen Rollen der Tabelle niedriger. Am nächsten dran war Jessica bei der Mama (0,74 gegen 0,78).
