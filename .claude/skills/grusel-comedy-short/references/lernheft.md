@@ -34,7 +34,7 @@ Zurücknehmen: `git log --grep "Ein Stern. Version 2"` nennt die Nummer, dann `g
 
 | Schwach in Version 1 | Neue Regel | So gebaut |
 |---|---|---|
-| Erstes Bild war ein dunkler Türknauf | **In Bild 1 ist die Gefahr groß zu sehen, und in der ersten halben Sekunde kracht etwas.** Der erste Satz startet nach 0,5 s | Tür fliegt auf, Blitz, Einbrecher springt mit hochgerissenen Armen herein |
+| Erstes Bild war ein dunkler Türknauf | **In Bild 1 ist die Gefahr groß zu sehen, und in der ersten halben Sekunde kracht etwas.** (ersetzt durch Version 4: leise schleichen geht auch) Der erste Satz startet nach 0,5 s | Tür fliegt auf, Blitz, Einbrecher springt mit hochgerissenen Armen herein |
 | Bruno guckte immer gleich | **Vier bis fünf große Gesichter je Folge, dazwischen Ruhe.** Groß wird es nur wegen der heiligen Sache | Funkelaugen beim Käsebrot, Augenrollen, Panik um den Käse, ein Zwinkern am Schluss |
 | Bruno stand und kaute | **Er tut nebenbei etwas Schwieriges und tut so, als wäre nichts** | duckt sich unter dem Griff weg, Drehsprung auf die Küchenplatte, weicht im Sitzen fliegenden Dosen aus |
 | Beleidigung kam ohne Grund | **Zuerst fasst jemand die heilige Sache an, dann kommt die Beleidigung** | Einbrecher tippt ans Brot, Käse fällt, Bruno kickt ihn mit dem Fuß zurück, dann "Wischmopp" |
@@ -56,9 +56,23 @@ Version 1 und 2 sind gesichert. Zurücknehmen: `git log --grep "Ein Stern. Versi
 Nebenbei behoben: Zwei Untertitel lagen kurz übereinander. Regel: **Fängt der nächste Satz an, verschwindet der alte sofort.**
 Alle Messwerte, Farbpaare und Regler: `farben.md`.
 
+**Version 4 von "Ein Stern."** (Nutzer: "nicht, dass das Monster reinspringt, sondern schleicht", "macht keinen Sinn, dass er aus dem Schrank ins Wohnzimmer kommt, und der Regen",
+"die Farben sind so blass, ich will kräftige nehmen"). Zurücknehmen: `git log --grep "Ein Stern. Version 4"`, dann `git revert <Nummer>`.
+
+| Schwach vorher | Neue Regel | So gebaut |
+|---|---|---|
+| Einbrecher springt laut herein | **Gruselige Figuren schleichen.** Zehenspitzen, Knie hoch, nach jedem Schritt kurz einfrieren, Kopf dreht sich | `schleich()` in `film.js`, dazu "Psst" zum Zuschauer |
+| Haustür sah aus wie ein Schrank, Regen kam aus dem Nichts | **Der Ort muss in einer Sekunde klar sein.** Kommt jemand von draußen, zuerst das Haus von außen zeigen | `garten.js`: Haus im Regen, rote Haustür mit Fenster und Hausnummer, innen Fußmatte, Schirmständer, draußen Laterne |
+| Einbrecher stand plötzlich in der Küche | **Jeder Weg ist zu sehen.** Wer in einen Raum kommt, kommt durch eine sichtbare Tür | Küche hat jetzt eine Tür zum Flur, er schleicht hinter Bruno hindurch |
+| Farben blass | **Kräftige Farben**, trotzdem geordnet: Blaugrün gegen Rot-Orange, jede Figur mit eigener Knallfarbe | neue Farben in `farben.md` |
+
+Die Regel "in der ersten halben Sekunde kracht etwas" aus Version 2 ist damit ersetzt: Die Gefahr ist sofort groß zu sehen, darf aber leise sein. Geräusche unter einem Satz (Türknarren, Schritte) leise halten, sonst versteht man das Wort nicht.
+
 ## Verworfen
 | Was | Warum |
 |---|---|
 | Flacher 2D-Look der ersten Folge | "ganz schlimm", zu steif |
 | Müllmonster und Zahnfee | zu krass, keine normalen Leute |
 | Bezahlte Dienste | Nutzer möchte kein Geld ausgeben |
+| Blasse, gedämpfte Farben aus Version 3 | "so blass, ich will kräftige". Die Ordnung (kühl gegen warm, blaue Schatten) bleibt |
+| Einbrecher springt zur Tür herein (Version 2) | soll schleichen |
