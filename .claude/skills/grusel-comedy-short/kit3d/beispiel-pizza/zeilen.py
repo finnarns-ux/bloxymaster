@@ -1,0 +1,23 @@
+# t = Bruno, j = Jule (Pizzabotin), o = Herr Krause (Opa von nebenan), s = das Etwas im Schrank, e = Erzähler
+Z=[
+('e1','Drei Uhr nachts bei Bruno.'),
+('j1','Pizza.'),
+('t1','Hab keine bestellt, du Nase.'),
+('j2','Hier steht: Für den im Schrank.'),
+('t2','Ach so. Der schon wieder.'),
+('s1','Stimmt so.'),
+('j3','Ein Knopf. Geizkragen.'),
+('o1','Keiner bewegt sich! Hier ist ein Monster!'),
+('t3','Das wohnt hier, Opa.'),
+('o2','Hat es Zähne?'),
+('t4','Mehr als du.'),
+('o3','Komm raus, du Feigling!'),
+('j4','Der kommt nicht wieder, oder?'),
+('t5','Hoffentlich.'),
+('o4','Der ist ja richtig nett!'),
+('t6','Moment. Ist das Ananas?'),
+('s2','Vielleicht?'),
+('t7','Monster im Schrank? Egal. Aber Ananas?'),
+('j5','Eine hab ich noch. Für den hinter dir.'),
+('t8','Schuhe aus, du Vogel.'),
+]

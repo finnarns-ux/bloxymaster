@@ -185,3 +185,27 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Bruno:** Da ist noch ein Fleck, du Lappen.
 - **Erzähler:** Nur eins ist komisch. Im Schrank stehen noch zwei Schuhe. Mit Füßen drin.
 - **Bruno:** Boah. Schuhe aus!
+
+## Folge 7: Für den im Schrank. (3D, 45 Sekunden, fertig gebaut)
+**Heilige Sache:** Pizza ohne Ananas · **Hinweis im ersten Bild:** fehlt hier noch, bei der nächsten Folge wieder einbauen · **Schluss:** Jemand steht hinter Bruno
+
+- **Erzähler:** Drei Uhr nachts bei Bruno.
+- **Jule:** Pizza.
+- **Bruno:** Hab keine bestellt, du Nase.
+- **Jule:** Hier steht: Für den im Schrank.
+- **Bruno:** Ach so. Der schon wieder.
+- **Etwas im Schrank:** Stimmt so.
+- **Jule:** Ein Knopf. Geizkragen.
+- **Herr Krause:** Keiner bewegt sich! Hier ist ein Monster!
+- **Bruno:** Das wohnt hier, Opa.
+- **Herr Krause:** Hat es Zähne?
+- **Bruno:** Mehr als du.
+- **Herr Krause:** Komm raus, du Feigling!
+- **Jule:** Der kommt nicht wieder, oder?
+- **Bruno:** Hoffentlich.
+- **Herr Krause:** Der ist ja richtig nett!
+- **Bruno:** Moment. Ist das Ananas?
+- **Etwas im Schrank:** Vielleicht?
+- **Bruno:** Monster im Schrank? Egal. Aber Ananas?
+- **Jule:** Eine hab ich noch. Für den hinter dir.
+- **Bruno:** Schuhe aus, du Vogel.

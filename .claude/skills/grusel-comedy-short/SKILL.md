@@ -25,7 +25,7 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
 2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,
    damit sie sich im Bau unterscheiden und keine Vorlage nachmachen.
 3. **Bauplan** ausfüllen (unten). Zuerst das Ende festlegen, denn der Hinweis darauf muss ins erste Bild.
-4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` lesen.
+4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` und `references/comedy-timing.md` lesen. Neben jede Szene den eigenen kleinen Witz schreiben.
 5. **Prüfen:** `python3 scripts/check_script.py <datei.md>` (rechnet aus den Wörtern die Länge, statt sie zu
    raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`
@@ -52,6 +52,7 @@ Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
 - **Einmal macht er etwas richtig Cooles**, zum Beispiel einen Backflip in Zeitlupe, schaut dabei gelangweilt und sagt danach einen kleinen Satz ("Na also. Geht doch.").
 - **Der Lieblingssatz kommt wieder.** "Schuhe aus" steht am Anfang, auf dem Schild, im Kampf und als letzter Satz.
 - **Jemand Normales ist schlimmer als die Gefahr**, am besten Mama.
+- **Ruhig spielen, absurd erzählen.** Kein Dauergrimassieren, kein Dauerschreien. Pausen, Blicke und Kamera stehen in `references/comedy-timing.md`.
 - **Der Erzähler ist ernst und liegt daneben** ("Zum Glück hat Bruno einen Wachhund." Der Hund lässt sich streicheln).
 
 ## Gegner: normale Leute und Tiere
@@ -124,6 +125,8 @@ Freche Schimpfwörter sind erwünscht, siehe oben.
 
 ## Checkliste
 - Höchstens 45 Sekunden?
+- Hat jede Szene ihren eigenen kleinen Witz? Kommt vor der Pointe eine Pause und danach Stille?
+- Gibt es Gegensätze, also mindestens einen Gelangweilten und einen Nervösen?
 - Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?
 - Erkennt man jede Person schon am schwarzen Umriss?
 - Regt sich Bruno nur über Kleinkram auf und bleibt sonst ganz entspannt?

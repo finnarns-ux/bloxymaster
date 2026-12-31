@@ -36,6 +36,9 @@ Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz k
 - **Entwurf:** `entwurf-nase.py`. Am besten traf "permanently blocked, stuffy nose, sounds like it comes out of his nose". "Piercing twang" wurde unverständlich.
 - **Nasen-Filter danach** steckt in `stimme.py` (`NASE`), je Figur einstellbar. Er hebt 1350 Hz um 5 dB und 2900 Hz um 8,5 dB an.
 - **Kostenloser Ersatz für Timmy in "Schuhe aus.":** Beschreibung d in `entwurf-nase.py`, Versuch 1. Nach allen Schritten 171 Hz, Nase −4,4 und −14,5 dB, alle Sätze verständlich.
+- **Jule, Herr Krause, das Etwas im Schrank:** Beschreibungen in `entwurf-leute.py`. Gemessen: Jule 182 Hz, Krause 238 Hz, Etwas 119 Hz.
+  Den Probesatz immer **ruhig** schreiben. Mit lauter Ausrufezeichen in der Probe wurde aus dem Opa eine schrille Stimme (313 bis 374 Hz).
+- **Rechenkerne teilen:** `FAEDEN=2 python sprechen.py ...` zweimal gleichzeitig mit verschiedenen Satz-Kürzeln, danach `TEIL=0/4` bis `3/4` beim Auswählen.
 - `verstehen.py` prüft jeden Satz im fertigen Ton mit Musik.
 - Eine eigene Stimme entwerfen, nie die Originalstimme als Vorlage zum Klonen nehmen.
 

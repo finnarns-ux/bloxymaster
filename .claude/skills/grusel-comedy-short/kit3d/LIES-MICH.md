@@ -2,6 +2,7 @@
 
 Macht aus Sätzen und Szenen einen bewegten 3D-Cartoon, 1080 x 1920, 30 Bilder pro Sekunde. Fertiges Beispiel hier: **"Schuhe aus."**
 (45 s, 19 Szenen, Wohnung, normale Leute, Hund, Backflip). Zweites Beispiel für draußen: `beispiel-eismann/`.
+Drittes und neuestes Beispiel für Comedy im Gespräch: **`beispiel-pizza/`** ("Für den im Schrank.", 45 s, 20 Szenen, vier Figuren).
 
 ## Start
 Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
@@ -9,15 +10,17 @@ Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
 cp -r kit3d arbeit && cp kit/fonts/*.woff2 arbeit/web/ && mkdir -p arbeit/v && export KIT=$PWD/kit && cd arbeit && (cd web && npm i)
 bash tafel.sh probe 6x2 1,3,6,9,12,15,18,21,24,27,30,33 300   # läuft sofort, die Zeiten liegen bei: probe.jpg ansehen
 ```
-Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren. `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
+Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die Pizza-Folge `cp -r beispiel-pizza/. .`. `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
 
 ## Neue Folge in dieser Reihenfolge
-1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler).
+1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler, j Jule, o Herr Krause, s Etwas im Schrank).
 2. **Stimmen** mit `stimmen-frei/` (kostenlos, siehe `references/stimmen.md`). Ergebnis: `v/<kürzel>.wav` und `.json`.
 3. `python3 stimme.py`: Stille weg, Ausklang, Lippendaten nach `web/stimmen.json`. Neue Figur-Buchstaben in `TE`, `LU`, `HT` eintragen.
 4. **`web/film.js`** schreiben, dann `node plan.mjs`. Das nennt die Gesamtlänge. Über 45 s: erst Pausen in `sagt` kürzen, dann Szenen.
 5. `bash tafel.sh a1 13x3 <zwei Zeiten je Szene> 150`: ansehen und verbessern. Eine schnelle Szene (Salto, Tritt) mit 20 Zeiten einzeln prüfen.
+   Einfacher: `python3 sz.py bogen 8 "5:.2,.6;13:.6,.7,.8" 220` nimmt Szene und Anteil (0 bis 1) statt Sekunden.
 6. `node render.mjs web film film 30` im Hintergrund, `python3 ton3d.py` für Musik, Geräusche und Mischung.
+   In der Pizza-Folge heißt das `klang.py`. Dort sagt jede Szene selbst, ob Musik läuft: `musik: 'an'`, `'aus'` oder `'brumm'`. Für neue Folgen dieses nehmen.
 7. Fertig machen:
 ```bash
 ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.25/0.27 0.6/0.72 1/1',eq=saturation=0.74" \
@@ -36,7 +39,8 @@ Der Begrenzer hält laute Schläge unter −1 dB, `loudnorm` allein reichte beim
 - `figuren.js`: Grundform von `Bruno`
 - `haus.js`: Flur mit Tür, Fenster und Regen, Schild, Treppe, Schrank, Lampe, Fußspuren. Alles mit Reglern (`spalt`, `augen`, `fleck` ...)
 - `buehne.js`: Kamera, Licht, glänzender Boden, Untertitel, `X.zeig(t, K)` mit `blitz`, `wackel`, `roll`, `tief`, `hoch`
-- `film.js`: alle Szenen. Jede hat `sagt: [Pause, 'satz', Pause]`, `laute: [[Zeit, 'name', Stärke]]`, `still: [von, bis]` (Musik leiser) und `mal: u => Kamera`
+- `sachen.js` (nur Pizza): Karton, Pizzastück, Pömpel, Knopf, Zettel, `LangArm`
+- `film.js`: alle Szenen. Geräusche dürfen am Satz hängen: `['t1', 'ende', .3, 'plopp', 1]`, `['j5', 'wort', 4, -.15, 'wusch', 1]`. Jede hat `sagt: [Pause, 'satz', Pause]`, `laute: [[Zeit, 'name', Stärke]]`, `still: [von, bis]` (Musik leiser) und `mal: u => Kamera`
 - `vorstellung.js`: zeigt alle Leute (0 Gruppe, 1 bis 6 nah, 7 bis 12 ganzer Körper). Zum Testen kurz statt `film.js` in `index.html` eintragen
 
 ## Cooler Trick in Zeitlupe (Szene 11, Backflip)
