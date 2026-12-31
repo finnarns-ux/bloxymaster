@@ -110,3 +110,31 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Bettmonster:** Ich.
 - **Erzähler:** Muss Bruno den Euro teilen? Schreib ja oder nein.
 - **Bruno:** Nein.
+
+## Folge 4: Das Müllmonster (3D, fertig gebaut)
+
+- **Erzähler:** Drei Uhr nachts. Bruno bringt den Müll raus.
+- **Erzähler:** Dann kommt ein Müllwagen. Ohne Fahrer.
+- **Bruno:** Ihr seid zu früh.
+- **Erzähler:** Wen er mitnimmt, den sieht keiner wieder.
+- **Müllmonster:** Ich fresse ALLES!
+- **Bruno:** Auch Glas?
+- **Müllmonster:** Äh... ja?
+- **Bruno:** Glas gehört in den Container.
+- **Müllmonster:** Dann fresse ich eben DICH!
+- **Bruno:** Moment. Ist das ein Pizzakarton? Im Altpapier?
+- **Müllmonster:** Ist doch Pappe...
+- **Bruno:** Da ist Käse dran! KÄSE! Das ist Restmüll!
+- **Müllmonster:** Tut mir leid!
+- **Bruno:** Arme: Plastik! Bauch: Papier! Kopf: Sondermüll!
+- **Müllmonster:** Aua! Nicht den Arm!
+- **Erzähler:** Zehn Minuten später ist das Monster sortiert.
+- **Müllmonster:** Und was bin ich jetzt?
+- **Bruno:** Du bist Pfand.
+- **Müllmonster:** Wie viel?
+- **Bruno:** Fünfzehn Cent. Immerhin.
+- **Erzähler:** Aber wer saß eigentlich am Steuer?
+- **Müllwagen:** Niemand.
+- **Bruno:** Morgen ist Sperrmüll.
+- **Müllwagen:** Sperrmüll? Oh nein!
+- **Erzähler:** Pizzakarton: Papier oder Restmüll? Schreib es rein.

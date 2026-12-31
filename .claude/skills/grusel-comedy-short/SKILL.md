@@ -31,8 +31,8 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
    raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`
    zeichnet Bruno, Monster, Häuser, Räume, Uhr und Untertitel und macht daraus ein MP4 mit Ton. Für Stimmen
-   `references/stimmen.md` lesen, für neue Orte und Figuren `references/welt-und-look.md`. Wer den 3D-Look will, nimmt
-   stattdessen den Skill `cartoon-audio-short`. Stimmen kosten Guthaben, also vorher den Preis nennen und fragen.
+   `references/stimmen.md` lesen, für neue Orte und Figuren `references/welt-und-look.md`. **Zuerst den 3D-Baukasten `kit3d/` nehmen** (`kit3d/LIES-MICH.md`):
+   Der Nutzer fand den flachen Look zu steif. `kit/` nur, wenn er ausdrücklich flach möchte. Stimmen kosten Guthaben, also vorher den Preis nennen und fragen.
 
 Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <video> <ordner>` macht Bildtafeln,
 Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die

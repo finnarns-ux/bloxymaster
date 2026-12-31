@@ -72,3 +72,19 @@ Diese Besetzung lief in der Folge "Die Zahnfee". Eine Abschrift des fertigen Vid
 | tiefes Monster | Callum | N2lVS1w4EtoT3dr4eOWO | 5 Halbtöne tiefer |
 
 Es sind englische Stimmen, die Deutsch sprechen. Ein leichter Akzent ist möglich. Ob sie passen, entscheidet der Nutzer beim Anhören.
+
+## Bessere Stimmen: Modell eleven_v4_turbo mit Regieanweisung (ausprobiert, bevorzugen)
+Läuft im kostenlosen Konto mit Standardstimmen und versteht Anweisungen in eckigen Klammern auf Deutsch: `[genervt]`, `[schreit wütend]`,
+`[flüstert]`, `[kleinlaut]`, `[jammert laut]`. Dadurch schwankt die Tonhöhe stark, statt gleich zu bleiben. Der Nutzer fand die Folge "Die Zahnfee"
+(ältere Modelle, keine Anweisungen) zu eintönig. **Jede Zeile bekommt eine eigene Anweisung.**
+
+| Rolle | Stimme | voice_id | Nachbearbeitung |
+|---|---|---|---|
+| Bruno | Liam | TX3LPaxmHKxFdv7VOQHJ | 3,5 Halbtöne höher |
+| Riesenmonster | Harry | SOYHLrjzK2X1ezoPC6cr | 5 tiefer plus Schicht 12 tiefer, rau, Hall. Leise Sätze nur 3 tiefer, sonst unverständlich |
+| kleines Wesen | Harry | wie oben | 8 höher |
+| Erzähler | Bill | pqHfZKP75CvOlQylNhV4 | keine |
+| Maschine, Fahrzeug | Adam | pNInz6obpgDQGcFmaJgB | 6 tiefer |
+
+Sehr kurze Sätze ("Pfand.") werden undeutlich. Lieber "Du bist Pfand." Höchstens zwei Anfragen gleichzeitig.
+
