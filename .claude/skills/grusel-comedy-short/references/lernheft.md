@@ -43,6 +43,19 @@ Zurücknehmen: `git log --grep "Ein Stern. Version 2"` nennt die Nummer, dann `g
 Regler dafür: Bruno hat jetzt `ir` und `pup` (Größe von Iris und Pupille), `augG` (Auge größer), `glanz` (Funkeln). Große Augen mit kleiner Iris (`ir: .34`) wirken
 erschrocken, große Iris (`ir: .84`) mit `glanz: 1` wirkt verliebt. Sitzen: `SI` und `baum()` in `film.js`. Käse: `Kaese` in `sachen.js`, `br.kaese.visible`.
 
+**Neue Farben für "Ein Stern.", Version 3** (Nutzer: "Das geht noch besser, guck dir mal die Farben an, von meinem Video und von allen Videos von Nox").
+Version 1 und 2 sind gesichert. Zurücknehmen: `git log --grep "Ein Stern. Version 3"`, dann `git revert <Nummer>`. "Geht noch besser" war kein Nein zu Version 2.
+
+| Schwach in Version 2 | Neue Regel | So gebaut |
+|---|---|---|
+| Orange Wand, grüne Schränke, rot-weißer Boden, alles gleich laut | **Ein Ort hat zwei Farbfamilien: eine kühle und eine warme** | petrolfarbene Wände, warmes Holz |
+| Hintergrund so hell wie Bruno | **Hintergrund dunkler und blasser, das Gesicht leuchtet** | `hinten: .82` in der Bühne |
+| Braune Schatten, grelles Weiß | **Schatten nachtblau, Licht cremig** | `schwarz`, `weiss` in der Bühne |
+| Tag und Nacht sahen fast gleich aus | **Am Tag helle Wände und helles Holz** | Tapeten hellen mit `tag` auf |
+
+Nebenbei behoben: Zwei Untertitel lagen kurz übereinander. Regel: **Fängt der nächste Satz an, verschwindet der alte sofort.**
+Alle Messwerte, Farbpaare und Regler: `farben.md`.
+
 ## Verworfen
 | Was | Warum |
 |---|---|

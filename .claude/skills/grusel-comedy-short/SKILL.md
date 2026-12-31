@@ -35,7 +35,7 @@ Rückmeldung ergänzen.** Vor einem Umbau immer die alte Version sichern: Sagt d
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`
    zeichnet Bruno, Monster, Häuser, Räume, Uhr und Untertitel und macht daraus ein MP4 mit Ton. Für Stimmen
    `references/stimmen.md` lesen, für neue Orte und Figuren `references/welt-und-look.md`. **Zuerst den 3D-Baukasten `kit3d/` nehmen** (`kit3d/LIES-MICH.md`):
-   Der Nutzer fand den flachen Look zu steif. `kit/` nur, wenn er ausdrücklich flach möchte. `references/look-wie-vorbild.md` erklärt, wie das Bild nah an die
+   Der Nutzer fand den flachen Look zu steif. `kit/` nur, wenn er ausdrücklich flach möchte. **Vor dem ersten Bild die Farben festlegen: `references/farben.md`** (ein kühler und ein warmer Ton je Ort, Gesicht am hellsten). `references/look-wie-vorbild.md` erklärt, wie das Bild nah an die
    Vorbilder kommt. Stimmen gehen kostenlos mit `kit3d/stimmen-frei/`. Kostet etwas Guthaben, vorher den Preis nennen und fragen.
 
 Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <video> <ordner>` macht Bildtafeln,

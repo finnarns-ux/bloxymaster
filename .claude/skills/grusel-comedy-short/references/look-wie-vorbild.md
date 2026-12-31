@@ -15,7 +15,7 @@ bei uns der größte Unterschied, größer als Licht oder Farben.
 | dunkelste Stellen | 0,03 bis 0,11 | dunkel, aber nicht schwarz |
 | Sättigung Mitte | 0,33 bis 0,39, Park bei Nacht 0,66 | um 0,35 bis 0,45 |
 
-Nachmessen: Bilder auf 108 x 192 verkleinern, Prozentwerte der Helligkeit vergleichen, statt nach Gefühl zu schieben.
+Nachmessen: `python3 kit3d/farben_messen.py mein-video.mp4`, statt nach Gefühl zu schieben. Welche Farben wohin gehören: `farben.md`.
 
 ## Gesicht (`kit3d/web/zeichnen.js`)
 `maske()` legt eine durchsichtige Zeichenfläche passend auf den Kopf. Maße sind Meter, die Figur ist rund 1,3 m groß.
@@ -31,7 +31,8 @@ Nachmessen: Bilder auf 108 x 192 verkleinern, Prozentwerte der Helligkeit vergle
   So wirkt es wie ein echter Mensch, mit dem etwas nicht stimmt.
 
 ## Licht
-- **Zwei Farbstufen mit harter Kante**, kein Verlauf. Der Schatten ist eine sattere, wärmere Version der Farbe, kein Grau.
+- **Zwei Farbstufen mit harter Kante**, kein Verlauf. Auf der Haut ist der Schatten eine sattere Version der Farbe, kein Grau. In dunklen Ecken und im Raum
+  kippt er nach **Nachtblau oder Lila**. Alles zu Farben steht in `farben.md`.
 - **Genau eine Schattenkante im Gesicht.** Das Hauptlicht steht immer schräg neben der Kamera und nur wenig höher. Dann fällt der Schatten auf eine
   Wange und das Kinn. Steht es zu hoch, sieht der Schatten wie ein Bart aus.
 - Nebenlichter (Laternen, Lichterkette) stark herunterdrehen. Jedes macht eine weitere Kante. `kern.js` staucht das Licht zusätzlich, damit nichts ausbrennt.

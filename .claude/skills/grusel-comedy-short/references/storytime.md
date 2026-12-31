@@ -1,7 +1,7 @@
 # Storytime-Comedy: einer erzählt, was ihm passiert ist
 
 Der Nutzer hat diese Form mit einer langen Liste bestellt. Hier steht, wie man jeden Punkt umsetzt.
-Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", Version 2 mit 20 Szenen, Nacht und Tag, Flur und Küche). Was Version 2 anders macht, steht im `lernheft.md` unter "Auf Probe".
+Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", Version 3 mit 20 Szenen und neuen Farben, Nacht und Tag, Flur und Küche). Was Version 2 und 3 anders machen, steht im `lernheft.md` unter "Auf Probe".
 
 ## Eigene Figuren, auch wenn die Bestellung nach dem Vorbild klingt
 Ein kleiner kahler Junge im blauen Hoodie und ein dünner langhaariger Einbrecher im grünen Mantel sind fast genau Figuren aus den
