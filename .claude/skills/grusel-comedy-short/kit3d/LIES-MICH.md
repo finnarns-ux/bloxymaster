@@ -25,7 +25,7 @@ Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die 
    In der Pizza-Folge heißt das `klang.py`. Dort sagt jede Szene selbst, ob Musik läuft: `musik: 'an'`, `'aus'` oder `'brumm'`. Für neue Folgen dieses nehmen.
 7. Fertig machen:
 ```bash
-ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.1/0.065 0.25/0.24 0.6/0.73 0.83/0.88 1/0.965',eq=saturation=0.84" \
+ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.1/0.065 0.25/0.24 0.6/0.73 0.83/0.88 1/0.965',eq=saturation=1.0" \
   -af "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.8:level=0:attack=2:release=60,aresample=48000" -ar 48000 -c:v libx264 -preset veryfast -crf 21 \
   -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest fertig.mp4
 ```
@@ -42,7 +42,7 @@ Der Begrenzer hält laute Schläge unter −1 dB, `loudnorm` allein reichte beim
 - `haus.js`: Flur mit Tür, Fenster und Regen, Schild, Treppe, Schrank, Lampe, Fußspuren. Alles mit Reglern (`spalt`, `augen`, `fleck` ...)
 - `buehne.js`: Kamera, Licht, glänzender Boden, Untertitel, `X.zeig(t, K)` mit `blitz`, `wackel`, `roll`, `tief`, `hoch`
 - `sachen.js` (nur Pizza): Karton, Pizzastück, Pömpel, Knopf, Zettel, `LangArm`
-- Nur in `beispiel-stern/web/`: `kueche.js` (Küche mit Schubladen, Oberschränken, Kühlschrank, Tag und Nacht), `sachen.js` mit Brot, Plastikdosen, Senfglas,
+- Nur in `beispiel-stern/web/`: `garten.js` (Haus von außen im Regen: Tür, Fenster, Weg, Gartenzwerg), `kueche.js` (Küche mit Schubladen, Oberschränken, Kühlschrank, Tag und Nacht), `sachen.js` mit Brot, Plastikdosen, Senfglas,
   Scherben, Quietscheball und Handy mit Bewertung
 - `film.js`: alle Szenen. Geräusche dürfen am Satz hängen: `['t1', 'ende', .3, 'plopp', 1]`, `['j5', 'wort', 4, -.15, 'wusch', 1]`. Jede hat `sagt: [Pause, 'satz', Pause]`, `laute: [[Zeit, 'name', Stärke]]`, `still: [von, bis]` (Musik leiser) und `mal: u => Kamera`
 - `vorstellung.js`: zeigt alle Leute (0 Gruppe, 1 bis 6 nah, 7 bis 12 ganzer Körper). Zum Testen kurz statt `film.js` in `index.html` eintragen

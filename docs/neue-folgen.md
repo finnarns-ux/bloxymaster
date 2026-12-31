@@ -210,7 +210,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Jule:** Eine hab ich noch. Für den hinter dir.
 - **Bruno:** Schuhe aus, du Vogel.
 
-## Folge 8: Ein Stern. (3D, Storytime in Ich-Form, 45 Sekunden, fertig gebaut, Version 3 mit neuen Farben)
+## Folge 8: Ein Stern. (3D, Storytime in Ich-Form, 45 Sekunden, fertig gebaut, Version 4: Er schleicht herein, kräftige Farben)
 **Heilige Sache:** das Käsebrot · **Hinweis im ersten Bild:** Der Dackel starrt auf die langen Haare · **Schluss:** Der Dackel trägt die Haare
 
 - **Bruno erzählt:** Neulich ist bei uns einer eingebrochen. Leider war er enttäuscht.
