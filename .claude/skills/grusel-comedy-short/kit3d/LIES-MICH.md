@@ -3,7 +3,7 @@
 Macht aus Sätzen und Szenen einen bewegten 3D-Cartoon, 1080 x 1920, 30 Bilder pro Sekunde. Fertiges Beispiel hier: **"Schuhe aus."**
 (45 s, 19 Szenen, Wohnung, normale Leute, Hund, Backflip). Zweites Beispiel für draußen: `beispiel-eismann/`.
 Drittes und neuestes Beispiel für Comedy im Gespräch: **`beispiel-pizza/`** ("Für den im Schrank.", 45 s, 20 Szenen, vier Figuren).
-**Neuestes Beispiel: `beispiel-stern/`** ("Ein Stern.", Storytime in Ich-Form, Flur und Küche, Nacht und Tag, neueste Farben und Bühne). Anleitung: `../references/storytime.md`, Farben: `../references/farben.md`.
+**Neuestes Beispiel: `beispiel-stern/`** ("Ein Stern.", alles passiert gerade jetzt, Flur und Küche, Nacht und Tag, neueste Farben und Bühne). Anleitung: `../references/anfang.md` und `../references/storytime.md`, Farben: `../references/farben.md`.
 Farben prüfen: `python3 farben_messen.py mein-video.mp4`.
 
 ## Start
@@ -15,7 +15,7 @@ bash tafel.sh probe 6x2 1,3,6,9,12,15,18,21,24,27,30,33 300   # läuft sofort, d
 Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die Pizza-Folge `cp -r beispiel-pizza/. .`, für die Storytime-Folge `cp -r beispiel-stern/. .`. `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
 
 ## Neue Folge in dieser Reihenfolge
-1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler, j Jule, o Herr Krause, s Etwas im Schrank, n Erzähler in Ich-Form, g beleidigter Einbrecher).
+1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler, j Jule, o Herr Krause, s Etwas im Schrank, n Erzähler in Er-Form, g beleidigter Einbrecher).
 2. **Stimmen** mit `stimmen-frei/` (kostenlos, siehe `references/stimmen.md`). Ergebnis: `v/<kürzel>.wav` und `.json`.
 3. `python3 stimme.py`: Stille weg, Ausklang, Lippendaten nach `web/stimmen.json`. Neue Figur-Buchstaben in `TE`, `LU`, `HT` eintragen.
 4. **`web/film.js`** schreiben, dann `node plan.mjs`. Das nennt die Gesamtlänge. Über 45 s: erst Pausen in `sagt` kürzen, dann Szenen.
