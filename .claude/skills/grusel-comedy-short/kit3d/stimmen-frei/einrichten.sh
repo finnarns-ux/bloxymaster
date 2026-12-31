@@ -3,7 +3,7 @@
 set -e
 python3 -m venv ve; . ve/bin/activate
 pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu || pip install -q torch torchaudio
-pip install -q qwen-tts librosa soundfile
+pip install -q qwen-tts librosa soundfile praat-parselmouth
 export HF_HOME=$PWD/hf HF_HUB_DISABLE_XET=1
 python - <<'P'
 from huggingface_hub import snapshot_download
