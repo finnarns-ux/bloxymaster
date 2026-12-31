@@ -163,3 +163,25 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Eismann:** Guten Morgen, Bruno.
 - **Bruno:** Ich hole den Föhn.
 - **Erzähler:** Föhnen oder stehen lassen? Schreib es rein.
+
+## Folge 6: Schuhe aus. (3D, 45 Sekunden, fertig gebaut)
+**Heilige Sache:** der frisch gewischte Boden · **Hinweis im ersten Bild:** eine zweite, schmale Dreckspur führt zum Schrank · **Schluss:** Im Schrank steht noch einer
+
+- **Erzähler:** Halb vier nachts. Bei Bruno bricht einer ein.
+- **Bruno:** Alter. Schuhe aus.
+- **Einbrecher:** Was?
+- **Bruno:** Schuhe aus, du Vollpfosten. Hier ist frisch gewischt.
+- **Einbrecher:** Ich hab ein Messer!
+- **Bruno:** Und ich hab morgen Mathe. Juckt auch keinen.
+- **Erzähler:** Zum Glück hat Bruno einen Wachhund.
+- **Bruno:** Wurst, du dummer Verräter.
+- **Einbrecher:** Jetzt reicht's, du kleiner Scheißer!
+- **Bruno:** Boah, nerv nicht. *(Backflip in Zeitlupe, tritt ihn aus den Stiefeln)*
+- **Bruno:** Na also. Geht doch.
+- **Mama:** Bruno! Wer hat hier Dreck gemacht?
+- **Einbrecher:** Wer ist das?
+- **Bruno:** Meine Mutter. Renn, du Lauch.
+- **Erzähler:** Er war nicht schnell genug.
+- **Bruno:** Da ist noch ein Fleck, du Lappen.
+- **Erzähler:** Nur eins ist komisch. Im Schrank stehen noch zwei Schuhe. Mit Füßen drin.
+- **Bruno:** Boah. Schuhe aus!

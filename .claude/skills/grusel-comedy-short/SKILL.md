@@ -6,8 +6,8 @@ description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels),
 # Grusel-Comedy-Short
 
 Der ganze Humor steht auf einem Satz: **Die Welt meint den Horror ernst, nur die Hauptfigur nicht.**
-Bild, Licht, Musik und Monster sind echt gruselig. Sobald das Monster selbst albern ist oder die Figur
-Angst hat, fehlt der Gegensatz und damit der Witz.
+Bild, Licht und Musik nehmen die Gefahr ernst. Die Hauptfigur ist wie ein **14-Jähriger in der Pubertät**: völlig entspannt,
+genervt, frech, und sie regt sich nur über Kleinkram auf. Sobald sie Angst zeigt, ist der Witz weg.
 
 Mit dem Nutzer auf Deutsch, kurz und einfach reden. Die Sprache des Videos vorher klären, falls sie offen ist.
 
@@ -16,9 +16,8 @@ Die Vorbilder stammen vom Kanal @levrai_nox. Ihre Machart ist frei, ihre Figuren
 Mutter, Mr. Nighty und die anderen nicht auftreten lassen, keine Folge nacherzählen und keine Sprüche
 übernehmen. Zitate in den Referenzen zeigen nur, wie ein Muster funktioniert.
 
-**Standardfigur Bruno:** Topfschnitt bis knapp über die müden Augen, grüner Bademantel, Hasen-Hausschuhe,
-immer eine Schüssel Müsli. Ihm ist alles egal, außer sein Müsli. (Nox isst in einer Folge auch Müsli. Deshalb nie
-auch noch rotes Sofa, Verstecken-Spiel oder kleine Schwester dazunehmen.) Will der Nutzer eine andere Figur, braucht sie
+**Standardfigur Bruno (14):** zerzauste Haare mit Schopf, müde Augen, grüner Bademantel, rote Kopfhörer um den Hals, lila Hasen-Hausschuhe,
+immer eine Tasse Kakao mit der Aufschrift "NEIN.". Dazu gehören seine Mutter, vor der alle Angst haben, und Dackel Wurst. Will der Nutzer eine andere Figur, braucht sie
 dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidung, **eine Sache, die ihr heilig ist**.
 
 ## Ablauf
@@ -32,7 +31,8 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`
    zeichnet Bruno, Monster, Häuser, Räume, Uhr und Untertitel und macht daraus ein MP4 mit Ton. Für Stimmen
    `references/stimmen.md` lesen, für neue Orte und Figuren `references/welt-und-look.md`. **Zuerst den 3D-Baukasten `kit3d/` nehmen** (`kit3d/LIES-MICH.md`):
-   Der Nutzer fand den flachen Look zu steif. `kit/` nur, wenn er ausdrücklich flach möchte. Stimmen kosten Guthaben, also vorher den Preis nennen und fragen.
+   Der Nutzer fand den flachen Look zu steif. `kit/` nur, wenn er ausdrücklich flach möchte. `references/look-wie-vorbild.md` erklärt, wie das Bild nah an die
+   Vorbilder kommt. Stimmen gehen kostenlos mit `kit3d/stimmen-frei/`. Kostet etwas Guthaben, vorher den Preis nennen und fragen.
 
 Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <video> <ordner>` macht Bildtafeln,
 Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die
@@ -43,9 +43,20 @@ Der Nutzer will Folgen von **höchstens 45 Sekunden**, auch wenn die Vorbilder 7
 **100 bis 110 gesprochene Wörter** in 20 kurzen Sätzen. Pausen im Satz auf 0,2 s kürzen, das Monster darf 0,3 s haben.
 Teil 3 und 4 des Bauplans zusammenziehen, nur eine Runde statt drei.
 
-## Das Monster bleibt ruhig
-Der Nutzer hat zwei Folgen abgelehnt, weil Monster und Stimmen zu übertrieben waren. In den acht Vorbildern sind fast alle
-Monster **normale Leute mit einem Fehler**: Busfahrer, Mama, Vater, Schwester, Mann im Mantel.
+## Comedy zuerst: der entspannte Teenager
+Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
+- **Die Gefahr ist ihm egal, die Kleinigkeit nicht.** Der Einbrecher kommt mit dem Messer, und er meckert über dreckige Schuhe.
+- **Er beleidigt frech, aber wegen Kleinkram und nie aus Angst.** Passende Wörter: Vollpfosten, Lauch, Lappen, dummer Verräter, Alter, Boah.
+  Eine Beleidigung alle zwei bis drei Sätze, jedes Mal eine andere. Nichts über Herkunft, Aussehen, Behinderung oder Sexualität.
+- **Die anderen schimpfen zurück** und werden immer unsicherer. Gespräch statt Ansage: Mindestens drei Leute reden.
+- **Einmal macht er etwas richtig Cooles**, zum Beispiel einen Backflip in Zeitlupe, schaut dabei gelangweilt und sagt danach einen kleinen Satz ("Na also. Geht doch.").
+- **Der Lieblingssatz kommt wieder.** "Schuhe aus" steht am Anfang, auf dem Schild, im Kampf und als letzter Satz.
+- **Jemand Normales ist schlimmer als die Gefahr**, am besten Mama.
+- **Der Erzähler ist ernst und liegt daneben** ("Zum Glück hat Bruno einen Wachhund." Der Hund lässt sich streicheln).
+
+## Gegner: normale Leute und Tiere
+Der Nutzer hat Folgen mit krassen Monstern (Müllmann, Zahnfee) abgelehnt. In den acht Vorbildern sind fast alle
+Gegner **normale Leute**: Einbrecher, Busfahrer, Mama, Vater, Schwester, dazu Hunde. Nimm zuerst so jemanden. Soll es doch ein Monster sein:
 - **Aussehen:** Alltagskleidung oder Uniform, graue oder blasse Haut, zu breites Dauergrinsen, starre Augen mit kleiner Pupille.
   Keine Riesen, keine Reißzähne, keine Krallen, keine Müllberge.
 - **Sprache:** höflich, leise, 2 bis 5 Wörter. "Guten Abend, Bruno." statt "ICH FRESSE DICH!"
@@ -107,12 +118,14 @@ Zu jedem Spruch gehört das Gesicht, denn die Pause und der Blick sind der halbe
 ## Grenzen
 Die Hauptfigur wirkt wie ein Kind und viele Zuschauer sind jung. Darum gewinnt sie mit Köpfchen, Haushalt und
 Frechheit, nicht mit Schusswaffen. Grusel über Andeutung (Augen im Dunkeln, etwas bewegt sich in der
-Brotdose), nicht über Blut. Schimpfwörter mild halten, außer der Nutzer will es anders. Vier der acht Vorbilder
-kommen ganz ohne aus und sind nicht schwächer.
+Brotdose), nicht über Blut. Ein Tritt darf wehtun wie im Zeichentrick (Stern, wegfliegen, sitzen bleiben), aber keiner wird verletzt.
+Freche Schimpfwörter sind erwünscht, siehe oben.
 
 ## Checkliste
 - Höchstens 45 Sekunden?
-- Könnte das Monster ein normaler Mensch mit einem einzigen Fehler sein, und bleibt es höflich?
+- Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?
+- Regt sich Bruno nur über Kleinkram auf und bleibt sonst ganz entspannt?
+- Gibt es eine richtig coole Aktion und mindestens drei verschiedene freche Beleidigungen?
 - Versteht man in 5 Sekunden, was nicht stimmt?
 - Ist die Auflösung im ersten Bild versteckt?
 - Würde der Grusel auch ohne Witze funktionieren?

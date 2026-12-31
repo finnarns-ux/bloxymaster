@@ -1,34 +1,50 @@
-# 3D-Baukasten (three.js, läuft ohne Grafikkarte)
+# 3D-Baukasten (three.js, läuft ohne Grafikkarte und ohne Kosten)
 
-Macht aus Stimmen und Szenen einen bewegten 3D-Cartoon, 1080 x 1920, 30 Bilder pro Sekunde. Beispiel: "Der Eismann" (45 s, 21 Szenen).
+Macht aus Sätzen und Szenen einen bewegten 3D-Cartoon, 1080 x 1920, 30 Bilder pro Sekunde. Fertiges Beispiel hier: **"Schuhe aus."**
+(45 s, 19 Szenen, Wohnung, normale Leute, Hund, Backflip). Zweites Beispiel für draußen: `beispiel-eismann/`.
 
 ## Start
-Den ganzen Ordner `kit3d` in einen Arbeitsordner kopieren, dort arbeiten:
+Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
 ```bash
-cp -r kit3d arbeit && mkdir -p arbeit/web/fonts arbeit/v && cp kit/fonts/*.woff2 arbeit/web/fonts/ && cd arbeit
-(cd web && npm i)
-KIT=<pfad zu kit>
-python3 alle.py                      # Stimmen aus zeilen.py, kostet Punkte, vorher fragen
-python3 stimme.py                    # Stille weg, Monsterstimme, Lippendaten nach web/stimmen.json
-node plan.mjs                        # Szenenzeiten nach plan.json
-bash tafel.sh probe 6x2 1.0,2.5,4    # Kontrollbilder ansehen, bevor der Film läuft
-node render.mjs web film film 30     # rund 5 Minuten für 45 s, im Hintergrund starten
-KIT=$KIT python3 ton3d.py            # Musik, Geräusche, Stimmen nach ton.wav
-ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -af loudnorm=I=-14:TP=-1.2 -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -shortest fertig.mp4
+cp -r kit3d arbeit && cp kit/fonts/*.woff2 arbeit/web/ && mkdir -p arbeit/v && export KIT=$PWD/kit && cd arbeit && (cd web && npm i)
+bash tafel.sh probe 6x2 1,3,6,9,12,15,18,21,24,27,30,33 300   # läuft sofort, die Zeiten liegen bei: probe.jpg ansehen
+```
+Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren. `kern.js`, `zeichnen.js` und `figuren.js` sind gemeinsam.
+
+## Neue Folge in dieser Reihenfolge
+1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler).
+2. **Stimmen** mit `stimmen-frei/` (kostenlos, siehe `references/stimmen.md`). Ergebnis: `v/<kürzel>.wav` und `.json`.
+3. `python3 stimme.py`: Stille weg, Ausklang, Lippendaten nach `web/stimmen.json`. Neue Figur-Buchstaben in `TE`, `LU`, `HT` eintragen.
+4. **`web/film.js`** schreiben, dann `node plan.mjs`. Das nennt die Gesamtlänge. Über 45 s: erst Pausen in `sagt` kürzen, dann Szenen.
+5. `bash tafel.sh a1 13x3 <zwei Zeiten je Szene> 150`: ansehen und verbessern. Eine schnelle Szene (Salto, Tritt) mit 20 Zeiten einzeln prüfen.
+6. `node render.mjs web film film 30` im Hintergrund, `python3 ton3d.py` für Musik, Geräusche und Mischung.
+7. Fertig machen:
+```bash
+ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 -c:v libx264 -preset veryfast -crf 21 \
+  -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest fertig.mp4
 ```
 
 ## Dateien in web/
-- `kern.js`: Material mit Randlicht, schwarze Umrisse, Gelenke (`Glied`), Augen mit echten Lidern (`Auge`), Mund (`malMund`), Lippen (`lippen`)
-- `figuren.js`: `Bruno(szene, farben)`. Mit anderen Farben wird daraus ein zweites Kind (Kevin). Jede Figur hat `setz(t, {...})`
-- `eis.js`: `Eismann` (Vorlage für jedes höfliche Monster), `Wagen`, `Kugel`, `Schneemann`, `Pfosten` mit Kabel, `Foehn`. `grinsen()` zeichnet das Dauergrinsen
-- `welt.js`: Straße im Winter, Häuser, Tannen, Laternen, Schneefall. `X.tag(1)` in `buehne.js` macht Morgen daraus
-- `film.js`: alle Szenen. Neue Folge = neue `film.js`, `zeilen.py` und ein neues Monster
+- `kern.js`: Material mit zwei Lichtstufen, Umrisse, Gelenke (`Glied`), Bewegungskurven (`wei`, `raus`, `feder`, `stoss`), Lippen
+- `zeichnen.js`: gezeichnete Gesichter, die auf dem Kopf kleben (`maske`, `auge`, `braue`, `mund`, `wange`)
+- `figuren.js`: `Bruno`. **`mensch.js`: `Mensch` als Bausatz für normale Erwachsene**, daraus `Dieb` und `Mama`, dazu `Dackel`, `Mopp`, `Stiefel`
+- `haus.js`: Flur mit Tür, Fenster und Regen, Schild, Treppe, Schrank, Lampe, Fußspuren. Alles mit Reglern (`spalt`, `augen`, `fleck` ...)
+- `buehne.js`: Kamera, Licht, glänzender Boden, Untertitel, `X.zeig(t, K)` mit `blitz`, `wackel`, `roll`, `tief`, `hoch`
+- `film.js`: alle Szenen. Jede hat `sagt: [Pause, 'satz', Pause]`, `laute: [[Zeit, 'name', Stärke]]`, `still: [von, bis]` (Musik leiser) und `mal: u => Kamera`
+- `pruef.js`: Prüfstand, zeigt eine einzelne Figur. Zum Testen kurz statt `film.js` in `index.html` eintragen
+
+## Cooler Trick in Zeitlupe (Szene 11, Backflip)
+- **Seitliche Kamera, ganzer Raum sichtbar.** Von vorn versteht man einen Salto nicht.
+- Eine **Zeitkurve** steuert die Drehung: schnell hoch, etwa 1 Sekunde fast stehen, dann schnell weiter. Der Körper liegt waagerecht in der Luft.
+- **In der Zeitlupe dreht die Figur den Kopf und schaut gelangweilt in die Kamera.** Das ist der Witz, nicht der Salto.
+- Erst beim Tritt kommen Comic-Stern, heller Blitz und Wackeln. Der Gegner fliegt flach weg, seine Stiefel bleiben stehen.
+- Die Kamera fährt dem Getroffenen nach. Sonst ist nach dem Tritt keiner mehr im Bild.
+- Ein Gegenstand (die Tasse) fliegt vorher hoch und wird danach nebenbei gefangen.
+- Ton: Musik ganz weg, tiefes Absacken mit Herzschlag, dann ein lauter Schlag.
 
 ## Was die Folge lebendig macht
-- **Nie nur stehen.** Jede Szene hat eine Handlung: ziehen, abwischen, zeigen, zappeln, stampfen, zerren, laufen.
-- **Ruhiger Auftritt:** Das Monster ist schon im ersten Bild da und schaut in die Kamera. Kein Sprung, kein Brüllen.
-- **Lippen:** Buchstabe gibt die Form, die gemessene Lautstärke gibt die Öffnung. Kiefer und Kopf gehen mit.
-- **Körper:** Gehen über Fußpunkte, Bademantel schwingt, Hasenohren wippen, Monsterbeulen wabbeln nach.
-- **Kamera:** Wer spricht, schaut fast in die Kamera, nicht zur Seite. Regler `weg` holt die Kamera zurück.
-- **Look:** wenig Leuchten, gedämpfte Farben. Zu viel Glanz und Neon wirkt übertrieben.
-- **Fehler, die vorkamen:** Kopf verdeckt Augen des Monsters, Krallen vor den Augen, Gesicht zu dunkel, Figur läuft in Tonnen.
+- **Nie nur stehen.** Jede Szene hat eine kleine Handlung.
+- **Lippen:** Der Buchstabe gibt die Form, die gemessene Lautstärke die Öffnung.
+- **Vor Brunos Spruch:** langsames Blinzeln, ein Lid höher, kleine faule Handbewegung. Die Tasse bleibt in der Hand.
+- **Fehler, die vorkamen:** Messer in der hinteren Hand war unsichtbar · Messer vor den Augen · Mützenrand verdeckt die Brauen · Figur steht vor der
+  Kamera und verdeckt Bruno · Nahaufnahme zu eng, Kinn oder Haare abgeschnitten · Mama sah erschrocken statt wütend aus (Brauen innen tiefer).

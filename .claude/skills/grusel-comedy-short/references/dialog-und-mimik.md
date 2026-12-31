@@ -1,6 +1,6 @@
 # Dialog und Mimik
 
-Inhalt: Messwerte · Satzmuster · Erzähler · Monster · Gesichter · Ausraster · Stimmen · Untertitel
+Inhalt: Messwerte · Der 14-Jährige · Satzmuster · Erzähler · Monster · Gesichter · Ausraster · Stimmen · Untertitel
 
 ## Messwerte aus acht Folgen
 Zeit ohne TikTok-Abspann. Die Zeiten kommen aus automatischer Abschrift, also leichte Abweichungen möglich.
@@ -22,6 +22,20 @@ Zwei Tempi funktionieren:
 
 Vor dem Schreiben eines wählen. Die Hauptfigur spricht nur etwa ein Fünftel bis gut die Hälfte des Textes. Fast
 immer reichen ihr 2 bis 5 Wörter.
+
+## Der 14-Jährige: so redet er
+Aus den Abschriften aller acht Folgen. Die Machart übernehmen, nie die Sätze.
+- **Kleinreden:** Die Waffe wird zum Haushaltsding, der Böse zu jemandem ohne Hobby.
+- **Beleidigen statt fürchten:** ein kurzes Schimpfwort am Satzende, ruhig gesprochen, als wäre es normal. Auch der Erzähler kriegt eins ab.
+- **Bewerten:** Er benotet den Bösen wie ein enttäuschter Opa. Früher waren Einbrecher besser.
+- **Eigene Sorgen sind größer:** Mathe, Schlaf, Essen, das Spiel, die Wäsche.
+- **Deutsch klingt so:** "Alter.", "Boah, nerv nicht.", "Juckt auch keinen.", "Na also. Geht doch." Kurz, faul, Satzende fällt ab. Kein altes
+  Jugendwort-Lexikon und keine drei Modewörter in einem Satz.
+
+Beispiel "Schuhe aus.": *"Ich hab ein Messer!"* – *"Und ich hab morgen Mathe. Juckt auch keinen."* Die Antwort hat denselben Satzbau wie die Drohung und
+macht sie dadurch klein.
+
+**Bild dazu:** Vor dem Spruch ein langsames Blinzeln, ein Lid etwas höher, ganz leichtes Grinsen, eine kleine müde Handbewegung. Das Glas bleibt in der Hand.
 
 ## Satzmuster der Hauptfigur
 | Muster | So geht es | Vorbild |

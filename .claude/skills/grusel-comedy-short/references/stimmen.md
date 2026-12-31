@@ -1,5 +1,27 @@
 # Stimmen
 
+## Zuerst lesen: kostenlos mit dem eigenen Rechner (`kit3d/stimmen-frei/`)
+Der Nutzer will nichts bezahlen. Das freie Programm Qwen3-TTS läuft ohne Konto und ohne Grafikkarte. Ordner in den Arbeitsbereich kopieren, dann:
+1. `bash einrichten.sh`, danach `. ve/bin/activate; export HF_HOME=$PWD/hf HF_HUB_OFFLINE=1`
+2. **Stimme entwerfen:** in `entwurf.py` pro Figur einen Probesatz und eine englische Beschreibung eintragen, dann `python entwurf.py 4 t d f` (vier Vorschläge, je etwa 1 Minute).
+3. **Messen:** `python messalle.py tdf` zeigt Fehler, Tonhöhe und Tempo.
+4. **Anhören lassen.** Claude kann nicht hören. Die besten 3 bis 5 mit Nummern als kurzes Video schicken und den Nutzer wählen lassen.
+5. Gewählte Stimme als `ref/<figur>.wav` und ihren Text als `ref/<figur>.txt` ablegen. So klingt die Figur in jeder Folge gleich.
+6. `python sprechen.py <folge> 4` spricht jeden Satz viermal. `python waehlen.py <folge>` nimmt den besten. In `waehlen.py` vorher `HZ` und `SOLL` für neue Figuren eintragen.
+   Mit `TEIL=0/2` und `TEIL=1/2` gleichzeitig geht es doppelt so schnell. Feste Wahl: `python waehlen.py <folge> t5=2`.
+
+**Damit es nicht nach KI klingt:**
+- Beschreibung wie für einen Schauspieler: Alter, Laune, "spricht wie mit Freunden, seufzt, nuschelt etwas, kein Ansager, keine Monsterstimme".
+- Tonhöhe **nie** nachträglich verstellen, Tempo höchstens 6 Prozent. Beides klang künstlich.
+- Alle Sätze einer Figur in ähnlicher Tonlage wählen. Bruno sprang erst zwischen 94 und 206 Hz und klang wie mehrere Leute, jetzt 106 bis 156 Hz.
+- 0,2 s Ausklang am Satzende, sonst wirkt das letzte Wort abgehackt. Sehr kurze Sätze ("Was?") öfter versuchen.
+
+**Richtwerte aus "Schuhe aus.":** Bruno 14 Jahre rund 120 bis 155 Hz (Stimmbruch), Einbrecher rund 150 bis 210, Mama rufend rund 385, Erzähler rund 115.
+
+**ElevenLabs:** Ein kostenloses Konto hat 10.000 Punkte im Monat. Kein zweites Gratis-Konto anlegen: Es wurde sofort gesperrt ("unusual activity"), das nicht umgehen.
+Eigene Stimmen entwerfen geht über die Schnittstelle nur mit Abo.
+
+
 Inhalt: Was die Vorbilder machen · Gefundene Stimmen · Besetzung für Bruno · Einstellungen · Selbst suchen
 
 Methode: Sätze jeder Figur aus den Videos geschnitten, in der ElevenLabs-Bibliothek nach ähnlichen Stimmen gesucht und

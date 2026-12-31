@@ -1,0 +1,11 @@
+# entwirft pro Figur mehrere Stimmen aus einer Beschreibung
+import torch,time,sys,soundfile as sf,os
+from qwen_tts import Qwen3TTSModel
+torch.set_num_threads(4)
+F={'t':("Boah, Alter. Es ist halb vier. Ich hab morgen Mathe, und du latschst hier mit deinen dreckigen Schuhen durch den Flur. Bist du dumm, oder was?","A fourteen-year-old German teenage boy in the middle of puberty, native German speaker without any accent. His voice has just broken: lower and a bit scratchy, slightly nasal, lazy. Extremely relaxed, annoyed, bored, sarcastic, talks down to people as if everyone is an idiot, drawls and mumbles a little, falling sentence endings, a small sigh. Sounds like chatting with a friend, casual street German, close microphone. Never excited, never cute, not acting, not announcing."),
+'d':("Keine Bewegung! Ich habe ein Messer, und ich meine das ernst. Moment mal, wieso hast du denn gar keine Angst? Das ist jetzt echt komisch.","An ordinary German man around forty, native German speaker without any accent, a clumsy burglar. Normal mid-low slightly hoarse voice, tries to sound dangerous but is insecure and quickly confused and offended. Funny, human, natural everyday speech with lively melody. No growling, no monster voice, close microphone."),
+'f':("Bruno! Ich habe gerade erst gewischt! Wer war das? Ich komme jetzt runter, und dann will ich hier keinen einzigen Fleck mehr sehen!","A German mother around forty-five, native German speaker without any accent, shouting down the stairs in the middle of the night. Strong, energetic, very angry but completely ordinary mum voice, sharp and fast, natural, funny because she is scarier than any criminal.")}
+m=Qwen3TTSModel.from_pretrained(__import__('glob').glob('hf/hub/models--Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign/snapshots/*')[0],device_map='cpu',dtype=torch.bfloat16,attn_implementation='sdpa');os.makedirs('ent',exist_ok=True)
+for k in sys.argv[2:] or F:
+    for s in range(int(sys.argv[1])):
+        t=time.time();torch.manual_seed(100+s);w,sr=m.generate_voice_design(text=F[k][0],instruct=F[k][1],language='German',max_new_tokens=300);sf.write(f'ent/{k}{s}.wav',w[0],sr);print(k,s,round(len(w[0])/sr,1),'s Ton in',round(time.time()-t),'s',flush=True)

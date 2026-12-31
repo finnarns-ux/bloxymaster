@@ -23,15 +23,15 @@ def kurz(x,mx): # lange Pausen im Satz kürzen, Zeiten mitführen
     for q in te[1:]:
         f=300;r=np.linspace(0,1,f);o=np.concatenate([o[:-f],o[-f:]*(1-r)+q[:f]*r,q[f:]])
     return o,lambda t:t-sum(max(0,min(t,b)-a) for a,b in raus)
-TE={'b':1.19,'m':1.05,'k':1.05,'e':1.2}; LU={'b':.2,'m':.3,'k':.3,'e':.2}
+TE={'t':1.05,'d':1.0,'f':1.0,'e':1.03}; LU={'t':.3,'d':.3,'f':.24,'e':.24}; HT={'t':0,'d':0,'f':0,'e':0} # Tonhöhe nie verstellen, Tempo höchstens 6 % ändern
 def eine(z):
     i=z[0];f=f'v/{i}.wav';J=json.load(open(f'v/{i}.json'));al=J['al'];C=al['characters'];S=al['character_start_times_seconds'];En=al['character_end_times_seconds']
-    ht={'b':4.5,'m':-1.2,'k':7,'e':0}[i[0]]; te=TE[i[0]]
-    x=pitch(f,ht,f'v/{i}_p.wav',f':tempo={te}') ; S=[q/te for q in S]; En=[q/te for q in En]
-    h=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,len(x)-441,441)]);an=np.where(h>.07*h.max())[0];a0=max(0,an[0]/100-.04);a1=min(len(x)/SR,an[-1]/100+.12);x=x[int(a0*SR):int(a1*SR)];x,um=kurz(x,LU[i[0]]);n=len(x);r=np.ones(n);r[:400]=np.linspace(0,1,400);r[-2500:]=np.linspace(1,0,2500);x=x*r
+    ht=HT[i[0]]; te=TE[i[0]]
+    x=pitch(f,ht,f'v/{i}_p.wav',f':tempo={te}') if ht or te!=1 else lade(f) ; S=[q/te for q in S]; En=[q/te for q in En]
+    h=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,len(x)-441,441)]);an=np.where(h>.07*h.max())[0];a0=max(0,an[0]/100-.04);a1=min(len(x)/SR,an[-1]/100+.12);AUS=int(.2*SR);x=np.concatenate([x,np.zeros(AUS)])[int(a0*SR):int(a1*SR)+AUS];x,um=kurz(x,LU[i[0]]);n=len(x)-AUS;r=np.ones(len(x));r[:400]=np.linspace(0,1,400);r[-6000:]=np.linspace(1,0,6000)**2;x=x*r # .2 s Ausklang, zählt nicht zur Satzlänge
     akt=x[abs(x)>.02];x=x*((.15 if i[0]=='m' else .16)/np.sqrt((akt**2).mean()));x=np.tanh(x*1.1)/1.1
-    e=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,len(x)-441,441)]);e=e/np.percentile(e,95)
-    y=hall(x,.14 if i[0]=='m' else .09,.35)
+    e=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,n-441,441)]);e=e/np.percentile(e,95)
+    y=hall(x,.1 if i[0]=='m' else .06,.28)
     w=wave.open(f'v/{i}_f.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes());w.close()
     b=[];tief=0
     for c,s,q in zip(C,S,En):

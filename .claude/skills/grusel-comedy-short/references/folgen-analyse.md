@@ -21,6 +21,8 @@ Inhalt: Übersicht · Bau der Folgen · Hinweise im ersten Bild · Vier Folgen-T
 - **2:** Kleine Schreibfehler verraten Fälschungen (EINSTIEN, NXO). Der Erzähler hält zum Falschen, das ist frech und neu.
 - **3:** Der Erzähler ist eine Figur, mit der man streiten kann. Der Text darf an der Geschichte selbst rütteln.
 - **4:** Am einfachsten gebaut. Trägt durch Ruhe und den Kontrast Wasserglas gegen Messer. Kein Haken am Ende.
+  **Der Backflip:** Kamera von der Seite, ganzes Zimmer im Bild. Absprung, rund 1 Sekunde Schweben in Zeitlupe mit den Füßen am Gesicht des Gegners, Tritt,
+  der Gegner fliegt flach durchs Bild. Der Junge landet ruhig und meckert weiter.
 - **5:** Drei Haltestellen = drei Prüfungen. Umkehr: Statt eine Mutter zu wählen, stellt er **ihnen** eine Frage.
   Wer sich ärgert, ist echt.
 - **6:** Wie eine Spielshow. Er verliert alle drei Runden, und genau das beweist, dass er echt ist. Die Niederlage ist der Sieg.

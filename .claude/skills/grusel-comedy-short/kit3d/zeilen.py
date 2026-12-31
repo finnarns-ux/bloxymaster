@@ -1,8 +1,21 @@
-# (Kürzel, Satz). Erster Buchstabe = Figur: e Erzähler, b Bruno, m Eismann, k Kevin. Sätze so schreiben, wie man wirklich redet
-Z=[('e1',"Drei Uhr nachts. Es schneit. Und draußen klingelt der Eiswagen."),('b1',"Im Winter. Genial."),('m1',"Guten Abend, Bruno. Eine Kugel?"),
-('b2',"Was kostet'n die?"),('m2',"Nur deine Seele."),('b3',"Letztes Jahr waren's noch eins zwanzig."),('m3',"Ja, ja. Wird alles teurer."),
-('e2',"Seine Sorten haben Namen. Und sie blinzeln."),('b4',"Haben Sie Vanille?"),('m4',"Ich hab Kevin."),('b5',"Den kenn ich. Nee, danke."),
-('b6',"Moment mal. Ist das unser Strom?"),('m5',"Nur ganz kurz."),('b7',"Seit drei Stunden? Wissen Sie, was das kostet?"),
-('e3',"Bruno zieht den Stecker."),('m6',"Das ist jetzt aber unhöflich."),('k1',"Ich war Pistazie."),
-('e4',"Am Morgen steht ein Schneemann im Garten. Den hat keiner gebaut."),('m7',"Guten Morgen, Bruno."),('b8',"Ich hol den Föhn."),
-('e5',"Föhnen, oder stehen lassen? Schreib's rein.")]
+# t = Bruno (14), d = Dieb, f = Mama, e = Erzähler
+Z=[
+('e1','Halb vier nachts. Bei Bruno bricht einer ein.'),
+('t1','Alter. Schuhe aus.'),
+('d1','Was?'),
+('t2','Schuhe aus, du Vollpfosten. Hier ist frisch gewischt.'),
+('d2','Ich hab ein Messer!'),
+('t3','Und ich hab morgen Mathe. Juckt auch keinen.'),
+('e2','Zum Glück hat Bruno einen Wachhund.'),
+('t4','Wurst, du dummer Verräter.'),
+('d3','Jetzt reicht\'s, du kleiner Scheißer!'),
+('t5','Boah, nerv nicht.'),
+('t6','Na also. Geht doch.'),
+('f1','Bruno! Wer hat hier Dreck gemacht?'),
+('d4','Wer ist das?'),
+('t7','Meine Mutter. Renn, du Lauch.'),
+('e3','Er war nicht schnell genug.'),
+('t8','Da ist noch ein Fleck, du Lappen.'),
+('e4','Nur eins ist komisch. Im Schrank stehen noch zwei Schuhe. Mit Füßen drin.'),
+('t9','Boah. Schuhe aus!'),
+]
