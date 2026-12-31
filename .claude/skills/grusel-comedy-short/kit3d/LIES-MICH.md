@@ -3,7 +3,8 @@
 Macht aus Sätzen und Szenen einen bewegten 3D-Cartoon, 1080 x 1920, 30 Bilder pro Sekunde. Fertiges Beispiel hier: **"Schuhe aus."**
 (45 s, 19 Szenen, Wohnung, normale Leute, Hund, Backflip). Zweites Beispiel für draußen: `beispiel-eismann/`.
 Drittes und neuestes Beispiel für Comedy im Gespräch: **`beispiel-pizza/`** ("Für den im Schrank.", 45 s, 20 Szenen, vier Figuren).
-**Neuestes Beispiel: `beispiel-stern/`** ("Ein Stern.", Storytime in Ich-Form, Flur und Küche, Nacht und Tag). Anleitung: `../references/storytime.md`.
+**Neuestes Beispiel: `beispiel-stern/`** ("Ein Stern.", Storytime in Ich-Form, Flur und Küche, Nacht und Tag, neueste Farben und Bühne). Anleitung: `../references/storytime.md`, Farben: `../references/farben.md`.
+Farben prüfen: `python3 farben_messen.py mein-video.mp4`.
 
 ## Start
 Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
@@ -24,7 +25,7 @@ Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die 
    In der Pizza-Folge heißt das `klang.py`. Dort sagt jede Szene selbst, ob Musik läuft: `musik: 'an'`, `'aus'` oder `'brumm'`. Für neue Folgen dieses nehmen.
 7. Fertig machen:
 ```bash
-ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.25/0.27 0.6/0.72 1/1',eq=saturation=0.74" \
+ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.1/0.065 0.25/0.24 0.6/0.73 0.83/0.88 1/0.965',eq=saturation=0.84" \
   -af "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.8:level=0:attack=2:release=60,aresample=48000" -ar 48000 -c:v libx264 -preset veryfast -crf 21 \
   -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest fertig.mp4
 ```
