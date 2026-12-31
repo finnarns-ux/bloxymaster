@@ -27,6 +27,10 @@ Gemessen mit `klangfarbe.py` an lauten Stimmstellen (der Erzähler aus denselben
 | Erzähler im Vorbild | 106 bis 160 Hz | −12 dB | −23 bis −18 dB | |
 | Brunos alte Stimme | 141 Hz | −10 dB | −19 dB | oft 1 bis 2 Wörter/s, zu langsam |
 
+**Am nächsten dran:** Von 93 gemessenen Bibliotheksstimmen liegt "Timmy - Anxious Nerd" (mrQhZWGbb2k9qWJb5qeA) auf Platz 1: Fingerabdruck 0,78, 143 Hz, Nase −2,5 dB und −3,9 dB,
+in der eigenen Beschreibung steht "nasal tone". Platz 2 "Goofy - Nasal, Fast-Paced" (0,76, 218 Hz). Vermutlich benutzt der Kanal Timmy oder etwas sehr Ähnliches, bestätigt ist das nicht.
+Im Gratis-Konto lief Timmy über die Schnittstelle nicht (Fehler 402).
+
 Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz kurze Sprüche bleiben fast auf einem Ton.
 - **Entwurf:** `entwurf-nase.py`. Am besten traf "permanently blocked, stuffy nose, sounds like it comes out of his nose". "Piercing twang" wurde unverständlich.
 - **Nasen-Filter danach:** `highpass=f=150,equalizer=f=420:t=q:w=1:g=-3,equalizer=f=1300:t=q:w=1.1:g=3.5,equalizer=f=2900:t=q:w=1:g=5.5`

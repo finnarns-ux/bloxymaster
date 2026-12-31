@@ -60,4 +60,16 @@ Voraussetzung.
 - Wechsel: Totale mit Monster groß und Figur klein, nah auf das Gesicht, Großaufnahme des wichtigen Gegenstands.
 - Kein Standbild: Die Kamera schiebt immer leicht.
 - Einblendungen für Spielshow-Momente: "ROUND 2", Gegenstand in der Mitte, Strahlen dahinter.
-- Aufrufzahlen liegen nicht vor. Was hier "stark" heißt, ist eine Einschätzung des Aufbaus, kein gemessener Erfolg.
+## Titelbilder und Aufrufe (Bildschirmfoto des Kanals, 110.294 Follower, 2,4 Mio. Likes)
+| Titelbild | Aufrufe | Motiv |
+|---|---|---|
+| WIPE YOUR FEET | 1,8 Mio. | Mann mit Messer in der Haustür |
+| YOUR BUS IS TOO EARLY | 1,6 Mio. | Busfahrer, Junge mit Saft |
+| SKIP THE INTRO | 534.623 | Fremder am Fenster |
+| DON'T BLINK | 391.980 | Gestalt hinter dem Jungen mit Handy |
+| ONE DOLLAR PER TOOTH | 379.027 | Zahnfee |
+| FETCH | 156.293 | falscher Hund |
+
+- **Die zwei erfolgreichsten haben normale Menschen als Gegner** (Einbrecher, Busfahrer) und einen Alltagssatz als Titel. Das ist ein Hinweis, kein Beweis.
+- **Titelbild:** 2 bis 4 Wörter in Großbuchstaben ganz oben, eine Zeile weiß, eine gelb, dicker schwarzer Rand. Gegner groß in der Mitte, der Junge gelangweilt vorn unten.
+- Unser "Schuhe aus." liegt nah an der Idee von WIPE YOUR FEET. Handlung, Figuren und Sprüche sind eigene, aber die nächste Folge braucht ein anderes Thema.
