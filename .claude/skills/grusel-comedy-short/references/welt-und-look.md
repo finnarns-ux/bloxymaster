@@ -1,11 +1,11 @@
-# Stil-Referenz: Cartoon-Shorts (@levrai_nox)
+# Figur, Welt und Look
 
-Notizen aus vier TikTok-Videos, nur als Vorlage für den **Stil**. Nox, sein Hund und die Namen gehören
-dem Kanal: für eigene Videos eine eigene Figur und eine eigene Stadt bauen.
-Grundlage: Einzelbilder, Untertitel, Abschrift des Tons und gemessene Pausen/Tonhöhe. Farbwerte sind aus
-Einzelbildern gemessen und schwanken mit dem Licht.
+Notizen aus acht Vorbildern von @levrai_nox, nur für die **Machart**. Für eigene Folgen eigene Figuren und Orte bauen.
+Farbwerte sind aus Einzelbildern gemessen und schwanken mit dem Licht.
 
-## 1. Die Hauptfigur
+Inhalt: 1 Figur · 2 Nebenfiguren · 3 Stadt · 4 Farben und Licht · 5 Flacher Look · 6 Umsetzung für Bruno
+
+## 1. Aufbau der Hauptfigur (am Beispiel Nox)
 
 **Proportionen**
 - Ganze Figur etwa 3,5 bis 4 Köpfe hoch, wirkt dadurch wie ein Kind.
@@ -50,6 +50,11 @@ Jede hat eine eigene, sofort erkennbare Grundform:
 | Busfahrer | sehr lang und dünn | Dauergrinsen, Augenringe, Uniform |
 | Fensterstalker | extrem lange Arme, gebückt | weiße Augen, Zahnreihe, zu kurzer Pullover |
 | Einbrecher | riesig, breite Schultern, kleiner Kopf | nasser grüner Mantel, Messer |
+| Mutter | lang, Kegelkopf | turmhohes Haar mit Lockenwicklern, türkise Katzenaugen-Brille, Pantoffel |
+| Falsche Mütter | gleiche Form | graugrüne Haut, tropfendes dunkles Haar, Haifischzähne |
+| Falsche Schwester | klein, runder Kopf | graue Haut, zwei verschieden große Augen, Hände falsch herum |
+| Mr. Nighty | lang, Eierkopf | Schlafmaske, Bademantel, Riesenaugen, roter Mund |
+| Riese am Ende | nur ein Umriss | höher als das Haus, kein Gesicht |
 | Skinwalker | dürr, lang, faltige Haut | gelbe Augen, Reste vom Hundefell |
 
 Regel: **Gute sind rund und klein. Böse sind lang oder riesig, mit Augenringen, blasser Haut und
@@ -120,44 +125,25 @@ Lichterketten, Joggerstatue, dichte Büsche mit Augen, Bank, Schaukel.
 **Look:** 3D-Formen mit Cartoon-Schattierung: dünne dunkle Umrisse, eine harte Schattenkante, leicht
 gemalte Flächen, heller Rand am Kopf, unscharfer Hintergrund.
 
-## 5. Erzählweise
+**Weitere Orte aus Folge 5 bis 8:** Nachtbus (blaue Sitze, gelbe Stangen, Leuchtschild "NEXT STOP", Tannen vor dem
+Fenster), See mit Mond, Wohnzimmer mit rotem Sofa, Waschkeller mit Trockner, dunkle Straße mit kahlen Bäumen, Haus ohne
+Lampen. Jeder Ort hat **ein** Ding, das später gebraucht wird (Trockner, Tür zum See, Lichtschalter).
 
-- 9:16, 70 bis 93 Sekunden ohne Abspann, Schnitt etwa alle 2 bis 3 Sekunden.
-- Aufbau: Gefahr sofort zeigen, etwas stimmt nicht, trockener Spruch, Bedrohung, absurde Lösung, Schlussgag.
-- Folge 1 bis 3 führen am Ende zum Anfang zurück (neuer Bus, neues Plakat, "From the top").
-- Kleine Hinweise im Bild: EINSTEIN/EINSTIEN, NOX/NXO, Vermisstenplakate.
-- Untertitel fett mit schwarzem Rand, wenige Wörter. Nox gelb, Erzähler weiß, Polizist hellblau,
-  Busfahrer lachsfarben, Lily rosa, Mutter hellgrün. Folge 4 hat nur Weiß.
+**Schilder als zweite Witzebene:** "LOST: 1 SLIPPER", "GO TO BED" als Fußmatte, "LAST SEEN: ASLEEP". Kurz, groß, lesbar.
 
-| Folge | Ort | Bedrohung | Lösung |
-|---|---|---|---|
-| Schulbus | Straße, Bus | Fahrer, der Kinder mitnimmt | Fahrer ist nicht angeschnallt |
-| Park | Maple Park | Skinwalker als Hund | Stock werfen, echter Hund kommt |
-| Fenster | Zimmer, Haus Miller | Stalker im Nachbarhaus | Schuss durchs Fenster |
-| Einbrecher | Flur, Küche | Killer mit Messer | Tritt, dann Pistole |
+## 5. Flacher Look (Folge 5 bis 7)
+Einfacher zu bauen als die 3D-Welt und genauso wirksam:
+- Flache Formen ohne schwarze Umrisse, pro Form nur eine Schattenfläche. Kopf eiförmig, Arme wie gebogene Schläuche.
+- Räume in Lila, Dunkelblau und Braun. Leuchtende Farbe nur für das Wichtige: Haut, roter Gegenstand, gelbes Licht.
+- Dunkler Bildrand, ein weicher Lichtfleck um die Figur.
+- Uhr oben links: dunkler, runder Kasten, kleine rote Überschrift, große rote Zahl.
+- Farbstrahlen hinter der Figur für Wut (rot) und Triumph (gold).
 
-## 6. Wie Nox redet
+Folge 8 mischt beides: 3D-Straße mit dicken schwarzen Umrissen um die Figuren.
 
-**Messwerte:** meist nur 4 Wörter am Stück (Median), etwa 3,5 Wörter pro Sekunde, davor rund 0,7 Sekunden
-Pause. Stimme etwas höher als die des Erzählers (Tonhöhe grob gemessen, Musik läuft mit).
-Er wird fast nie laut. Die Pause vor dem Satz ist der halbe Witz.
-
-**Sieben Arten von Nox-Sätzen**
-| Muster | Beispiel |
-|---|---|
-| Falsche Sorge: ihn stört nur die Kleinigkeit | "You're early. I was still pooping." |
-| Falsches Lob | "Must be a nice-ass park." / "Best driver ever." |
-| Praktische Frage an den Horror | "Does it ever iron it?" / "Does it do homework?" |
-| Den Bösen kleinmachen | "You think you're scaring me with that toothpick?" |
-| Streit mit dem Erzähler | "Nobody does that." / "Whose side are you on?" |
-| Satz kommt als Waffe zurück | "Safety first" (erst Gurt, dann Rauswurf) |
-| Fazit wie ein alter Mann | "Killers these days, pathetic." |
-
-**Blick zum Satz**
-- Vor dem Spruch: erst nur die Augen zum Bösen, Kopf bleibt stehen. Dann langsam blinzeln.
-- Beim Spruch: Lider halb zu, Mund klein, eine Hand zeigt lässig oder Handfläche nach oben.
-- Nach dem Spruch: Mund sofort wieder Strich, 0,5 bis 1 Sekunde nichts tun.
-- Richtig wütend (Brauen schräg) nur kurz vor dem Gegenschlag. Lächeln nur, wenn er schon gewonnen hat.
-
-**Warum es gruselig und lustig zugleich ist:** Bild, Licht, Musik und Monster meinen es ernst. Nur Nox nicht.
-Der Böse wird nach und nach verunsichert, weil keiner Angst hat.
+## 6. Umsetzung für Bruno
+- Augen, Lider und Brauen unter dem Topfschnitt müssen frei bleiben, sie tragen die Mimik.
+- Grüner Bademantel hebt sich von Lila und Blau ab. Hasen-Hausschuhe dürfen mitspielen (Ohren zucken bei Gefahr).
+- Die Müslischüssel ist immer im Bild. Ihr Füllstand kann heimlich die Uhr sein.
+- Eigener Ort: ein schiefes Mehrfamilienhaus mit Treppenhaus, Keller, Aufzug und Hof statt der Vorstadt mit rosa Haus. So
+  gibt es viele Gruselorte, und es sieht nicht nach Nox aus.

@@ -1,0 +1,103 @@
+---
+name: grusel-comedy-short
+description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels), in denen etwas wirklich Gruseliges passiert und die Hauptfigur nur genervt ist. Enthält Humor-Regeln, Satzmuster, Mimik, Figurenbau, Stadt, Look und Folgen-Bauplan aus der Analyse von acht Vorbildern sowie die eigene Figur Bruno. Immer benutzen, wenn es um Bruno, Nox oder "so Videos wie vorhin" geht, um neue Folgen, Ideen, Sprüche, Skripte, Monster oder Storyboards für gruselig-lustige Cartoons, um eine genervte oder coole Figur gegen Monster, oder wenn jemand weitere solche Videos zum Studieren schickt, auch wenn das Wort Skill nicht fällt.
+---
+
+# Grusel-Comedy-Short
+
+Der ganze Humor steht auf einem Satz: **Die Welt meint den Horror ernst, nur die Hauptfigur nicht.**
+Bild, Licht, Musik und Monster sind echt gruselig. Sobald das Monster selbst albern ist oder die Figur
+Angst hat, fehlt der Gegensatz und damit der Witz.
+
+Mit dem Nutzer auf Deutsch, kurz und einfach reden. Die Sprache des Videos vorher klären, falls sie offen ist.
+
+## Eigene Figur statt Kopie
+Die Vorbilder stammen vom Kanal @levrai_nox. Ihre Machart ist frei, ihre Figuren nicht. Deshalb Nox, seine
+Mutter, Mr. Nighty und die anderen nicht auftreten lassen, keine Folge nacherzählen und keine Sprüche
+übernehmen. Zitate in den Referenzen zeigen nur, wie ein Muster funktioniert.
+
+**Standardfigur Bruno:** Topfschnitt bis knapp über die müden Augen, grüner Bademantel, Hasen-Hausschuhe,
+immer eine Schüssel Müsli. Ihm ist alles egal, außer sein Müsli. (Nox isst in einer Folge auch Müsli. Deshalb nie
+auch noch rotes Sofa, Verstecken-Spiel oder kleine Schwester dazunehmen.) Will der Nutzer eine andere Figur, braucht sie
+dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidung, **eine Sache, die ihr heilig ist**.
+
+## Ablauf
+1. **Wunsch klären.** Neue Idee, fertiges Skript oder Video? Fehlt nur Kleinkram, sinnvoll entscheiden und sagen.
+2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,
+   damit sie sich im Bau unterscheiden und keine Vorlage nachmachen.
+3. **Bauplan** ausfüllen (unten). Zuerst das Ende festlegen, denn der Hinweis darauf muss ins erste Bild.
+4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` lesen.
+5. **Prüfen:** `python3 scripts/check_script.py <datei.md>` (rechnet aus den Wörtern die Länge, statt sie zu
+   raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
+6. **Video** (wenn gewünscht): `references/welt-und-look.md` lesen und den Skill
+   `cartoon-audio-short` für Bau, Ton und Rendern nutzen, falls vorhanden. Er plant mit nur einer Erzählstimme.
+   Hier gibt es mehrere Sprecher, also je Rolle eine Stimme und Untertitel einplanen. Kosten für Stimmen vorher nennen.
+
+Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <video> <ordner>` macht Bildtafeln,
+Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die
+passende Referenz schreiben und dabei falsche alte Regeln berichtigen, statt nur anzuhängen.
+
+## Bauplan einer Folge (60 bis 115 Sekunden)
+| Teil | Zeit | Was passiert |
+|---|---|---|
+| 1. Widerspruch | 0 bis 5 s | Zwei Dinge, die nicht zusammen wahr sein können. Gefahr schon im Bild |
+| 2. Erster Spruch | bis 10 s | Die Figur zeigt, dass sie das kaltlässt |
+| 3. Regel und Uhr | bis 20 s | Was will das Monster, wie viel Zeit bleibt? |
+| 4. Dreierrunde | bis zur Mitte | Dreimal schlimmer werden. Jede Runde: Grusel, dann Spruch |
+| 5. Heilige Sache | etwa Hälfte | Das Monster fasst das Einzige an, was der Figur wichtig ist |
+| 6. Umkehr | danach | Jetzt hat das Monster Angst. Die Figur gewinnt mit einer Alltagsregel oder der Schwäche des Monsters |
+| 7. Kurze Ruhe | 5 bis 10 s | Es scheint vorbei. Ein warmer oder trockener Moment |
+| 8. Letzter Haken | Ende | Ein neuer Widerspruch, dann ein letzter müder Satz |
+
+Der Plan ist ein Gerüst, keine Pflicht: Eine stille Verfolgungsfolge kommt fast ohne Runden aus. Teil 1, 6 und 8
+braucht jede Folge.
+
+### Die sechs stärksten Kniffe
+1. **Hook als Widerspruch.** "[Normale Sache]. Warum dann [unmögliche Sache]?" Der Zuschauer muss die Antwort wissen.
+2. **Die Lösung steckt im ersten Bild.** Klein, aber fair zu sehen. Am Ende wollen die Leute zurückspulen und
+   nachschauen, und das bringt zweites Ansehen und Kommentare.
+3. **Uhr im Bild.** Oben links eine kleine Anzeige, die herunterzählt oder Punkte zählt. Sie hält die Spannung,
+   auch wenn gerade geredet wird. Sie wechselt mit der Geschichte den Text und kann selbst ein Witz sein.
+4. **Ein einziger Ausraster.** Die Figur bleibt ruhig, bis die heilige Sache kaputtgeht. Weil sie vorher nie
+   laut war, wirkt es. Zweimal ausrasten macht es kaputt.
+5. **Mit den Regeln des Monsters gewinnen.** Es spielt Verstecken? Dann ist jetzt die Figur dran mit Zählen. Das
+   ist lustiger als Kämpfen und braucht keine Waffen.
+6. **Echt erkennt man am Fehler.** Doppelgänger sind zu nett und zu perfekt. Das gibt der Folge etwas Herz.
+
+### Schluss: eine Form wählen
+- **Schleife:** Das letzte Bild oder der letzte Satz ist wieder der Anfang.
+- **Frage an die Zuschauer:** Zwei Antworten als Knöpfe ("Mama oder er?"). Beide müssen möglich sein, sonst schreibt keiner.
+- **Größeres Monster:** Das besiegte war nur das kleine.
+
+Danach spricht immer die Hauptfigur zuletzt, kurz und müde.
+
+## Skript-Format
+So schreiben, damit das Prüfskript es lesen kann:
+
+```markdown
+## Folge: Titel
+**Heilige Sache:** … · **Uhr:** … · **Hinweis im ersten Bild:** … · **Schluss:** …
+
+| Bild | Text | Brunos Gesicht |
+|---|---|---|
+| Zimmer, 3:00 Uhr, … | **Erzähler:** Satz. | kaut, schaut geradeaus |
+| Nah auf Bruno | **Bruno:** Spruch. | Lider halb zu |
+```
+
+Zu jedem Spruch gehört das Gesicht, denn die Pause und der Blick sind der halbe Witz. Neue Folgen in
+`docs/neue-folgen.md` des Projekts anhängen, falls es die Datei gibt.
+
+## Grenzen
+Die Hauptfigur wirkt wie ein Kind und viele Zuschauer sind jung. Darum gewinnt sie mit Köpfchen, Haushalt und
+Frechheit, nicht mit Schusswaffen. Grusel über Andeutung (Augen im Dunkeln, etwas bewegt sich in der
+Brotdose), nicht über Blut. Schimpfwörter mild halten, außer der Nutzer will es anders. Vier der acht Vorbilder
+kommen ganz ohne aus und sind nicht schwächer.
+
+## Checkliste
+- Versteht man in 5 Sekunden, was nicht stimmt?
+- Ist die Auflösung im ersten Bild versteckt?
+- Würde der Grusel auch ohne Witze funktionieren?
+- Hat jeder Spruch einen anderen Bau? Dreimal dasselbe Muster ist langweilig.
+- Rastet die Figur höchstens einmal aus, und nur wegen der heiligen Sache?
+- Gewinnt sie durch etwas, das vorher schon zu sehen war?
+- Sitzt der letzte Satz, und will man danach zurück zum Anfang?

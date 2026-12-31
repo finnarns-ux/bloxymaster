@@ -17,11 +17,14 @@ Schüssel Müsli in der Hand. Regel: Ihm ist alles egal, außer sein Müsli.
 9. **Die Vogelscheuche kommt jede Nacht näher.** Am letzten Abend steht sie an der Tür. Bruno gibt ihr den Müll mit.
 10. **Der Eismann um Mitternacht.** Keiner kommt von seinem Wagen zurück. Bruno beschwert sich, bis der Eismann flieht.
 
-## Folge 1: Das Monster unterm Bett (etwa 60 Sekunden)
+## Folge 1: Das Monster unterm Bett
+**Heilige Sache:** die letzte Milch · **Uhr:** Anzeige "MONSTER UNTERM BETT: 1", am Ende springt sie auf 2 · **Hinweis im ersten Bild:** ganz hinten unterm Bett ein zweites, viel größeres Augenpaar, fast schwarz · **Schluss:** Schleife
+
+Länge etwa 45 Sekunden (66 Wörter plus stumme Action).
 
 | Bild | Text | Brunos Gesicht |
 |---|---|---|
-| Dunkles Zimmer, Uhr 3:00. Unter dem Bett glühen Augen. Bruno sitzt oben und löffelt. | **Erzähler:** Drei Uhr nachts. Unter Brunos Bett atmet etwas. | kaut, schaut geradeaus |
+| Dunkles Zimmer, Uhr 3:00. Unter dem Bett glühen Augen, ganz hinten schimmert ein zweites, größeres Paar. Bruno sitzt oben und löffelt. | **Erzähler:** Drei Uhr nachts. Unter Brunos Bett atmet etwas. | kaut, schaut geradeaus |
 | Nah auf Bruno. | **Bruno:** Dann ist wenigstens einer wach. | Lider halb zu |
 | Klauenhand kriecht hoch und packt seinen Knöchel. Musik stoppt. | *(Stille)* | nur die Augen gehen nach unten |
 | Hand am Fuß. | **Bruno:** Weiter links. Da juckt's. | blinzelt langsam |
@@ -41,3 +44,33 @@ Schüssel Müsli in der Hand. Regel: Ihm ist alles egal, außer sein Müsli.
 
 **Stimmen:** Bruno flach und müde, nie laut, vor jedem Spruch gut eine halbe Sekunde Pause. Erzähler tief und
 ernst, bis er bei "Oh nein" selbst nervös wird. Monster zuerst riesig, danach immer kleinlauter.
+
+## Folge 2: Der Anruf aus dem Keller
+**Heilige Sache:** das Schoko-Müsli · **Uhr:** "STUFE 0 VON 13", zählt hoch · **Hinweis im ersten Bild:** auf dem Tisch stehen zwei Schüsseln, die zweite halb leer hinter der Packung · **Schluss:** Frage an die Zuschauer
+
+| Bild | Text | Brunos Gesicht |
+|---|---|---|
+| Küche, Nacht. Bruno isst Müsli, hinter der Packung steht eine zweite, halb leere Schüssel. Altes Telefon klingelt. Hinter ihm eine Tür mit Schild "KELLER". | **Erzähler:** Das Telefon klingelt. Der Anruf kommt aus Brunos Keller. Bruno hat keinen Keller. | kaut, Pupillen wandern zur Tür |
+| Nah auf Bruno. | **Bruno:** Die Tür ist neu. | Lider halb zu |
+| Hörer am Ohr, Atmen. | **Stimme:** Hallo, Bruno. Ich komme jetzt hoch. | |
+| Bruno schaut auf den glänzenden Boden. | **Bruno:** Schuhe aus. Frisch gewischt. | eine Braue höher |
+| Schwarze Treppe von oben. Anzeige springt auf 3. | **Erzähler:** Dreizehn Stufen. Mit jeder kommt es näher. **Stimme:** Stufe drei. Ich höre dein Herz. | |
+| Der Kühlschrank brummt. | **Bruno:** Das ist der Kühlschrank. | langsames Blinzeln |
+| Alle Lampen gehen aus. Anzeige 7. | **Stimme:** Stufe sieben. Jetzt ist es dunkel. | nur zwei müde Augen im Schwarz |
+| Löffelgeräusch im Dunkeln. | **Bruno:** Spart Strom. | |
+| Licht flackert an. Lange Finger tasten durch den Türspalt. Anzeige 12. | **Stimme:** Stufe zwölf. Was knuspert denn da? | hört auf zu kauen |
+| Die Finger greifen die Müslipackung und kippen sie ins Dunkle. Krümel rieseln. | *(Stille)* | Augen ganz auf |
+| Sehr nah. | **Bruno:** *(leise)* Das war die mit Schoko. | ein Lid zuckt, Kopf wird rot |
+| Rote Strahlen, Dampf, die Hasenohren stehen senkrecht. | **Bruno:** Die gibt's nur sonntags! Man fragt! Man nimmt eine Schüssel! | laut, Brauen schräg |
+| Risse in der Kellertür. Die Anzeige springt zurück auf 11. | **Erzähler:** Dreizehn Stufen knarren. Das Ding geht eine zurück. | sofort wieder müde |
+| Bruno nimmt den Hörer und wählt. Unten im Keller klingelt es. | **Bruno:** Hallo. Ich komme jetzt runter. | kleines schiefes Lächeln |
+| Das riesige Monster kauert auf der Treppe, Hörer in der Hand. | **Stimme:** Bitte nicht. | |
+| Bruno steht oben im Gegenlicht und hält einen Einkaufszettel. | **Bruno:** Schuhe an. Du gehst einkaufen. | |
+| Morgen. Das Monster steht mit Kopftuch und Einkaufstasche in der Küche. | **Monster:** Hier. Mit Schoko. **Bruno:** Geht doch. | zufrieden |
+| Bruno isst. Die Kamera rutscht langsam zur zweiten Schüssel. | **Erzähler:** Endlich Ruhe. Aber warum stehen da zwei Schüsseln? | hört auf zu kauen |
+| Das Monster hebt langsam die Hände. | **Monster:** Ich esse aus der Packung. | Pupillen nach oben |
+| Zwei Knöpfe: SCHRANK, DECKE. Die Schranktür steht offen, an der Decke sind nasse Fußspuren. | **Erzähler:** Wer hat hier mitgegessen? Schreib Schrank oder Decke. | |
+| Bruno schiebt die Schüssel weg, ohne hinzusehen. | **Bruno:** *(seufzt)* Wer isst, spült. | Strichmund |
+
+**Warum es funktioniert:** "Ich komme jetzt hoch" und "Schuhe aus" kommen beide umgedreht zurück. Bruno gewinnt mit
+dem Telefon des Monsters, ohne Kampf. Die zweite Schüssel sieht man von Anfang an.
