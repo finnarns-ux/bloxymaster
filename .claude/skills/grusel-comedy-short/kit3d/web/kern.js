@@ -4,7 +4,7 @@ export { THREE };
 export const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, wei = x => { x = kl(x); return x * x * (3 - 2 * x); }, raus = x => 1 - (1 - kl(x)) ** 3, rein = x => kl(x) ** 3;
 export const feder = (x, d = 5, f = 11) => x <= 0 ? 0 : 1 - Math.exp(-d * x) * Math.cos(f * x), stoss = (t, a, b, c, d) => wei((t - a) / (b - a)) * (1 - wei((t - c) / (d - c))), rnd = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 export const rau = (t, s = 0) => Math.sin(t * 1.1 + s) * .5 + Math.sin(t * 2.3 + s * 2.1) * .3 + Math.sin(t * 4.1 + s * 3.7) * .2;
-export const RAND = { value: new THREE.Vector2(.0052, .0029) }, KANTE = { value: new THREE.Color('#5b8cff') };
+export const RAND = { value: new THREE.Vector2(.0052, .0029) }, KANTE = { value: new THREE.Color('#4a6fb4') };
 const randMat = new THREE.MeshBasicMaterial({ color: '#0d0717', side: THREE.BackSide }); randMat.onBeforeCompile = s => { s.uniforms.uRand = RAND; s.vertexShader = 'uniform vec2 uRand;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec3 rn = normalize(normalMatrix * normal); gl_Position.xy += normalize(rn.xy + 1e-5) * uRand * min(gl_Position.w, 5.5) * 1.0; gl_Position.z += .0004 * gl_Position.w;'); };
 export function mat(f, o = {}) {
   const m = new THREE.MeshPhongMaterial({ color: f, shininess: o.glanz ?? 12, specular: o.spec ?? '#1c1c2a', emissive: o.glut ?? '#000', emissiveIntensity: o.glutS ?? 1, map: o.map || null, transparent: !!o.trans, opacity: o.opa ?? 1, side: o.beid ? THREE.DoubleSide : THREE.FrontSide }); const rs = { value: o.rim ?? .55 };

@@ -38,7 +38,23 @@ Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <vi
 Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die
 passende Referenz schreiben und dabei falsche alte Regeln berichtigen, statt nur anzuhängen.
 
-## Bauplan einer Folge (60 bis 115 Sekunden)
+## Länge: 45 Sekunden
+Der Nutzer will Folgen von **höchstens 45 Sekunden**, auch wenn die Vorbilder 70 bis 117 Sekunden dauern. Das sind rund
+**100 bis 110 gesprochene Wörter** in 20 kurzen Sätzen. Pausen im Satz auf 0,2 s kürzen, das Monster darf 0,3 s haben.
+Teil 3 und 4 des Bauplans zusammenziehen, nur eine Runde statt drei.
+
+## Das Monster bleibt ruhig
+Der Nutzer hat zwei Folgen abgelehnt, weil Monster und Stimmen zu übertrieben waren. In den acht Vorbildern sind fast alle
+Monster **normale Leute mit einem Fehler**: Busfahrer, Mama, Vater, Schwester, Mann im Mantel.
+- **Aussehen:** Alltagskleidung oder Uniform, graue oder blasse Haut, zu breites Dauergrinsen, starre Augen mit kleiner Pupille.
+  Keine Riesen, keine Reißzähne, keine Krallen, keine Müllberge.
+- **Sprache:** höflich, leise, 2 bis 5 Wörter. "Guten Abend, Bruno." statt "ICH FRESSE DICH!"
+- **Bewegung:** langsam und wenig. Es steht da, neigt den Kopf, lächelt weiter. Unheimlich wird es, weil es nicht reagiert.
+- **Auch beim Verlieren höflich:** "Das ist jetzt aber unhöflich." Kein Kreischen.
+- **Stimme:** normale, warme Stimme, höchstens 1 bis 2 Halbtöne tiefer. Nicht verzerren, nicht doppeln, kein großer Hall.
+- **Laut werden darf nur die Hauptfigur**, einmal.
+
+## Bauplan einer Folge (Zeiten für 60 bis 115 Sekunden, bei 45 Sekunden etwa halbieren)
 | Teil | Zeit | Was passiert |
 |---|---|---|
 | 1. Widerspruch | 0 bis 5 s | Zwei Dinge, die nicht zusammen wahr sein können. Gefahr schon im Bild |
@@ -95,6 +111,8 @@ Brotdose), nicht über Blut. Schimpfwörter mild halten, außer der Nutzer will 
 kommen ganz ohne aus und sind nicht schwächer.
 
 ## Checkliste
+- Höchstens 45 Sekunden?
+- Könnte das Monster ein normaler Mensch mit einem einzigen Fehler sein, und bleibt es höflich?
 - Versteht man in 5 Sekunden, was nicht stimmt?
 - Ist die Auflösung im ersten Bild versteckt?
 - Würde der Grusel auch ohne Witze funktionieren?

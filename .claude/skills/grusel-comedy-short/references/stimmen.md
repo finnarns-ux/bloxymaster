@@ -78,13 +78,18 @@ Läuft im kostenlosen Konto mit Standardstimmen und versteht Anweisungen in ecki
 `[flüstert]`, `[kleinlaut]`, `[jammert laut]`. Dadurch schwankt die Tonhöhe stark, statt gleich zu bleiben. Der Nutzer fand die Folge "Die Zahnfee"
 (ältere Modelle, keine Anweisungen) zu eintönig. **Jede Zeile bekommt eine eigene Anweisung.**
 
+**Diese Besetzung nehmen (Folge "Der Eismann", ruhig):**
+
 | Rolle | Stimme | voice_id | Nachbearbeitung |
 |---|---|---|---|
-| Bruno | Liam | TX3LPaxmHKxFdv7VOQHJ | 3,5 Halbtöne höher |
-| Riesenmonster | Harry | SOYHLrjzK2X1ezoPC6cr | 5 tiefer plus Schicht 12 tiefer, rau, Hall. Leise Sätze nur 3 tiefer, sonst unverständlich |
-| kleines Wesen | Harry | wie oben | 8 höher |
-| Erzähler | Bill | pqHfZKP75CvOlQylNhV4 | keine |
-| Maschine, Fahrzeug | Adam | pNInz6obpgDQGcFmaJgB | 6 tiefer |
+| Bruno | Liam | TX3LPaxmHKxFdv7VOQHJ | 4,5 Halbtöne höher, Tempo 1,19 |
+| Höfliches Monster | George | JBFqnCBsd6RMkjVDRZzb | 1,2 tiefer, Tempo 1,05, ganz wenig Hall |
+| Erzähler | Bill | pqHfZKP75CvOlQylNhV4 | Tempo 1,2 |
+| Kind | Will | bIHbv24MWmeRgasZH58o | 7 höher |
+
+Anweisungen fürs Monster: `[freundlich, leise]`, `[sanft]`, `[höflich]`, `[verlegen]`. Ein Skript für 45 Sekunden hat rund 840 Zeichen
+mit Anweisungen und kostet etwa 420 Punkte.
+
+**Abgelehnt, "viel zu krass":** Harry 5 Halbtöne tiefer plus zweite Schicht 12 tiefer, rau und mit Hall, dazu `[brüllt]`.
 
 Sehr kurze Sätze ("Pfand.") werden undeutlich. Lieber "Du bist Pfand." Höchstens zwei Anfragen gleichzeitig.
-

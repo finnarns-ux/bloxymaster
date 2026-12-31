@@ -138,3 +138,28 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Bruno:** Morgen ist Sperrmüll.
 - **Müllwagen:** Sperrmüll? Oh nein!
 - **Erzähler:** Pizzakarton: Papier oder Restmüll? Schreib es rein.
+
+## Folge 5: Der Eismann (3D, 45 Sekunden, fertig gebaut)
+**Heilige Sache:** der Strom von zu Hause · **Hinweis im ersten Bild:** das orange Kabel und der Eiszapfen an der Nase · **Schluss:** Frage
+
+- **Erzähler:** Drei Uhr nachts. Es schneit. Und draußen klingelt der Eiswagen.
+- **Bruno:** Im Winter. Genial.
+- **Eismann:** Guten Abend, Bruno. Eine Kugel?
+- **Bruno:** Was kostet die?
+- **Eismann:** Nur deine Seele.
+- **Bruno:** Letztes Jahr waren es noch eins zwanzig.
+- **Eismann:** Ja. Alles wird teurer.
+- **Erzähler:** Seine Sorten haben Namen. Und sie blinzeln.
+- **Bruno:** Haben Sie Vanille?
+- **Eismann:** Ich habe Kevin.
+- **Bruno:** Den kenne ich. Nein, danke.
+- **Bruno:** Moment. Ist das unser Strom?
+- **Eismann:** Nur ganz kurz.
+- **Bruno:** Seit drei Stunden? Wissen Sie, was das KOSTET?
+- **Erzähler:** Bruno zieht den Stecker.
+- **Eismann:** Das ist jetzt aber unhöflich.
+- **Kevin:** Ich war Pistazie.
+- **Erzähler:** Am Morgen steht ein Schneemann im Garten. Den hat keiner gebaut.
+- **Eismann:** Guten Morgen, Bruno.
+- **Bruno:** Ich hole den Föhn.
+- **Erzähler:** Föhnen oder stehen lassen? Schreib es rein.
