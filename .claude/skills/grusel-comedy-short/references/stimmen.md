@@ -34,7 +34,9 @@ eine Datei. `python zerlegen.py datei.mp3 <folge> t` schneidet sie in Sätze (Ve
 
 Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz kurze Sprüche bleiben fast auf einem Ton.
 - **Entwurf:** `entwurf-nase.py`. Am besten traf "permanently blocked, stuffy nose, sounds like it comes out of his nose". "Piercing twang" wurde unverständlich.
-- **Nasen-Filter danach:** `highpass=f=150,equalizer=f=420:t=q:w=1:g=-3,equalizer=f=1300:t=q:w=1.1:g=3.5,equalizer=f=2900:t=q:w=1:g=5.5`
+- **Nasen-Filter danach** steckt in `stimme.py` (`NASE`), je Figur einstellbar. Er hebt 1350 Hz um 5 dB und 2900 Hz um 8,5 dB an.
+- **Kostenloser Ersatz für Timmy in "Schuhe aus.":** Beschreibung d in `entwurf-nase.py`, Versuch 1. Nach allen Schritten 171 Hz, Nase −4,4 und −14,5 dB, alle Sätze verständlich.
+- `verstehen.py` prüft jeden Satz im fertigen Ton mit Musik.
 - Eine eigene Stimme entwerfen, nie die Originalstimme als Vorlage zum Klonen nehmen.
 
 **ElevenLabs:** Ein kostenloses Konto hat 10.000 Punkte im Monat. Kein zweites Gratis-Konto anlegen: Es wurde sofort gesperrt ("unusual activity"), das nicht umgehen.

@@ -24,10 +24,11 @@ def kurz(x,mx): # lange Pausen im Satz kürzen, Zeiten mitführen
         f=300;r=np.linspace(0,1,f);o=np.concatenate([o[:-f],o[-f:]*(1-r)+q[:f]*r,q[f:]])
     return o,lambda t:t-sum(max(0,min(t,b)-a) for a,b in raus)
 TE={'t':1.05,'d':1.0,'f':1.0,'e':1.03}; LU={'t':.3,'d':.3,'f':.24,'e':.24}; HT={'t':0,'d':0,'f':0,'e':0} # Tonhöhe nie verstellen, Tempo höchstens 6 % ändern
+NASE={'t':',highpass=f=150,equalizer=f=420:t=q:w=1:g=-3,equalizer=f=1350:t=q:w=1.1:g=5,equalizer=f=2900:t=q:w=0.9:g=8.5'} # Bruno näselt: Bereich 1 bis 4 kHz anheben
 def eine(z):
     i=z[0];f=f'v/{i}.wav';J=json.load(open(f'v/{i}.json'));al=J['al'];C=al['characters'];S=al['character_start_times_seconds'];En=al['character_end_times_seconds']
     ht=HT[i[0]]; te=TE[i[0]]
-    x=pitch(f,ht,f'v/{i}_p.wav',f':tempo={te}') if ht or te!=1 else lade(f) ; S=[q/te for q in S]; En=[q/te for q in En]
+    x=pitch(f,ht,f'v/{i}_p.wav',f':tempo={te}'+NASE.get(i[0],'')) if ht or te!=1 or i[0] in NASE else lade(f) ; S=[q/te for q in S]; En=[q/te for q in En]
     h=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,len(x)-441,441)]);an=np.where(h>.07*h.max())[0];a0=max(0,an[0]/100-.04);a1=min(len(x)/SR,an[-1]/100+.12);AUS=int(.2*SR);x=np.concatenate([x,np.zeros(AUS)])[int(a0*SR):int(a1*SR)+AUS];x,um=kurz(x,LU[i[0]]);n=len(x)-AUS;r=np.ones(len(x));r[:400]=np.linspace(0,1,400);r[-6000:]=np.linspace(1,0,6000)**2;x=x*r # .2 s Ausklang, zählt nicht zur Satzlänge
     akt=x[abs(x)>.02];x=x*((.15 if i[0]=='m' else .16)/np.sqrt((akt**2).mean()));x=np.tanh(x*1.1)/1.1
     e=np.array([np.sqrt((x[k:k+441]**2).mean()) for k in range(0,n-441,441)]);e=e/np.percentile(e,95)
