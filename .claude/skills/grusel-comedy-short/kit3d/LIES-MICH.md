@@ -20,9 +20,13 @@ Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren. `kern.js`
 6. `node render.mjs web film film 30` im Hintergrund, `python3 ton3d.py` für Musik, Geräusche und Mischung.
 7. Fertig machen:
 ```bash
-ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 -c:v libx264 -preset veryfast -crf 21 \
+ffmpeg -framerate 30 -i film/%05d.jpg -i ton.wav -vf "curves=all='0/0 0.25/0.27 0.6/0.72 1/1',eq=saturation=0.74" \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.8:level=0:attack=2:release=60,aresample=48000" -ar 48000 -c:v libx264 -preset veryfast -crf 21 \
   -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest fertig.mp4
 ```
+
+Der Farbschritt macht Haut und Licht heller und die Farben ruhiger. Ohne ihn lag die Sättigung bei 0,57 statt rund 0,35 bis 0,45 in den Vorbildern.
+Der Begrenzer hält laute Schläge unter −1 dB, `loudnorm` allein reichte beim Tritt nicht.
 
 ## Dateien in web/
 - `kern.js`: Material mit zwei Lichtstufen, Umrisse, Gelenke (`Glied`), Bewegungskurven (`wei`, `raus`, `feder`, `stoss`), Lippen
