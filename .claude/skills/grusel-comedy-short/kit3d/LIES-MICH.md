@@ -9,7 +9,7 @@ Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
 cp -r kit3d arbeit && cp kit/fonts/*.woff2 arbeit/web/ && mkdir -p arbeit/v && export KIT=$PWD/kit && cd arbeit && (cd web && npm i)
 bash tafel.sh probe 6x2 1,3,6,9,12,15,18,21,24,27,30,33 300   # läuft sofort, die Zeiten liegen bei: probe.jpg ansehen
 ```
-Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren. `kern.js`, `zeichnen.js` und `figuren.js` sind gemeinsam.
+Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren. `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
 
 ## Neue Folge in dieser Reihenfolge
 1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler).
@@ -31,11 +31,13 @@ Der Begrenzer hält laute Schläge unter −1 dB, `loudnorm` allein reichte beim
 ## Dateien in web/
 - `kern.js`: Material mit zwei Lichtstufen, Umrisse, Gelenke (`Glied`), Bewegungskurven (`wei`, `raus`, `feder`, `stoss`), Lippen
 - `zeichnen.js`: gezeichnete Gesichter, die auf dem Kopf kleben (`maske`, `auge`, `braue`, `mund`, `wange`)
-- `figuren.js`: `Bruno`. **`mensch.js`: `Mensch` als Bausatz für normale Erwachsene**, daraus `Dieb` und `Mama`, dazu `Dackel`, `Mopp`, `Stiefel`
+- **`leute.js`: die Besetzung** `Nerd` (Bruno), `Uwe`, `Mama`, `Horst`, `Jule`, `Krause`. Anleitung in `../references/leute-bauen.md`
+- `mensch.js`: `Mensch` als Bausatz für normale Erwachsene, Helfer für Kleidung, Haare, Nase, Brille, dazu `Dackel`, `Mopp`, `Stiefel`
+- `figuren.js`: Grundform von `Bruno`
 - `haus.js`: Flur mit Tür, Fenster und Regen, Schild, Treppe, Schrank, Lampe, Fußspuren. Alles mit Reglern (`spalt`, `augen`, `fleck` ...)
 - `buehne.js`: Kamera, Licht, glänzender Boden, Untertitel, `X.zeig(t, K)` mit `blitz`, `wackel`, `roll`, `tief`, `hoch`
 - `film.js`: alle Szenen. Jede hat `sagt: [Pause, 'satz', Pause]`, `laute: [[Zeit, 'name', Stärke]]`, `still: [von, bis]` (Musik leiser) und `mal: u => Kamera`
-- `pruef.js`: Prüfstand, zeigt eine einzelne Figur. Zum Testen kurz statt `film.js` in `index.html` eintragen
+- `vorstellung.js`: zeigt alle Leute (0 Gruppe, 1 bis 6 nah, 7 bis 12 ganzer Körper). Zum Testen kurz statt `film.js` in `index.html` eintragen
 
 ## Cooler Trick in Zeitlupe (Szene 11, Backflip)
 - **Seitliche Kamera, ganzer Raum sichtbar.** Von vorn versteht man einen Salto nicht.

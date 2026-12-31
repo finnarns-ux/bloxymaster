@@ -1,4 +1,4 @@
-# t = Bruno (14), d = Dieb, f = Mama, e = Erzähler
+# t = Bruno (14), d = Uwe, f = Mama, e = Erzähler
 Z=[
 ('e1','Halb vier nachts. Bei Bruno bricht einer ein.'),
 ('t1','Alter. Schuhe aus.'),

@@ -170,6 +170,7 @@ in kräftiger Farbe.
 aber gruselig und zeigt: selbes Haus.
 
 ## 7. Baukasten Menschen
+Praktische Anleitung mit fertigen Figuren: `leute-bauen.md`.
 - **Köpfe:** bei Kindern gut ein Viertel der Körperhöhe, bei Erwachsenen weniger. Hals dünn, Schultern schmal, Hände groß
   und einfach.
 - **Augen verraten alles:** Nox halb zu. Normale Leute offen mit farbiger Iris (Lily grün). Böse haben sehr viel Weiß, kleine
@@ -181,7 +182,7 @@ aber gruselig und zeigt: selbes Haus.
 - **Umriss (8):** Figuren tragen einen dicken schwarzen Rand, die Welt nur dünne Linien. So lösen sie sich vom dunklen Bild.
 
 ## 8. Umsetzung für Bruno
-- Augen, Lider und Brauen unter dem Topfschnitt müssen frei bleiben, sie tragen die Mimik.
+- Augen, Lider und Brauen unter den Haaren und hinter der Brille müssen frei bleiben, sie tragen die Mimik.
 - Grüner Bademantel hebt sich von Lila und Blau ab. Hasen-Hausschuhe dürfen mitspielen (Ohren zucken bei Gefahr).
 - Die Müslischüssel ist immer im Bild. Ihr Füllstand kann heimlich die Uhr sein.
 - Eigener Ort: ein schiefes Mehrfamilienhaus mit Treppenhaus, Keller, Aufzug und Hof statt der Vorstadt mit rosa Haus. So

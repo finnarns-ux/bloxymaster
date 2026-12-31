@@ -16,7 +16,7 @@ Die Vorbilder stammen vom Kanal @levrai_nox. Ihre Machart ist frei, ihre Figuren
 Mutter, Mr. Nighty und die anderen nicht auftreten lassen, keine Folge nacherzählen und keine Sprüche
 übernehmen. Zitate in den Referenzen zeigen nur, wie ein Muster funktioniert.
 
-**Standardfigur Bruno (14):** zerzauste Haare mit Schopf, müde Augen, grüner Bademantel, rote Kopfhörer um den Hals, lila Hasen-Hausschuhe,
+**Standardfigur Bruno (14), der Nerd:** dicke Wuschelhaare, riesige runde Brille mit Klebeband, müde Augen, grüner Bademantel, rote Kopfhörer um den Hals, lila Hasen-Hausschuhe,
 immer eine Tasse Kakao mit der Aufschrift "NEIN.". Dazu gehören seine Mutter, vor der alle Angst haben, und Dackel Wurst. Will der Nutzer eine andere Figur, braucht sie
 dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidung, **eine Sache, die ihr heilig ist**.
 
@@ -56,7 +56,8 @@ Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
 
 ## Gegner: normale Leute und Tiere
 Der Nutzer hat Folgen mit krassen Monstern (Müllmann, Zahnfee) abgelehnt. In den acht Vorbildern sind fast alle
-Gegner **normale Leute**: Einbrecher, Busfahrer, Mama, Vater, Schwester, dazu Hunde. Nimm zuerst so jemanden. Soll es doch ein Monster sein:
+Gegner **normale Leute**: Einbrecher, Busfahrer, Mama, Vater, Schwester, dazu Hunde. Nimm zuerst so jemanden. Fertig gebaut sind Uwe (Einbrecher), Mama, Horst (Hausmeister),
+Jule (Pizzabotin) und Herr Krause (Nachbar). **Vor jeder neuen Person `references/leute-bauen.md` lesen**, denn jede braucht einen eigenen Umriss, echte Kleidung und Haare aus Strähnen. Soll es doch ein Monster sein:
 - **Aussehen:** Alltagskleidung oder Uniform, graue oder blasse Haut, zu breites Dauergrinsen, starre Augen mit kleiner Pupille.
   Keine Riesen, keine Reißzähne, keine Krallen, keine Müllberge.
 - **Sprache:** höflich, leise, 2 bis 5 Wörter. "Guten Abend, Bruno." statt "ICH FRESSE DICH!"
@@ -124,6 +125,7 @@ Freche Schimpfwörter sind erwünscht, siehe oben.
 ## Checkliste
 - Höchstens 45 Sekunden?
 - Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?
+- Erkennt man jede Person schon am schwarzen Umriss?
 - Regt sich Bruno nur über Kleinkram auf und bleibt sonst ganz entspannt?
 - Gibt es eine richtig coole Aktion und mindestens drei verschiedene freche Beleidigungen?
 - Versteht man in 5 Sekunden, was nicht stimmt?
