@@ -210,7 +210,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Jule:** Eine hab ich noch. Für den hinter dir.
 - **Bruno:** Schuhe aus, du Vogel.
 
-## Folge 8: Ein Stern. (3D, 45 Sekunden, Version 5 wird gerade gebaut: Alles passiert gerade jetzt)
+## Folge 8: Ein Stern. (3D, 45 Sekunden, fertig gebaut, Version 5: Alles passiert gerade jetzt)
 **Heilige Sache:** das Käsebrot · **Hinweis im ersten Bild:** Der Dackel starrt auf die langen Haare · **Schluss:** Der Dackel trägt die Haare
 
 - **Erzähler:** Zwei Uhr nachts. Bruno macht sich ein Käsebrot. Sonst ist alles ruhig. *(Dazu schleicht der Einbrecher ins Haus. Die Diele knarrt)*

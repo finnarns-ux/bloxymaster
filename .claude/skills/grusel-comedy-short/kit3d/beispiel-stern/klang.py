@@ -120,10 +120,10 @@ def hechel(): # Hund hechelt
     x=np.zeros(int(1.5*SR))
     for i in range(8): d=.11; q=T(d); y=tief(hoch(rausch(d),700+300*(i%2)),3200)*np.sin(np.pi*q/d)**1.4*(1 if i%2 else .7); k_=int(i*.18*SR); x[k_:k_+len(y)]+=y
     return x
-G=globals(); LAUT={'bumm':1.4,'rums':1.3,'regen':.3,'donner':1.2,'plopp':.55,'klingel':.75,'grille':.22,'papier':.4,'glocke1':.35,'knarzl':.9,'klinke':.7,'kuehl':.5,'kzu':1.0,'mampf':.55,'fliese':.75,'holz':.95,'lade':.65,'klapper':.6,'glanz':.4,'klirr':.85,'ding1':.35,'stoff':.55,'quietsch':.6,'vogel':.3,'pling':.4,'tippen':.35,'hechel':.5,'wusch':.7}
+G=globals(); LAUT={'bumm':1.4,'rums':1.3,'regen':.3,'donner':1.2,'plopp':.55,'klingel':.75,'grille':.22,'papier':.4,'glocke1':.35,'knarzl':.9,'knarz':.9,'klinke':.7,'kuehl':.5,'kzu':1.0,'mampf':.55,'fliese':.75,'holz':.95,'lade':.65,'klapper':.6,'glanz':.4,'klirr':.85,'ding1':.35,'stoff':.55,'quietsch':.6,'vogel':.3,'pling':.4,'tippen':.35,'hechel':.5,'wusch':.7}
 VOL={'n':1.0,'t':1.0,'g':1.0}; PAN={'n':0,'t':.1,'g':-.12}
 # Raum: nachts gedämpfter Regen am Fenster, tags nur leise Luft
-nacht=P['szenen'][16][0]; q=np.clip((nacht-t)/.15,0,1); re_=tief(rausch(d+.1)[:n],1300)*.0075*q; g+=np.stack([re_,np.roll(re_,5000)])
+nacht=dict(P['stimmen'])['n5']-.12; q=np.clip((nacht-t)/.15,0,1); re_=tief(rausch(d+.1)[:n],1300)*.0075*q; g+=np.stack([re_,np.roll(re_,5000)])
 for i,a in P['stimmen']:
     with wave.open(f'v/{i}_f.wav') as w: y=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
     lege(st,y,a,VOL[i[0]],PAN[i[0]])
