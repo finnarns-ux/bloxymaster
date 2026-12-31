@@ -38,6 +38,8 @@ Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz k
 - **Kostenloser Ersatz für Timmy in "Schuhe aus.":** Beschreibung d in `entwurf-nase.py`, Versuch 1. Nach allen Schritten 171 Hz, Nase −4,4 und −14,5 dB, alle Sätze verständlich.
 - **Jule, Herr Krause, das Etwas im Schrank:** Beschreibungen in `entwurf-leute.py`. Gemessen: Jule 182 Hz, Krause 238 Hz, Etwas 119 Hz.
   Den Probesatz immer **ruhig** schreiben. Mit lauter Ausrufezeichen in der Probe wurde aus dem Opa eine schrille Stimme (313 bis 374 Hz).
+- **Storytime (`entwurf-storytime.py`):** Erzähler in Ich-Form 143 Hz (Versuch 2), beleidigter Einbrecher 98 Hz (Versuch 1). Immer drei Versuche machen und messen:
+  Beim gleichen Text schwankte der Erzähler von 143 bis 227 Hz, und nur einer lag in der Lage eines Mannes.
 - **Rechenkerne teilen:** `FAEDEN=2 python sprechen.py ...` zweimal gleichzeitig mit verschiedenen Satz-Kürzeln, danach `TEIL=0/4` bis `3/4` beim Auswählen.
 - `verstehen.py` prüft jeden Satz im fertigen Ton mit Musik.
 - Eine eigene Stimme entwerfen, nie die Originalstimme als Vorlage zum Klonen nehmen.

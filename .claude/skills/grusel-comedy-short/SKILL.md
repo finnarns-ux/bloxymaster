@@ -25,7 +25,7 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
 2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,
    damit sie sich im Bau unterscheiden und keine Vorlage nachmachen.
 3. **Bauplan** ausfüllen (unten). Zuerst das Ende festlegen, denn der Hinweis darauf muss ins erste Bild.
-4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` und `references/comedy-timing.md` lesen. Neben jede Szene den eigenen kleinen Witz schreiben.
+4. **Skript** schreiben. Vorher `references/dialog-und-mimik.md` und `references/comedy-timing.md` lesen. **Erzählt jemand in der Ich-Form (Storytime), dazu `references/storytime.md`**, dort stehen auch Kamera- und Geräuschliste. Neben jede Szene den eigenen kleinen Witz schreiben.
 5. **Prüfen:** `python3 scripts/check_script.py <datei.md>` (rechnet aus den Wörtern die Länge, statt sie zu
    raten; stumme Action kommt dazu), dann die Checkliste unten durchgehen.
 6. **Video** (wenn gewünscht): `references/nachbau.md` lesen und dem Ablauf in Abschnitt 12 folgen. Der Baukasten in `kit/`
@@ -58,7 +58,7 @@ Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
 ## Gegner: normale Leute und Tiere
 Der Nutzer hat Folgen mit krassen Monstern (Müllmann, Zahnfee) abgelehnt. In den acht Vorbildern sind fast alle
 Gegner **normale Leute**: Einbrecher, Busfahrer, Mama, Vater, Schwester, dazu Hunde. Nimm zuerst so jemanden. Fertig gebaut sind Uwe (Einbrecher), Mama, Horst (Hausmeister),
-Jule (Pizzabotin) und Herr Krause (Nachbar). **Vor jeder neuen Person `references/leute-bauen.md` lesen**, denn jede braucht einen eigenen Umriss, echte Kleidung und Haare aus Strähnen. Soll es doch ein Monster sein:
+Jule (Pizzabotin), Herr Krause (Nachbar) und der beleidigte Einbrecher mit den langen Haaren. **Vor jeder neuen Person `references/leute-bauen.md` lesen**, denn jede braucht einen eigenen Umriss, echte Kleidung und Haare aus Strähnen. Soll es doch ein Monster sein:
 - **Aussehen:** Alltagskleidung oder Uniform, graue oder blasse Haut, zu breites Dauergrinsen, starre Augen mit kleiner Pupille.
   Keine Riesen, keine Reißzähne, keine Krallen, keine Müllberge.
 - **Sprache:** höflich, leise, 2 bis 5 Wörter. "Guten Abend, Bruno." statt "ICH FRESSE DICH!"
@@ -132,6 +132,8 @@ Freche Schimpfwörter sind erwünscht, siehe oben.
 - Regt sich Bruno nur über Kleinkram auf und bleibt sonst ganz entspannt?
 - Gibt es eine richtig coole Aktion und mindestens drei verschiedene freche Beleidigungen?
 - Versteht man in 5 Sekunden, was nicht stimmt?
+- Kommen alle sieben Kameraeinstellungen vor, und hat jede Handlung ihr Geräusch (Schritte passend zum Boden)?
+- Sieht jede Figur in jeder Szene gleich aus, auch nach dem Umziehen des Bildes in einen anderen Raum?
 - Ist die Auflösung im ersten Bild versteckt?
 - Würde der Grusel auch ohne Witze funktionieren?
 - Hat jeder Spruch einen anderen Bau? Dreimal dasselbe Muster ist langweilig.

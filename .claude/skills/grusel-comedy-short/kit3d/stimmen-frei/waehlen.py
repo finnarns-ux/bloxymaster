@@ -6,8 +6,8 @@ import messen as M
 Zi=sys.argv[1]; TEIL=os.environ.get('TEIL','0/1').split('/') # TEIL=0/2 und 1/2 gleichzeitig starten geht schneller
 sys.path.insert(0,Zi); from zeilen import Z; fest=dict(a.split('=') for a in sys.argv[2:]); os.makedirs(Zi+'/v',exist_ok=True)
 JO=[float(q) for q in os.environ.get('JO','182,240,119').split(',')]
-HZ={'b':235,'m':116,'e':122,'k':235,'t':200,'d':147,'f':400,'j':JO[0],'o':JO[1],'s':JO[2]}; WUT={'b7','d3'} # normale Tonlage der Figur; bei WUT gewinnt der höchste Versuch
-SOLL={'b':(2.6,5),'m':(2.2,6),'e':(2.8,6),'k':(2.2,6),'t':(3.0,7),'d':(3,8),'f':(3.2,6),'j':(2.6,5),'o':(3.0,9),'s':(2.3,5)} # Tempo Wörter/s, Melodie Halbtöne
+HZ={'b':235,'m':116,'e':122,'k':235,'t':200,'d':147,'f':400,'j':JO[0],'o':JO[1],'s':JO[2],'n':143,'g':98}; WUT={'b7','d3'} # normale Tonlage der Figur; bei WUT gewinnt der höchste Versuch
+SOLL={'b':(2.6,5),'m':(2.2,6),'e':(2.8,6),'k':(2.2,6),'t':(3.0,7),'d':(3,8),'f':(3.2,6),'j':(2.6,5),'o':(3.0,9),'s':(2.3,5),'n':(3.2,7),'g':(2.8,7)} # Tempo Wörter/s, Melodie Halbtöne
 for i,t in Z[int(TEIL[0])::int(TEIL[1])]:
     al=[]
     for f in sorted(glob.glob(f'{Zi}/roh/{i}_*.wav')):

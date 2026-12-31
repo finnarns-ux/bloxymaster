@@ -209,3 +209,25 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Bruno:** Monster im Schrank? Egal. Aber Ananas?
 - **Jule:** Eine hab ich noch. Für den hinter dir.
 - **Bruno:** Schuhe aus, du Vogel.
+
+## Folge 8: Ein Stern. (3D, Storytime in Ich-Form, 45 Sekunden)
+**Heilige Sache:** das Käsebrot · **Hinweis im ersten Bild:** Der Dackel starrt auf die langen Haare · **Schluss:** Der Dackel trägt die Haare
+
+- **Bruno erzählt:** Neulich ist bei uns einer eingebrochen. Leider war er enttäuscht.
+- **Bruno erzählt:** Ich wollte nur ein Käsebrot.
+- **Einbrecher:** Keine Bewegung!
+- **Bruno:** Ich kaue nur.
+- **Einbrecher:** Wo ist das Geld?
+- **Bruno:** Frag Mama. Die sucht es auch.
+- **Bruno erzählt:** Also hat er selber gesucht.
+- **Einbrecher:** Plastik. Plastik. Noch mehr Plastik!
+- **Einbrecher:** Endlich! Kristall!
+- **Bruno:** Das ist ein Senfglas.
+- **Einbrecher:** Ihr seid ja ärmer als ich!
+- **Bruno:** Und du siehst aus wie ein nasser Wischmopp.
+- **Bruno erzählt:** Das hat ihn verletzt.
+- **Einbrecher:** Ich gehe! *(tritt auf den Quietscheball, Salto in Zeitlupe aus der Tür)*
+- **Bruno erzählt:** Am nächsten Morgen hatten wir eine Bewertung.
+- **Einbrecher:** Ein Stern. Nichts zu holen. Kind frech.
+- **Einbrecher:** Habt ihr zufällig meine Haare gesehen?
+- **Bruno:** Nö. Wieso? *(Der Dackel trägt sie)*
