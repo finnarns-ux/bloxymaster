@@ -123,7 +123,7 @@ def hechel(): # Hund hechelt
 G=globals(); LAUT={'bumm':1.4,'rums':1.3,'regen':.3,'donner':1.2,'plopp':.55,'klingel':.75,'grille':.22,'papier':.4,'glocke1':.35,'knarzl':.9,'klinke':.7,'kuehl':.5,'kzu':1.0,'mampf':.55,'fliese':.75,'holz':.95,'lade':.65,'klapper':.6,'glanz':.4,'klirr':.85,'ding1':.35,'stoff':.55,'quietsch':.6,'vogel':.3,'pling':.4,'tippen':.35,'hechel':.5,'wusch':.7}
 VOL={'n':1.0,'t':1.0,'g':1.0}; PAN={'n':0,'t':.1,'g':-.12}
 # Raum: nachts gedämpfter Regen am Fenster, tags nur leise Luft
-nacht=P['szenen'][15][0]; q=np.clip((nacht-t)/.15,0,1); re_=tief(rausch(d+.1)[:n],1300)*.0075*q; g+=np.stack([re_,np.roll(re_,5000)])
+nacht=P['szenen'][16][0]; q=np.clip((nacht-t)/.15,0,1); re_=tief(rausch(d+.1)[:n],1300)*.0075*q; g+=np.stack([re_,np.roll(re_,5000)])
 for i,a in P['stimmen']:
     with wave.open(f'v/{i}_f.wav') as w: y=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
     lege(st,y,a,VOL[i[0]],PAN[i[0]])

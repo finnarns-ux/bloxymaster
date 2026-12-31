@@ -224,6 +224,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Einbrecher:** Endlich! Kristall!
 - **Bruno:** Das ist ein Senfglas.
 - **Einbrecher:** Ihr seid ja ärmer als ich!
+- *(Er tippt ans Brot. Der Käse fällt. Bruno in Panik, kickt ihn mit dem Fuß zurück aufs Brot)*
 - **Bruno:** Und du siehst aus wie ein nasser Wischmopp.
 - **Bruno erzählt:** Das hat ihn verletzt.
 - **Einbrecher:** Ich gehe! *(tritt auf den Quietscheball, Salto in Zeitlupe aus der Tür)*

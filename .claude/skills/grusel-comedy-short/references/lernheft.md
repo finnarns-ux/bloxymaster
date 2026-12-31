@@ -30,6 +30,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 
 ## Auf Probe
 **Umbau von "Ein Stern." zu Version 2** (Nutzer: "Wie machen wir das noch besser", dann "Mach das mal"). Version 1 ist gesichert.
+Zurücknehmen: `git log --grep "Ein Stern. Version 2"` nennt die Nummer, dann `git revert <Nummer>`. Dieses Heft danach nicht mit zurücksetzen, sondern den Stand ändern.
 
 | Schwach in Version 1 | Neue Regel | So gebaut |
 |---|---|---|

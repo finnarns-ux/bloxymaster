@@ -1,7 +1,7 @@
 # Storytime-Comedy: einer erzählt, was ihm passiert ist
 
 Der Nutzer hat diese Form mit einer langen Liste bestellt. Hier steht, wie man jeden Punkt umsetzt.
-Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", 19 Szenen, Nacht und Tag, Flur und Küche).
+Gebautes Beispiel: `kit3d/beispiel-stern/` ("Ein Stern.", Version 2 mit 20 Szenen, Nacht und Tag, Flur und Küche). Was Version 2 anders macht, steht im `lernheft.md` unter "Auf Probe".
 
 ## Eigene Figuren, auch wenn die Bestellung nach dem Vorbild klingt
 Ein kleiner kahler Junge im blauen Hoodie und ein dünner langhaariger Einbrecher im grünen Mantel sind fast genau Figuren aus den
@@ -82,4 +82,4 @@ Der Wechsel erzählt allein, dass Zeit vergangen ist. Kein Schriftzug nötig, we
 - **Zu lang (46,8 s):** Pausen um je 0,05 bis 0,15 s gekürzt, vor den Pointen fast nichts. Ergebnis 45,0 s.
 
 ## Messwerte der fertigen Folge
-45,0 s · 19 Szenen (im Schnitt 2,4 s) · 28,6 s Sprache · −14,4 LUFS, Spitze −1,4 dB · alle 18 Sätze mit Musik und Geräuschen verständlich.
+45,0 s · 20 Szenen (im Schnitt 2,2 s) · 28,6 s Sprache · −14,9 LUFS, Spitze −1,6 dB (Begrenzer auf 0,7, weil es gleich im ersten Bild kracht) · alle 18 Sätze mit Musik und Geräuschen verständlich.
