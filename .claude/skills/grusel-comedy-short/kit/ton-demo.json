@@ -1,0 +1,4 @@
+{"dauer": 23.8, "musik": {"tempo": 116, "stopp": [[8.4, 10.5], [12.3, 15.8], [22.0, 23.8]]},
+ "geraeusche": [[0.0, "klingel"], [1.2, "klingel"], [2.4, "klingel"], [3.6, "wusch", 0.5], [4.2, "knirsch", 0.5], [5.8, "schlag"], [6.9, "stufe"], [6.95, "ping", 0.4], [8.4, "aus"], [9.0, "knirsch", 0.4],
+  [10.5, "knarz"], [11.0, "wusch", 0.6], [11.9, "wusch", 0.7], [12.1, "rieseln"], [14.2, "steigen", 0.9], [15.8, "schlag"], [15.85, "dampf"], [16.9, "riss"], [17.8, "angst", 0.7], [18.3, "stufe"], [18.35, "ping", 0.4],
+  [20.2, "wusch", 0.5], [20.5, "plopp"], [20.62, "plopp"], [22.0, "schlag", 0.5]]}

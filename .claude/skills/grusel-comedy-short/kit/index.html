@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Grusel-Comedy-Baukasten</title>
+<style>@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}@font-face{font-family:Oswald;font-weight:600;src:url(fonts/oswald-latin-600-normal.woff2)}body{margin:0;background:#111}canvas{height:100vh;display:block;margin:auto}</style>
+<canvas id="b" width="1080" height="1920"></canvas><script src="studio.js"></script>
+<script>
+const datei = new URLSearchParams(location.search).get('folge') || 'folge-demo.js', el = document.createElement('script'); el.src = datei; document.body.append(el);
+window.bereit = new Promise(ok => el.onload = async () => { await Promise.all(['800 40px Montserrat', '600 40px Oswald'].map(f => document.fonts.load(f, 'AÖ1'))); c = document.getElementById('b').getContext('2d'); window.bild = spieler(FOLGE); bild(0); ok(FOLGE.dauer); if (!navigator.webdriver) { const s = performance.now(); (function l() { bild((performance.now() - s) / 1000 % FOLGE.dauer); requestAnimationFrame(l); })(); } });
+</script>

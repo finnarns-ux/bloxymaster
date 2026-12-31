@@ -1,0 +1,2 @@
+{"besetzung": {"Bruno": {"voice_id": "mrQhZWGbb2k9qWJb5qeA", "stabilitaet": 0.7, "tempo": 0.95}, "Erzähler": {"voice_id": "dXtC3XhB9GtPusIpNtQx", "stabilitaet": 0.5}, "Stimme": {"voice_id": "Oczd9vtoEpTsh7AuR0Kt", "stabilitaet": 0.55}},
+ "zeilen": [{"id": "e1", "wer": "Erzähler", "text": "The call is coming from Bruno's basement."}, {"id": "b1", "wer": "Bruno", "text": "The door is new."}, {"id": "s1", "wer": "Stimme", "text": "I'm coming up now."}, {"id": "b2", "wer": "Bruno", "text": "Shoes off. I just mopped."}]}

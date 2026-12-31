@@ -54,7 +54,7 @@ Voraussetzung.
 
 ## Bild und Schnitt
 - Länge ohne Abspann 70 bis 117 Sekunden.
-- Schnitt im Schnitt alle 2 bis 3 Sekunden (1 bis 6), in 7 und 8 alle 1,5 bis 2 Sekunden.
+- Typische Einstellung 2,2 bis 2,5 s lang (1 bis 4), 1,2 bis 1,7 s (5 bis 8). Genaue Messwerte in `nachbau.md`.
 - Wechsel: Totale mit Monster groß und Figur klein, nah auf das Gesicht, Großaufnahme des wichtigen Gegenstands.
 - Kein Standbild: Die Kamera schiebt immer leicht.
 - Einblendungen für Spielshow-Momente: "ROUND 2", Gegenstand in der Mitte, Strahlen dahinter.
