@@ -34,6 +34,12 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 - **Decken gestalten.** Im Hochformat ist das obere Drittel oft nur Decke: Wimpel, Fledermäuse an Fäden, Lichterbogen.
 - **Kostüme müssen billig aussehen:** Preisschild, Pappnase am Gummiband, Namensschild. So bleiben es normale Leute und keine Monster.
 - **Taschenlampe unterm Kinn:** Licht von unten (`sonne`), hinten dunkel (`hinten: .5`), Strahl mit Deckkraft .3.
+- **Die sechs Bilder haben dem Nutzer gefallen** ("Ja mach das"). Diesen Schritt beibehalten.
+- **Film erst ohne Ton** (Nutzer: "mach erstmal ohne Ton, weil der ist kacke"). Die jetzigen kostenlosen Stimmen und Geräusche gefallen ihm nicht. Bis es bessere gibt: stumm mit Untertiteln liefern, Zeiten aus `zeiten.py`. Keine alten Stimmen daruntermischen.
+- **Salto seitlich drehen** (um die Blickachse), dann bleibt das gelangweilte Gesicht die ganze Zeit zur Kamera, auch kopfüber. Vorwärts gedreht sieht man nur Rücken und Haare.
+- **Schluss spiegelt den Anfang:** Zuerst schleicht einer hinter Bruno, am Ende steht Bruno hinter dem Nächsten.
+- **Licht von unten nur für den, der die Lampe hält.** Steht jemand anderes vorn, bekommt er sonst eine schwarze Stirn: dann `sonne` weiter nach vorn (`[.5, -.5, 3.6]`) und `grund: .7`.
+- **Gags im Hintergrund brauchen freie Sicht:** Der Dackel mit dem Gebiss läuft oben auf der Lehne, nicht dahinter.
 
 **Eigener Plan und schönere Bilder: Version 6** (Nutzer: "fokussieren wir uns erstmal darauf, dass die Videos gut aussehen und wir einen guten Plan haben und nicht immer andere Videos klauen müssen").
 Zurücknehmen: `git log --grep "Ein Stern. Version 6"`, dann `git revert <Nummer>`. Stimmen ruhen so lange, es bleibt bei der jetzigen.
