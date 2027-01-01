@@ -60,7 +60,7 @@ Schritt 2 spart am meisten: Was nicht gefällt, wird an sechs Bildern geändert 
 Erster Test: Küche in `kit3d/beispiel-stern/web/kueche.js`, Brot und Handy in `sachen.js`. Noch offen: Flur, Hausfront, Kleidung mit mehr Einzelheiten.
 
 ## Ideen außerhalb vom Haus
-Der Nutzer wollte nach "Ein Stern." ein Video mit einer ganz anderen Idee. Also nicht immer Haus und Küche: Ort, Gegner und Schluss wechseln. **Ausgewählt: die Geisterbahn**, höchstens 45 Sekunden. Text steht in `docs/neue-folgen.md` (Folge 9), Bau in `kit3d/beispiel-bahn/`. Danach kam **Folge 10 "Mama"** mit albernen Monstern (`kit3d/beispiel-mama/`).
+Der Nutzer wollte nach "Ein Stern." ein Video mit einer ganz anderen Idee. Also nicht immer Haus und Küche: Ort, Gegner und Schluss wechseln. **Ausgewählt: die Geisterbahn**, höchstens 45 Sekunden. Text steht in `docs/neue-folgen.md` (Folge 9), Bau in `kit3d/beispiel-bahn/`. Danach kam **Folge 10 "Mama"** mit albernen Monstern (`kit3d/beispiel-mama/`) und **Folge 11 "Der Betonmann"** (`kit3d/beispiel-beton/`).
 
 | Idee | Was gerade passiert | Schluss |
 |---|---|---|

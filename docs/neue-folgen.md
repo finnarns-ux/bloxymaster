@@ -270,3 +270,21 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 | 17, 18 | Grollo heult, der Tisch bebt | GROLLO: Das sag ich meiner Mama! / ERZÄHLER: Zwei Minuten später. |
 | 19 bis 22 | Tür knallt auf, die Kamera fährt nach unten: winzig, Lockenwickler. Alle zeigen auf Bruno, Bruno zeigt auf Blobb. Dann hat er zum ersten Mal Angst | MAMA: Wer hat mein Baby beleidigt? Und warum bist du noch wach? |
 | 23 bis 26 | Alle drei im selben Bett, Licht aus, nur Augen | BRUNO: Dein Fell kitzelt. / GROLLO: Deine Füße stinken. / BLOBB: Wer frisst ihn jetzt? / MAMA: Ruhe! |
+
+## Folge 11: Der Betonmann (3D, 29 Sekunden, mit Stimmen, Geräuschen und Musik)
+
+**Idee (vom Nutzer):** Das rosa Monster will Bruno fressen. Daneben steht die ganze Zeit ein Mann aus Beton, und keiner sagt etwas dazu.
+**Heilige Sache:** Cornflakes. **Hinweis von Anfang an:** Der Betonmann steht schon im ersten Bild, nur seine Augen bewegen sich.
+
+| Nr | Bild | Text |
+|---|---|---|
+| 1, 2 | Küche bei Nacht, Bruno auf dem Tisch, daneben der Betonmann. Die Tür geht auf | BRUNO: Mitternacht. Bruno isst Cornflakes. |
+| 3 | Das Monster richtet sich hinter Bruno auf | MONSTER: Ich werde dich fressen! |
+| 4 bis 6 | Bruno schaut langsam hoch, Schwenk vom verwirrten Monster auf den Betonmann | BRUNO: Du siehst aus, als hätte dich jemand in Beton gegossen und dann vergessen. Der war gestern noch weicher. |
+| 7 | Das Monster klopft dem Betonmann an den Kopf: tock, tock | stumm |
+| 8 | Ganz nah | MONSTER: Was soll das heißen?! |
+| 9, 10 | Schulterzucken, dann Preisschild am Fell (9,99) und am Kühlschrank (999) | BRUNO: Nichts. Der Kühlschrank war teurer als du. |
+| 11, 12 | Das Monster weint sich am Betonmann aus. Seine Augen wandern, Staub rieselt | BETONMANN: …ich bin noch da. |
+| 13 | Langsam schauen sie sich an, Schrei, das Monster rennt weg | stumm |
+| 14, 15 | Wind weht herein. Das Monster macht noch brav die Tür zu | BRUNO: Tür zu, es zieht. |
+| 16 | Bruno isst weiter. Der Betonmann steht plötzlich neben ihm und hält die Packung, das Monster klebt am Fenster | stumm |

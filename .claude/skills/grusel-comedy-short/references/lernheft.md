@@ -30,6 +30,15 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Folge 11, "Der Betonmann"** (Nutzer schickt Figuren und Sätze fertig auf Englisch: Küche mit Blaugrün, Schachbrettboden, oranger Lampe, Bruno im blauen Pi-Hoodie, rosa Zottelmonster, grauer Betonmann, 25 bis 35 Sekunden).
+Zurücknehmen: `git log --grep "Folge 11"`, dann `git revert <Nummer>`.
+- **Genau so will er es haben:** Er beschreibt Küche, Bruno und Grollo so, wie sie in "Mama" aussehen. Dieser Look ist also die Vorlage für neue Folgen.
+- **Seine Sätze wortgleich nehmen.** Eigene Ideen kommen ins Bild, nicht in den Text.
+- **Hintergrund-Gag:** Eine Figur steht von der ersten Sekunde an regungslos da, niemand erklärt sie. In jeder Einstellung bewegen sich nur ihre Augen ein kleines Stück. Erst spät sagt sie leise einen Satz.
+- **Danach ein zweiter Gag ohne Worte:** Im letzten Bild steht sie plötzlich woanders (neben Bruno) und hält ihm die Packung hin. Das Monster klebt draußen am Fenster.
+- **Ein Satz bekommt ein Bild, das ihn beweist:** "Der Kühlschrank war teurer als du" zeigt das Preisschild am Fell (9,99) und dann das am Kühlschrank (999).
+- **Kürzer ist besser:** 25 bis 35 Sekunden, 16 Szenen, 8 Sätze.
+
 **Folge 10, "Mama"** (Nutzer schickt einen langen Auftrag: "Bruno Extreme Storytime Comedy"). Alles steht in `extrem-comedy.md`. Zurücknehmen: `git log --grep "Folge 10"`, dann `git revert <Nummer>`.
 
 | Wunsch aus dem Auftrag | Neue Regel | So gebaut |
