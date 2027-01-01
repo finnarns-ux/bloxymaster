@@ -141,3 +141,20 @@ mit Anweisungen und kostet etwa 420 Punkte.
 **Abgelehnt, "viel zu krass":** Harry 5 Halbtöne tiefer plus zweite Schicht 12 tiefer, rau und mit Hall, dazu `[brüllt]`.
 
 Sehr kurze Sätze ("Pfand.") werden undeutlich. Lieber "Du bist Pfand." Höchstens zwei Anfragen gleichzeitig.
+
+## VoiceStudio (Tipp vom Nutzer, ausprobiert)
+Offenes, kostenloses Programm zum Stimmenbauen: github.com/debpalash/VoiceStudio. Läuft auf dem eigenen Gerät ohne Konto, auch als Handy-App (Vorschau).
+Ohne Oberfläche reicht das Modell dahinter (`k2-fsa/OmniVoice`, 3,3 GB). Mit 4 Prozessorkernen, ohne Grafikkarte, `num_step=16` gemessen:
+
+| Art | Ton | Rechenzeit | Verständlich |
+|---|---|---|---|
+| Stimme aus Stichworten | 4,9 s | 14 bis 19 s | alle Wörter |
+| Brunos eigene Stimme als Vorlage | 6,8 s | 72 s | alle Wörter, 138 Hz, Tonlage bleibt |
+
+- Stichworte nur aus einer festen Liste: `male`/`female`, `child`, `teenager`, `young adult`, `middle-aged`, `elderly`, Tonhöhe `very low` bis `very high pitch`, `whisper`. Kein "genervt" oder "näselnd" möglich. Dafür bleibt Qwen3-TTS VoiceDesign besser.
+- `male, teenager, high pitch` klang mit 109 Hz eher tief, `male, child, high pitch` mit 388 Hz sehr hoch. Mit Vorlage trifft man die Tonlage sicherer.
+- Braucht `transformers>=5.25`, also eine eigene Umgebung neben Qwen. Download mit `HF_HUB_DISABLE_XET=1`, falls er hängt.
+- **Rechte:** Das Programm ist frei (AGPL-3.0), die Standard-Stimmdaten laut Anleitung aber **nicht für Geldverdienen** (CC-BY-NC). Sobald mit den Videos Geld verdient wird: Qwen3-TTS (Apache-2.0) nehmen.
+- Nur eigene oder selbst erfundene Stimmen als Vorlage, nie die aus fremden Videos.
+
+Stand: auf Probe, der Nutzer hat noch nicht gewählt.
