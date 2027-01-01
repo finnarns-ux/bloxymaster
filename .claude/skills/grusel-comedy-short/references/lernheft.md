@@ -38,6 +38,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 - **Die sechs Bilder haben dem Nutzer gefallen** ("Ja mach das"). Diesen Schritt beibehalten.
 - **Film erst ohne Ton** (Nutzer: "mach erstmal ohne Ton, weil der ist kacke"). Die jetzigen kostenlosen Stimmen und Geräusche gefallen ihm nicht. Bis es bessere gibt: stumm mit Untertiteln liefern, Zeiten aus `zeiten.py`. Keine alten Stimmen daruntermischen.
 - **Salto seitlich drehen** (um die Blickachse), dann bleibt das gelangweilte Gesicht die ganze Zeit zur Kamera, auch kopfüber. Vorwärts gedreht sieht man nur Rücken und Haare.
+- **Stimmen für alle** (Nutzer: "mach mir mal eine Stimme für alle Leute vom Video"): sechs verschiedene Stimmen, kostenlos, auf Probe. Aufbau in `stimmen.md` unter Geisterbahn.
 - **Gerüche sichtbar machen:** grüne Wölkchen (`Dunst`), kräftig und neben dem Gesicht. Zu blass sieht man sie nicht.
 - **Version 2:** Szenen 2 bis 4, 6 und 7 neu, weil Bruno in Version 1 alles angesagt hat.
 - **Schluss spiegelt den Anfang:** Zuerst schleicht einer hinter Bruno, am Ende steht Bruno hinter dem Nächsten.

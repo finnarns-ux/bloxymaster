@@ -234,7 +234,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Einbrecher:** Habt ihr zufällig meine Haare gesehen?
 - **Bruno:** Nö. Wieso? *(Der Dackel trägt sie)*
 
-## Folge 9: Die Geisterbahn (3D, 45 Sekunden, Version 2, noch ohne Ton)
+## Folge 9: Die Geisterbahn (3D, 43 Sekunden, Version 3, mit Stimmen)
 
 **Idee:** In der Geisterbahn wollen drei Angestellte Bruno erschrecken. Er gibt jedem eine Schulnote. Dann zeigt er, wie man es richtig macht.
 **Heilige Sache:** Zuckerwatte. **Gegner:** normale Leute in billigen Kostümen: ein Graf mit Preisschild, Hexe Gabi mit Pappnase, eine Mumie aus Klopapier.

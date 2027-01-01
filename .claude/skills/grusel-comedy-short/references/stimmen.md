@@ -44,7 +44,24 @@ Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz k
 - `verstehen.py` prüft jeden Satz im fertigen Ton mit Musik.
 - Eine eigene Stimme entwerfen, nie die Originalstimme als Vorlage zum Klonen nehmen.
 
-**ElevenLabs:** Ein kostenloses Konto hat 10.000 Punkte im Monat. Kein zweites Gratis-Konto anlegen: Es wurde sofort gesperrt ("unusual activity"), das nicht umgehen.
+**Geisterbahn (auf Probe): jede Figur eine eigene Stimme, alles kostenlos.**
+
+| Figur | So gemacht | Gemessen |
+|---|---|---|
+| Bruno | feste Stimme `ref/t.wav` mit Nasen-Filter, 5 Versuche je Satz | 122 bis 162 Hz |
+| Erzähler | feste Stimme `ref/n.wav`, 5 Versuche je Satz, ohne Hall | 133 und 143 Hz |
+| Graf | `geister.py` g, Versuch 2: eitler Laienschauspieler, tief, aber beleidigt | 111 Hz, im zweiten Satz 238 Hz |
+| Hexe Gabi | `geister.py` h, Versuch 3: kratzig, hoch, Singsang | 327 Hz |
+| Mumie | `geister.py` m, Versuch 2: müdes, wackliges Uuuh | 206 Hz |
+| Schrei aller drei | zwei Männer und eine Frau übereinander (`schreie.py`) | |
+
+- **Kleine Rollen nicht klonen, sondern alle Sätze in einem Rutsch entwerfen** (`geister.py`), dann mit `geisterwahl.py` an den Pausen zerschneiden. So spielt die Stimme richtig mit und bleibt trotzdem gleich.
+  Alle Sätze einer Figur aus **demselben** Versuch nehmen, sonst klingt sie wie zwei Leute.
+- Hinter dem letzten Wort hängt oft noch ein Geräusch. Zeiten ansehen und dort abschneiden.
+- Fertiges Video prüfen: `hoertest.py film.mp4` versteht jeden Satz an seiner Stelle.
+- Nur Stimmen mischen: `stimmton.py`. Figuren im Tunnel bekommen etwas Hall und stehen links oder rechts, der Erzähler ist trocken in der Mitte.
+
+**ElevenLabs:** Stand heute: Das Gratis-Konto zeigt 10.000 freie Punkte an, das Sprechen wird aber mit "unusual activity" abgelehnt. In der Meldung steht, dass es nur mit einem Bezahl-Abo weitergeht. Ein kostenloses Konto hat 10.000 Punkte im Monat. Kein zweites Gratis-Konto anlegen: Es wurde sofort gesperrt ("unusual activity"), das nicht umgehen.
 Eigene Stimmen entwerfen geht über die Schnittstelle nur mit Abo.
 
 
