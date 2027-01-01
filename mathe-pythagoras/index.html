@@ -115,6 +115,16 @@ label input[type=range]{width:100%;padding:0}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-width:480px){.hero{padding:16px}}
 @media (prefers-reduced-motion:reduce){.mascot,.confetti{animation:none}.confetti{display:none}.stage .mv,.stage .fade{transition:none}}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;border-radius:99px;background:var(--star);border-color:var(--star);color:#17223b;box-shadow:0 4px 14px #0004}
+#calc{position:fixed;right:10px;bottom:76px;z-index:8;width:min(380px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 10px 30px #0005}
+#calc[hidden]{display:none}
+#calcIn{width:100%;text-align:right;font-size:1.2rem;padding:5px 10px}
+#calcOut{text-align:right;font:800 1.4rem var(--display);min-height:1.4em;overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.keys button:last-child{grid-column:span 3}
+body.calc-open .wrap{padding-bottom:440px}
+.keys button{padding:5px 0;font-size:1.1rem}
+.keys .op{color:var(--cc)}
 </style>
 </head>
 <body>
@@ -124,6 +134,13 @@ label input[type=range]{width:100%;padding:0}
     <div class="wallet"><span class="pill" id="starCount"></span><span class="pill" id="coinCount"></span></div>
   </header>
   <main id="app"></main>
+</div>
+<button type="button" class="fab" id="calcBtn" aria-expanded="false" aria-controls="calc">🧮 Rechner</button>
+<div id="calc" role="dialog" aria-label="Taschenrechner" hidden>
+  <input id="calcIn" inputmode="none" autocomplete="off" aria-label="Rechnung" placeholder="z. B. √(6²+8²)">
+  <div id="calcOut" aria-live="polite"></div>
+  <div class="keys" id="keys"></div>
+  <button type="button" id="calcUse" style="width:100%;margin-top:6px">Ergebnis ins Antwortfeld</button>
 </div>
 <script>
 "use strict";
@@ -562,6 +579,7 @@ const best=(id,l)=>S.stars[id+':'+l]||0;
 
 function render(){
   wallet(); $('homeBtn').hidden=view.name==='home';
+  $('calcBtn').hidden=view.name==='game'; if(view.name==='game'){$('calc').hidden=true;document.body.classList.remove('calc-open');$('calcBtn').textContent='🧮 Rechner';}
   ({home,world,round:showRound,result,exam,examResult,game,fehler})[view.name]();
   paintTimer();
 }
@@ -835,6 +853,52 @@ function game(){
   gameStop=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);};
   draw();
 }
+
+/* ---------- Taschenrechner ---------- */
+function calculate(src){
+  const t=src.replace(/\s/g,'').replace(/,/g,'.').replace(/×|·/g,'*').replace(/÷|:/g,'/').replace(/−/g,'-');
+  let i=0;
+  const eat=c=>t[i]===c&&(i++,true);
+  const sum=()=>{let v=prod();for(;;){if(eat('+'))v+=prod();else if(eat('-'))v-=prod();else return v;}};
+  const prod=()=>{let v=unary();for(;;){if(eat('*'))v*=unary();else if(eat('/'))v/=unary();else if(t[i]==='('||t[i]==='√')v*=unary();else return v;}};
+  const unary=()=>eat('-')?-unary():eat('√')?Math.sqrt(power()):power();
+  const power=()=>{let v=atom();while(eat('²'))v*=v;return v;};
+  const atom=()=>{
+    if(eat('√'))return Math.sqrt(atom());
+    if(eat('(')){const v=sum();if(i<t.length&&!eat(')'))throw 0;return v;}
+    const m=t.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);
+  };
+  try{const v=sum();return i===t.length&&isFinite(v)?v:NaN;}catch(e){return NaN;}
+}
+(function(){
+  const inp=$('calcIn'), out=$('calcOut'); let res=NaN;
+  const fmt=v=>String(Math.round(v*1e6)/1e6).replace('.',',');
+  const live=()=>{res=calculate(inp.value);out.textContent=isNaN(res)?'':'= '+fmt(res);};
+  const type=x=>{const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+x+inp.value.slice(b);inp.setSelectionRange(a+x.length,a+x.length);live();};
+  ['7','8','9','÷','(',')','4','5','6','×','√','x²','1','2','3','−','C','⌫','0',',','+','='].forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.textContent=k;if('√x²÷×−+()'.includes(k))b.className='op';
+    if(k==='=')b.className='primary';
+    b.onclick=()=>{
+      if(k==='C'){inp.value='';live();}
+      else if(k==='⌫'){inp.value=inp.value.slice(0,-1);live();}
+      else if(k==='='){live();if(isNaN(res))out.textContent='Da stimmt was nicht.';else{inp.value=fmt(res);live();}}
+      else type(k==='x²'?'²':k);
+    };
+    $('keys').appendChild(b);});
+  inp.oninput=live;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();live();if(!isNaN(res)){inp.value=fmt(res);live();}}};
+  const open=o=>{$('calc').hidden=!o;document.body.classList.toggle('calc-open',o);$('calcBtn').setAttribute('aria-expanded',o);$('calcBtn').textContent=o?'✕ Schließen':'🧮 Rechner';};
+  $('calcBtn').onclick=()=>open($('calc').hidden);
+  addEventListener('keydown',e=>{if(e.key==='Escape')open(false);});
+  /* merkt sich das zuletzt benutzte Antwortfeld (wichtig bei der Probearbeit) */
+  let target=null;
+  addEventListener('focusin',e=>{if(/^(ans|ex\d+)$/.test(e.target.id))target=e.target;});
+  $('calcUse').onclick=()=>{
+    const el=target&&target.isConnected&&!target.disabled?target:document.querySelector('#ans:not(:disabled)');
+    if(isNaN(res)||!el){out.textContent=isNaN(res)?'Erst etwas ausrechnen.':'Tippe zuerst in ein Antwortfeld.';return;}
+    el.value=String(r2(res)).replace('.',',');el.dispatchEvent(new Event('input',{bubbles:true}));open(false);el.focus();
+  };
+})();
 
 /* ---------- Start (Zustand bleibt beim Neuladen einer neuen Version erhalten) ---------- */
 const hot=window.claude&&window.claude.hot;
