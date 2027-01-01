@@ -12,7 +12,7 @@ Den Ordner `kit3d` in einen Arbeitsordner kopieren und dort arbeiten:
 cp -r kit3d arbeit && cp kit/fonts/*.woff2 arbeit/web/ && mkdir -p arbeit/v && export KIT=$PWD/kit && cd arbeit && (cd web && npm i)
 bash tafel.sh probe 6x2 1,3,6,9,12,15,18,21,24,27,30,33 300   # läuft sofort, die Zeiten liegen bei: probe.jpg ansehen
 ```
-Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die Pizza-Folge `cp -r beispiel-pizza/. .`, für die Storytime-Folge `cp -r beispiel-stern/. .`. `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
+Für den Eismann danach `cp -r beispiel-eismann/. .` darüberkopieren, für die Pizza-Folge `cp -r beispiel-pizza/. .`, für die Storytime-Folge `cp -r beispiel-stern/. .`. Für die Geisterbahn zuerst `beispiel-stern`, dann `cp -r beispiel-bahn/. .` (bisher sechs Standbilder). `kern.js`, `zeichnen.js`, `figuren.js`, `mensch.js` und `leute.js` sind gemeinsam.
 
 ## Neue Folge in dieser Reihenfolge
 1. **`zeilen.py`:** Sätze als (Kürzel, Text). Der erste Buchstabe ist die Figur (t Bruno, d Dieb, f Mama, e Erzähler, j Jule, o Herr Krause, s Etwas im Schrank, n Erzähler in Er-Form, g beleidigter Einbrecher).

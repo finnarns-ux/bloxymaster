@@ -233,3 +233,22 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Einbrecher:** Ein Stern. Nichts zu holen. Kind frech.
 - **Einbrecher:** Habt ihr zufällig meine Haare gesehen?
 - **Bruno:** Nö. Wieso? *(Der Dackel trägt sie)*
+
+## Folge 9: Die Geisterbahn (45 Sekunden, sechs Bilder fertig, Film noch nicht gebaut)
+
+**Idee:** In der Geisterbahn wollen drei Angestellte Bruno erschrecken. Er gibt jedem eine Schulnote. Dann zeigt er, wie man es richtig macht.
+**Heilige Sache:** Zuckerwatte. **Gegner:** normale Leute in billigen Kostümen: ein Graf mit Preisschild, Hexe Gabi mit Pappnase, eine Mumie aus Klopapier.
+**Hinweis von Anfang an:** Am Grafen hängt schon im ersten Bild das Preisschild.
+
+| Nr | Bild | Text |
+|---|---|---|
+| 1 | Kürbiswagen rollt aus dem Maul, der Graf schleicht hinterher | ERZÄHLER: Letzte Runde in der Geisterbahn. Bruno isst Zuckerwatte. Sonst ist keiner mehr da. |
+| 2 | Im Tunnel: Hände heben sich langsam hinter Bruno | BRUNO: Toll. Hinter mir steht einer. |
+| 3 | Graf beugt sich vor, Bruno hebt nur das Preisschild an | GRAF: Ich will dein Blut! / BRUNO: Vier minus. Da hängt noch das Preisschild. |
+| 4 | Hexe schleicht von links, Nase rutscht | HEXE: Ich koche dich zur Suppe! / BRUNO: Fünf. Deine Nase fällt ab, du Gurke. |
+| 5 | Mumie von rechts, Bruno zieht am Papier und wischt sich den Mund ab | MUMIE: Uuuh! / BRUNO: Oh, Klopapier. Danke. |
+| 6 | Wagen stürzt die Abfahrt hinunter, Zuckerwatte fliegt, Bruno macht einen Salto, fängt sie, sitzt wieder | stumm |
+| 7 | Alle drei sind beleidigt | GRAF: Dann mach es doch besser! |
+| 8 | Licht aus, Taschenlampe unterm Kinn | BRUNO: Morgen ist Mathe-Test. / ALLE: Aaaah! |
+| 9 | Alle rennen hinaus, das Schild wackelt | ERZÄHLER: Seit heute arbeitet Bruno hier. |
+| 10 | Dunkel, ein neuer Gast, Taschenlampe an. Zum Schluss Dackel Wurst mit dem Gebiss vom Grafen | BRUNO: Hast du dein Zimmer aufgeräumt? |

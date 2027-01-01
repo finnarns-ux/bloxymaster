@@ -18,7 +18,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "wie er guckt, wie er redet, genervt" | Hauptfigur ist genervt und cool, nie ängstlich vor der Gefahr |
 | "die ganze Zeit so rumstehen" war schlecht | In jeder Szene passiert etwas mit Körper oder Händen |
 | "Mund und so sollen sich gut bewegen" | Lippen aus Buchstaben und gemessener Lautstärke |
-| "nur 45 Sekunden" | Höchstens 45,0 s, zuerst normale Pausen kürzen |
+| "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Höchstens 45,0 s, zuerst normale Pausen kürzen |
 | "Monster meistens nicht so krass" | Gegner sind normale Leute oder Hunde |
 | "die sagen auch voll viele Beleidigungen" | Freche, harmlose Beleidigungen wegen Kleinkram |
 | "weil sie so coole Sachen machen, entspannt, Backflip" | Mindestens ein cooler Trick, dabei gelangweilt gucken |
@@ -29,6 +29,12 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Folge 9, die Geisterbahn: sechs Bilder vor dem Film** (Nutzer: "ein anderes Video mit einer anderen Idee", dann "Wir machen Geisterbahn"). Beim Bauen gelernt:
+- **Das heilige Essen nie vor das Gesicht halten**, sondern seitlich auf Brusthöhe. Zuckerwatte aus vielen kleinen Kugeln mit einem Umriss nur außen. Große gestreifte Kugeln sehen aus wie Wolle.
+- **Decken gestalten.** Im Hochformat ist das obere Drittel oft nur Decke: Wimpel, Fledermäuse an Fäden, Lichterbogen.
+- **Kostüme müssen billig aussehen:** Preisschild, Pappnase am Gummiband, Namensschild. So bleiben es normale Leute und keine Monster.
+- **Taschenlampe unterm Kinn:** Licht von unten (`sonne`), hinten dunkel (`hinten: .5`), Strahl mit Deckkraft .3.
+
 **Eigener Plan und schönere Bilder: Version 6** (Nutzer: "fokussieren wir uns erstmal darauf, dass die Videos gut aussehen und wir einen guten Plan haben und nicht immer andere Videos klauen müssen").
 Zurücknehmen: `git log --grep "Ein Stern. Version 6"`, dann `git revert <Nummer>`. Stimmen ruhen so lange, es bleibt bei der jetzigen.
 
