@@ -18,6 +18,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "wie er guckt, wie er redet, genervt" | Hauptfigur ist genervt und cool, nie ängstlich vor der Gefahr |
 | "die ganze Zeit so rumstehen" war schlecht | In jeder Szene passiert etwas mit Körper oder Händen |
 | "Mund und so sollen sich gut bewegen" | Lippen aus Buchstaben und gemessener Lautstärke |
+| "er soll nicht schon voraus sagen, was passiert oder ob einer hinter ihm steht, sondern irgendwas anderes" | **Der Held verrät nichts.** Erst passiert es, dann Stille, dann ein Spruch über etwas anderes. Tabelle in `anfang.md` |
 | "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Höchstens 45,0 s, zuerst normale Pausen kürzen |
 | "Monster meistens nicht so krass" | Gegner sind normale Leute oder Hunde |
 | "die sagen auch voll viele Beleidigungen" | Freche, harmlose Beleidigungen wegen Kleinkram |
@@ -37,6 +38,8 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 - **Die sechs Bilder haben dem Nutzer gefallen** ("Ja mach das"). Diesen Schritt beibehalten.
 - **Film erst ohne Ton** (Nutzer: "mach erstmal ohne Ton, weil der ist kacke"). Die jetzigen kostenlosen Stimmen und Geräusche gefallen ihm nicht. Bis es bessere gibt: stumm mit Untertiteln liefern, Zeiten aus `zeiten.py`. Keine alten Stimmen daruntermischen.
 - **Salto seitlich drehen** (um die Blickachse), dann bleibt das gelangweilte Gesicht die ganze Zeit zur Kamera, auch kopfüber. Vorwärts gedreht sieht man nur Rücken und Haare.
+- **Gerüche sichtbar machen:** grüne Wölkchen (`Dunst`), kräftig und neben dem Gesicht. Zu blass sieht man sie nicht.
+- **Version 2:** Szenen 2 bis 4, 6 und 7 neu, weil Bruno in Version 1 alles angesagt hat.
 - **Schluss spiegelt den Anfang:** Zuerst schleicht einer hinter Bruno, am Ende steht Bruno hinter dem Nächsten.
 - **Licht von unten nur für den, der die Lampe hält.** Steht jemand anderes vorn, bekommt er sonst eine schwarze Stirn: dann `sonne` weiter nach vorn (`[.5, -.5, 3.6]`) und `grund: .7`.
 - **Gags im Hintergrund brauchen freie Sicht:** Der Dackel mit dem Gebiss läuft oben auf der Lehne, nicht dahinter.
@@ -99,7 +102,7 @@ Zurücknehmen: `git log --grep "Ein Stern. Version 5"`, dann `git revert <Nummer
 |---|---|---|
 | "Neulich ist bei uns einer eingebrochen", alles schon vorbei | **Alles passiert gerade jetzt.** Gegenwart, Er-Form | "Zwei Uhr nachts. Bruno macht sich ein Käsebrot. Sonst ist alles ruhig." |
 | Erzähler sagte dasselbe wie das Bild | **Ton harmlos, Bild gefährlich** | Beim harmlosen Satz schleicht der Einbrecher ins Haus, bei "ruhig" knarrt die Diele |
-| Bruno merkte den Einbrecher erst, als der ihn ansprach | **Der Held stellt müde fest, was gerade passiert** | "Toll. Gerade bricht hier einer ein." |
+| Bruno merkte den Einbrecher erst, als der ihn ansprach | *verworfen, siehe "nicht voraussagen":* Der Held stellt müde fest, was gerade passiert | "Toll. Gerade bricht hier einer ein." |
 | Erzähler sprach fünfmal dazwischen | **Der Erzähler redet am Anfang, danach reden die Figuren** | nur noch drei Einsätze |
 
 Alles zum Anfang: `anfang.md`.

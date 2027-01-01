@@ -56,6 +56,8 @@ Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
 - **Die Gefahr ist ihm egal, die Kleinigkeit nicht.** Der Einbrecher kommt mit dem Messer, und er meckert über dreckige Schuhe.
 - **Er beleidigt frech, aber wegen Kleinkram und nie aus Angst.** Passende Wörter: Vollpfosten, Lauch, Lappen, dummer Verräter, Alter, Boah.
   Eine Beleidigung alle zwei bis drei Sätze, jedes Mal eine andere. Nichts über Herkunft, Aussehen, Behinderung oder Sexualität.
+- **Er verrät nichts.** Nie "Hinter mir steht einer" oder "Deine Nase fällt ab". Erst passiert es, dann kurz Stille, dann ein Spruch über
+  etwas anderes ("Boah. Wer riecht hier so nach Döner?"). Regeln und Beispiele: `references/anfang.md`, "Der Held verrät nichts".
 - **Die anderen schimpfen zurück** und werden immer unsicherer. Gespräch statt Ansage: Mindestens drei Leute reden.
 - **Einmal macht er etwas richtig Cooles**, zum Beispiel einen Backflip in Zeitlupe, schaut dabei gelangweilt und sagt danach einen kleinen Satz ("Na also. Geht doch.").
 - **Der Lieblingssatz kommt wieder.** "Schuhe aus" steht am Anfang, auf dem Schild, im Kampf und als letzter Satz.

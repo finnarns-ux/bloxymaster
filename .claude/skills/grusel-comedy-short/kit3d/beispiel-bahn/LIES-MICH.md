@@ -1,4 +1,4 @@
-# Beispiel: Die Geisterbahn (44 Sekunden, erst ohne Ton)
+# Beispiel: Die Geisterbahn (45 Sekunden, erst ohne Ton)
 
 So startet man (Grundaufbau siehe `../LIES-MICH.md`):
 1. Den Ordner `kit3d` kopieren und einrichten (Schriften und `npm i`, Befehl steht in `../LIES-MICH.md`), dann darin `cp -r beispiel-stern/. .` und danach `cp -r beispiel-bahn/. .`.
@@ -9,7 +9,7 @@ So startet man (Grundaufbau siehe `../LIES-MICH.md`):
 | Datei | Inhalt |
 |---|---|
 | `zeiten.py` | **Film ohne Ton:** schätzt Sprechtempo, Lippen und Untertitel aus dem Text |
-| `web/bahn.js` | Front mit Maul (`neu` lässt das Schild herunterklappen, `blinz` blinzelt), Tunnel (`weg` lässt die Kulissen nach hinten wandern), Kürbiswagen, Zuckerwatte (`biss`), Papierstreifen, Taschenlampe, Gebiss |
+| `web/bahn.js` | Front mit Maul (`neu` lässt das Schild herunterklappen, `blinz` blinzelt), Tunnel (`weg` lässt die Kulissen nach hinten wandern), Kürbiswagen, Zuckerwatte (`biss`), Papierstreifen, Taschenlampe, Gebiss, grüner Mundgeruch (`Dunst`) |
 | `web/geister.js` | Graf (Preisschild, Umhang, `zahnlos`), Hexe Gabi (`nase: 1` lässt die Pappnase rutschen), Mumie (`nackt: 1` ohne Kopfwickel) |
 | `web/buehne.js` | neu: `bunt` (rosa und grünes Seitenlicht), `himmel`, `grund`, `sonne` (Licht von unten) |
 | `web/film.js` | 14 Szenen |

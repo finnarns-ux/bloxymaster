@@ -21,7 +21,7 @@ Dem Nutzer in einem Satz sagen, was man geändert hat.
 | Teil | Zeit | Beispiel |
 |---|---|---|
 | Harmloser Satz, Gefahr im Bild | 0 bis 5 s | "Sonst ist alles ruhig.", dazu schleicht einer ins Haus |
-| Held stellt es müde fest | bis 9 s | "Toll. Gerade bricht hier einer ein." |
+| Held meckert müde über eine Spur, verrät aber nichts (siehe `anfang.md`) | bis 9 s | "Boah. Wer riecht hier so nach Döner?" |
 | Treffen | bis 16 s | "Keine Bewegung!" "Ich kaue nur." |
 | Suche geht schief | bis 25 s | nur Plastik, dann ein Senfglas |
 | Beleidigung trifft | bis 32 s | Wischmopp, Träne |

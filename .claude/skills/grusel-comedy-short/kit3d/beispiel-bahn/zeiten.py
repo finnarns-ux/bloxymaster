@@ -1,10 +1,10 @@
 # Platzhalter-Zeiten für einen Film ohne Ton: aus dem Text entstehen Sprechtempo, Lippen und Untertitel.
 # Später ersetzt zeilen.py/stimme.py diese Datei durch echte Aufnahmen, der Film passt sich selbst an.
 import json,sys
-Z={'n1':'Letzte Runde in der Geisterbahn. Bruno isst Zuckerwatte. Sonst ist keiner mehr da.','t1':'Toll. Hinter mir steht einer.','g1':'Ich will dein Blut!','t2':'Vier minus. Da hängt noch das Preisschild.','h1':'Ich koche dich zur Suppe!','t3':'Fünf. Deine Nase fällt ab, du Gurke.','m1':'Uuuuuuuh!','t4':'Oh. Klopapier. Danke.','g2':'Dann mach es doch besser!','t5':'Morgen ist Mathe-Test.','a1':'Aaaaaaaah!','n2':'Seit heute arbeitet Bruno hier.','t6':'Hast du dein Zimmer aufgeräumt?'}
+Z={'n1':'Letzte Runde in der Geisterbahn. Bruno isst Zuckerwatte. Sonst ist keiner mehr da.','t1':'Boah. Wer riecht hier so nach Döner?','g1':'Das ist Parfüm!','t2':'Nur zehn Euro? Merkt man. Vier minus.','h1':'Ich koche dich zur Suppe!','t3':'Fünf. Tu die Gurke mit in die Suppe.','m1':'Uuuuuuuh!','t4':'Danke. Hast du auch feuchtes?','g2':'Dann mach es doch besser!','t5':'Morgen ist Mathe-Test.','a1':'Aaaaaaaah!','n2':'Seit heute arbeitet Bruno hier.','t6':'Hast du dein Zimmer aufgeräumt?'}
 TEMPO={'n':.056,'t':.066,'g':.07,'h':.062,'m':.11,'a':.1}; out={}
 for k,t in Z.items():
-    v=TEMPO[k[0]]*1.05; x=.05; b=[]; e=[]
+    v=TEMPO[k[0]]; x=.05; b=[]; e=[]
     for i,c in enumerate(t):
         if c in '.!?': b.append([c,x,x]); x+=.26 if i<len(t)-1 else 0; continue
         if c==',': b.append([c,x,x]); x+=.12; continue

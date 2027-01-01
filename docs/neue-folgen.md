@@ -234,7 +234,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Einbrecher:** Habt ihr zufällig meine Haare gesehen?
 - **Bruno:** Nö. Wieso? *(Der Dackel trägt sie)*
 
-## Folge 9: Die Geisterbahn (3D, 44 Sekunden, Film fertig, noch ohne Ton)
+## Folge 9: Die Geisterbahn (3D, 45 Sekunden, Version 2, noch ohne Ton)
 
 **Idee:** In der Geisterbahn wollen drei Angestellte Bruno erschrecken. Er gibt jedem eine Schulnote. Dann zeigt er, wie man es richtig macht.
 **Heilige Sache:** Zuckerwatte. **Gegner:** normale Leute in billigen Kostümen: ein Graf mit Preisschild, Hexe Gabi mit Pappnase, eine Mumie aus Klopapier.
@@ -243,10 +243,11 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 | Nr | Bild | Text |
 |---|---|---|
 | 1 | Kürbiswagen rollt aus dem Maul, der Graf schleicht hinterher | ERZÄHLER: Letzte Runde in der Geisterbahn. Bruno isst Zuckerwatte. Sonst ist keiner mehr da. |
-| 2 | Im Tunnel: Hände heben sich langsam hinter Bruno | BRUNO: Toll. Hinter mir steht einer. |
-| 3 | Graf beugt sich vor, Bruno hebt nur das Preisschild an | GRAF: Ich will dein Blut! / BRUNO: Vier minus. Da hängt noch das Preisschild. |
-| 4 | Hexe schleicht von links, Nase rutscht | HEXE: Ich koche dich zur Suppe! / BRUNO: Fünf. Deine Nase fällt ab, du Gurke. |
-| 5 | Mumie von rechts, Bruno zieht am Papier und wischt sich den Mund ab | MUMIE: Uuuh! / BRUNO: Oh, Klopapier. Danke. |
+| 2 | Im Tunnel: Der Graf wächst hinter Bruno hoch, grüner Mundgeruch zieht vorbei. Bruno schnüffelt, dreht sich aber nicht um | BRUNO: Boah. Wer riecht hier so nach Döner? |
+| 3 | Der Graf ist beleidigt und riecht dann heimlich an sich selbst | GRAF: Das ist Parfüm! |
+| 4 | Bruno liest still das Preisschild | BRUNO: Nur zehn Euro? Merkt man. Vier minus. |
+| 5a | Hexe schleicht von links. Bruno tippt an die Nase, sie fällt ab, kurz Stille | HEXE: Ich koche dich zur Suppe! / BRUNO: Fünf. Tu die Gurke mit in die Suppe. |
+| 5b | Mumie von rechts, Bruno zieht wortlos am Papier und wischt sich den Mund ab | MUMIE: Uuuh! / BRUNO: Danke. Hast du auch feuchtes? |
 | 6 | Wagen stürzt die Abfahrt hinunter, Zuckerwatte fliegt, Bruno macht einen Salto, fängt sie, sitzt wieder | stumm |
 | 7 | Alle drei sind beleidigt | GRAF: Dann mach es doch besser! |
 | 8 | Licht aus, Taschenlampe unterm Kinn | BRUNO: Morgen ist Mathe-Test. / ALLE: Aaaah! |
