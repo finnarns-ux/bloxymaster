@@ -205,6 +205,16 @@ function g_trap(){
     ['Was sind p und q?','die zwei Teile der Hypotenuse, in die die Höhe sie teilt',['die beiden Katheten','die zwei Teile der Höhe','die spitzen Winkel'],['Die Höhe auf c trifft c in einem Punkt und teilt sie in p und q. Also p + q = c.']]
   ]));
 }
+function g_square(){const n=rnd(3,15);return num(`Was ist ${n}² ?`,n*n,'',[`${n}² bedeutet ${n} · ${n} = ${n*n}.`],'Hoch 2 heißt: die Zahl mal sich selbst.');}
+function g_root1(){const n=rnd(2,12);return num(`Ein Quadrat hat den Flächeninhalt ${n*n} cm². Wie lang ist eine Seite?`,n,cm,[`Gesucht: Welche Zahl mal sich selbst ergibt ${n*n}?`,`√${n*n} = ${n}, denn ${n} · ${n} = ${n*n}.`],'Das ist die Wurzel.');}
+function g_pic(){
+  const [frage,right,all]=pick([
+    ['Welche Seite ist die <b>Hypotenuse</b>?','c',['a','b','h']],
+    ['Welche Strecke ist die <b>Höhe</b>?','h',['a','p','c']],
+    ['Welcher Abschnitt liegt <b>unter der Seite a</b>?','p',['q','h','b']],
+    ['Welcher Abschnitt liegt <b>unter der Seite b</b>?','q',['p','h','a']]]);
+  return mc(`${frage}${fig(9,16,{a:'a',b:'b',c:'c',p:'p',q:'q',h:'h'})}`,right,all,[`Schau in Schritt 3 und 4 der Erklärung: Die richtige Antwort ist ${right}.`],'Der rechte Winkel ist bei C.');
+}
 /* ---------- Pythagoras ---------- */
 function py_hypEasy(){const [a,b,c]=pick(TRIPLES);return num(`Berechne die Hypotenuse c.${figAB(a,b,{a:'a = '+a,b:'b = '+b,c:'c = ?'})}`,c,cm,[`c² = a² + b² = ${a*a} + ${b*b} = ${c*c}`,`c = √${c*c} = ${c} cm`],'Gesucht ist die längste Seite: addieren.');}
 function py_legEasy(){const [a,b,c]=pick(TRIPLES);return num(`c = ${c} cm, a = ${a} cm. Berechne die Kathete b.${figAB(a,b,{a:'a = '+a,b:'b = ?',c:'c = '+c})}`,b,cm,[`b² = c² − a² = ${c*c} − ${a*a} = ${b*b}`,`b = ${b} cm`],'Gesucht ist eine Kathete: subtrahieren.');}
@@ -298,16 +308,10 @@ function x_rectsys(){const [a,b,c]=pick(TRIPLES);return num(`Ein Rechteck hat de
 /* ---------- Welten ---------- */
 const EX_FIG = fig(9,16,{a:'a',b:'b',c:'c = p + q',p:'p',q:'q',h:'h'});
 const WORLDS=[
-{id:'grund',title:'1 · Grundlagen',sub:'Hypotenuse, Katheten, p und q, Wurzeln',
- levels:[[g_hyp,g_root,g_trap],[g_hyp,g_root,g_trap],[g_trap,g_hyp,x_sym]],
- text:`<p>Alle drei Sätze gelten <b>nur in rechtwinkligen Dreiecken</b>. Bevor du rechnest, musst du die Teile richtig benennen.</p>${EX_FIG}
- <ul><li><b class="c">Hypotenuse c</b>: liegt gegenüber dem rechten Winkel, immer die längste Seite.</li>
- <li><b class="a">Kathete a</b> und <b class="b">Kathete b</b>: bilden den rechten Winkel.</li>
- <li><b>Höhe h</b>: vom rechten Winkel senkrecht auf c.</li>
- <li><b>p und q</b>: die Hypotenusenabschnitte. <b class="a">p</b> liegt unter a, <b class="b">q</b> liegt unter b.</li></ul>
- <p class="warn"><b>Achtung:</b> Die Buchstaben können anders sein! Suche immer zuerst den rechten Winkel. Die Seite gegenüber ist die Hypotenuse.</p>
- <p class="warn">√(a² + b²) ist <b>nicht</b> a + b. Beispiel: √(9 + 16) = 5, nicht 7.</p>`,
- faq:[['Wie finde ich die Hypotenuse?','Suche den rechten Winkel. Die Seite, die ihn nicht berührt, ist die Hypotenuse.']]},
+{id:'grund',title:'1 · Grundlagen',sub:'Ganz von vorn: hoch 2, Wurzel, Dreieck',
+ levels:[[g_square,g_root1,g_pic],[g_pic,g_hyp,g_root,g_square],[g_trap,g_hyp,g_root,g_pic]],
+ text:`<p>Hier fängst du bei null an. Lies Schritt für Schritt und beantworte nach jedem Schritt die kleine Frage. <b>Erst danach</b> kommen die Übungen, und sie fragen nur, was hier steht.</p>`,
+ faq:[['Wozu brauche ich Quadratzahlen überhaupt?','Alle drei Sätze sind Aussagen über Flächen von Quadraten. a² ist die Fläche eines Quadrats mit der Seite a. Willst du am Ende wieder die Länge wissen, brauchst du die Wurzel.'],['Wie finde ich die Hypotenuse?','Suche den rechten Winkel. Die Seite, die ihn nicht berührt, ist die Hypotenuse.']]},
 {id:'pyth',title:'2 · Satz des Pythagoras',sub:'a² + b² = c² und die Umkehrung',
  levels:[[py_hypEasy,py_legEasy],[py_dec,py_other,py_conv],[py_other,x_eq,x_equi,x_rectsys]],
  text:`<div class="formula"><span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span></div>
@@ -316,6 +320,10 @@ const WORLDS=[
  <div class="ex"><b>Kathete gesucht → subtrahieren</b><br>c = 13, a = 5<br>b² = 169 − 25 = 144<br>b = 12</div>
  <h3>Die Umkehrung</h3><p>Gilt a² + b² = c² (c = längste Seite), dann <b>ist</b> das Dreieck rechtwinklig. Ist a² + b² größer als c², ist es spitzwinklig, ist es kleiner, stumpfwinklig.</p>
  <h3>Beweis in Kurzform (Ergänzungsbeweis)</h3><p>Lege vier gleiche Dreiecke in ein Quadrat mit der Seite a + b. Innen bleibt ein Quadrat mit der Seite c. Also (a + b)² = 4 · ½ab + c². Ausmultiplizieren: a² + 2ab + b² = 2ab + c², also a² + b² = c². ∎</p>
+ <h3>Für die schweren Aufgaben</h3>
+ <div class="ex"><b>Gleichseitiges Dreieck</b> (alle Seiten 6 cm): Die Höhe teilt die Grundseite in zwei Hälften von 3 cm. Dann ist h² = 6² − 3² = 27, also h ≈ 5,20 cm. Fläche: ½ · 6 · h ≈ 15,59 cm².</div>
+ <div class="ex"><b>Mit x rechnen:</b> Eine Kathete ist 3 cm, die Hypotenuse ist 1 cm länger als die andere Kathete x.<br>3² + x² = (x + 1)²<br>Binomische Formel: 9 + x² = x² + 2x + 1<br>8 = 2x → x = 4, Hypotenuse 5 cm.</div>
+ <div class="ex"><b>Rechteck mit Umfang:</b> u = 14 cm, eine Seite 1 cm länger. x + (x + 1) = 7 → x = 3. Seiten 3 und 4, Diagonale √(9 + 16) = 5 cm.</div>
  <p class="tip"><b>Rechenschema für die Arbeit:</b> 1. Skizze, rechten Winkel markieren. 2. Formel mit den richtigen Buchstaben. 3. Umstellen. 4. Einsetzen. 5. Runden, Einheit, Antwortsatz.</p>`,
  faq:[['Wann addiere ich, wann subtrahiere ich?','Suchst du die Hypotenuse, addierst du die Kathetenquadrate. Suchst du eine Kathete, rechnest du Hypotenusenquadrat minus das andere Kathetenquadrat.']]},
 {id:'kath',title:'3 · Kathetensatz',sub:'a² = c · p und b² = c · q',
@@ -334,6 +342,7 @@ const WORLDS=[
  <div class="ex"><b>Beispiel:</b> p = 4, q = 9<br>h² = 36 → h = 6</div>
  <h3>Warum gilt das?</h3><p>Im Teildreieck gilt Pythagoras: h² = a² − p². Mit dem Kathetensatz a² = c · p folgt h² = c·p − p² = p · (c − p) = p · q. ∎</p>
  <h3>Nützlich: Fläche zweimal</h3><p>½ · a · b = ½ · c · h, also <b>h = a · b : c</b>.</p>
+ <h3>Rechteck in Quadrat verwandeln</h3><div class="ex">Rechteck 9 cm mal 4 cm. Nimm p = 9 und q = 4. Dann ist h² = 36, das Quadrat mit der Seite h = 6 cm ist genauso groß.</div>
  <h3>Satz des Thales</h3><p>Liegt C auf dem Halbkreis über AB, ist der Winkel bei C ein rechter. Deshalb funktioniert der Höhensatz auch bei Tunnel-Aufgaben.</p>`,
  faq:[['Was mache ich, wenn nur h und c gegeben sind?','Setze q = c − p in h² = p · q ein. Das ergibt eine quadratische Gleichung für p.']]},
 {id:'mix',title:'5 · Welcher Satz?',sub:'Alle drei gemischt, mehrere Schritte',
@@ -346,12 +355,16 @@ const WORLDS=[
  levels:[[t_ladder,t_towers,t_ships],[t_short,t_kite,t_tv,t_box,t_roof],[t_tree,t_reed,t_tunnel,t_roof,t_box]],
  text:`<p>So knackst du jede Textaufgabe:</p><ol><li><b>Zweimal lesen.</b> Was ist gesucht?</li><li><b>Skizze</b> zeichnen und alle Zahlen eintragen.</li><li><b>Rechtwinkliges Dreieck finden</b> (Wand und Boden, Nord und Ost, Höhe und Grundseite).</li><li>Fehlt eine Länge, nenne sie <b>x</b>.</li><li>Rechnen, Einheit prüfen, <b>Antwortsatz</b>.</li></ol>
  <div class="ex"><b>Beispiel:</b> Eine 5 m lange Leiter steht 3 m von der Wand. Wie hoch reicht sie?<br>h² = 5² − 3² = 16 → h = 4 m.<br>Antwort: Die Leiter reicht 4 m hoch.</div>
+ <div class="ex"><b>Schwer: der geknickte Baum.</b> 8 m hoch, Spitze liegt 4 m vom Stamm. Knickhöhe x, das schräge Stück ist dann 8 − x.<br>x² + 4² = (8 − x)²<br>x² + 16 = 64 − 16x + x²<br>16x = 48 → x = 3 m.</div>
  <p class="warn">Plausibilität: Eine Kathete darf nie länger als die Hypotenuse sein.</p>`,
  faq:[['Ich sehe kein Dreieck. Was tun?','Suche nach Richtungen, die senkrecht zueinander sind: Höhe und Boden, Länge und Breite, Radius und Sehnenhälfte.']]},
 {id:'figur',title:'7 · Figuren & Körper',sub:'Profi-Level: Trapez, Raute, Pyramide, Terme',
  levels:[[x_coord,x_rhomb,x_equi],[x_trap,x_chord,x_sym,x_coord],[x_pyr,x_eq,x_rectsys,x_sym,x_chord]],
  text:`<p>Der Trick bei allen Figuren: eine <b>Hilfslinie</b> einzeichnen, damit ein rechtwinkliges Dreieck entsteht.</p>
- <ul><li><b>Quadrat:</b> Diagonale d = a√2</li><li><b>Würfel:</b> Raumdiagonale d = a√3</li><li><b>Quader:</b> d = √(a² + b² + c²)</li><li><b>Gleichseitiges Dreieck:</b> h = (a/2)√3, A = (a²/4)√3</li><li><b>Koordinaten:</b> Abstand = √(Δx² + Δy²)</li><li><b>Raute:</b> Diagonalen halbieren sich rechtwinklig</li><li><b>Kreissehne:</b> Lot vom Mittelpunkt halbiert die Sehne</li></ul>`,
+ <ul><li><b>Quadrat:</b> Diagonale d = a√2</li><li><b>Würfel:</b> Raumdiagonale d = a√3</li><li><b>Quader:</b> d = √(a² + b² + c²)</li><li><b>Gleichseitiges Dreieck:</b> h = (a/2)√3, A = (a²/4)√3</li><li><b>Koordinaten:</b> Abstand = √(Δx² + Δy²)</li><li><b>Raute:</b> Diagonalen halbieren sich rechtwinklig</li><li><b>Kreissehne:</b> Lot vom Mittelpunkt halbiert die Sehne</li></ul>
+ <div class="ex"><b>Warum a√2?</b> Die Diagonale teilt das Quadrat in zwei rechtwinklige Dreiecke: d² = a² + a² = 2a², also d = a√2.</div>
+ <div class="ex"><b>Trapez</b> (unten 10, oben 4, Höhe 4): Links und rechts steht unten je (10 − 4) : 2 = 3 über. Schenkel = √(3² + 4²) = 5.</div>
+ <div class="ex"><b>Pyramide</b> (Grundkante 6, Höhe 7): halbe Bodendiagonale = 6√2 : 2 ≈ 4,24. Seitenkante s = √(7² + 4,24²) ≈ 8,19.</div>`,
  faq:[['Muss ich die Formeln auswendig können?','Es hilft, aber du kannst jede mit dem Pythagoras herleiten. Genau das wird oft gefragt.']]}
 ];
 const LEVELS=['Leicht','Mittel','Schwer'];
@@ -459,7 +472,33 @@ function storyHoehe(host){ /* q=16, p=4 in Einheiten von 14: h=8 */
     'Das gelbe Rechteck hat die Seiten p = 4 und q = 16. Fläche: 4 · 16 = <b>64</b>. Genauso groß wie das Quadrat: <b>h² = p · q</b>. 🎉'
   ],svg,layers);
 }
-const STORIES={pyth:storyPyth,kath:storyKath,hoehe:storyHoehe};
+const kasten=n=>{let o=`<svg viewBox="0 0 ${n*36+60} ${n*36+30}" style="width:${n*36+60}px" role="img" aria-label="Quadrat aus ${n*n} Kästchen">`;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)o+=`<rect x="${30+i*36}" y="${j*36+2}" width="36" height="36" style="fill:var(--cc);fill-opacity:.2;stroke:var(--cc);stroke-width:2"/>`;
+  return o+txt(30+n*18,n*36+24,n+' Kästchen')+txt(14,n*18+8,n)+'</svg>';};
+const LESSON=[
+ ['Was heißt „hoch 2“?',()=>`<p><b>3²</b> liest man „drei hoch zwei“ oder „drei Quadrat“. Es heißt: <b>3 · 3</b>. Es heißt <u>nicht</u> 3 · 2.</p><p>Warum „Quadrat“? Ein Quadrat mit der Seite 3 hat genau 3 · 3 = <b>9</b> Kästchen:</p>${kasten(3)}<p class="tip">3² = 9 · 4² = 16 · 5² = 25 · 10² = 100. Auf dem Taschenrechner: die Taste <b>x²</b>.</p>`,
+   ['Wie viel ist 6²?','36',['12','8','62']]],
+ ['Was ist eine Wurzel?',()=>`<p>Die Wurzel <b>√</b> geht den Weg <b>zurück</b>. Du kennst die Fläche und suchst die Seite.</p>${kasten(4)}<p>Das Quadrat hat 16 Kästchen. Wie lang ist eine Seite? <b>√16 = 4</b>, weil 4 · 4 = 16.</p><p class="tip">Auf dem Taschenrechner: die Taste <b>√</b>. Nicht jede Wurzel geht glatt auf: √20 ≈ 4,47. Dann rundest du auf 2 Stellen nach dem Komma.</p>`,
+   ['Wie viel ist √49?','7',['24,5','14','2401']]],
+ ['Das rechtwinklige Dreieck',()=>`<p>Ein <b>rechter Winkel</b> hat 90°, wie die Ecke von deinem Heft. In der Zeichnung ist er mit dem kleinen Haken bei C markiert.</p>${fig(16,9,{a:'a',b:'b',c:'c'},{h:false})}<ul><li>Die zwei Seiten <b>am</b> rechten Winkel heißen <b class="a">Katheten</b> (hier <b class="a">a</b> und <b class="b">b</b>).</li><li>Die Seite <b>gegenüber</b> heißt <b class="c">Hypotenuse</b> (hier <b class="c">c</b>). Sie ist immer die längste.</li></ul><p class="tip"><b>Wozu das alles?</b> Kennst du zwei Seiten, kannst du die dritte ausrechnen, ohne zu messen: <b>a² + b² = c²</b>. Beispiel: a = 3, b = 4 → 9 + 16 = 25 → c = √25 = 5. Da siehst du, wofür man Quadrat und Wurzel braucht!</p>`,
+   ['Wo liegt die Hypotenuse?','gegenüber dem rechten Winkel',['direkt am rechten Winkel','immer links','sie ist die kürzeste Seite']]],
+ ['Die Höhe h',()=>`<p>Die <b>Höhe h</b> ist eine Linie <b>vom rechten Winkel (C) senkrecht runter</b> auf die Hypotenuse. „Senkrecht“ heißt: Unten entsteht wieder ein rechter Winkel. In der Zeichnung ist sie gestrichelt.</p>${fig(16,9,{a:'a',b:'b',h:'h'})}<p>Stell dir vor, du lässt einen Stein von der Spitze C fallen. Sein Weg ist die Höhe.</p>`,
+   ['Wo beginnt die Höhe h?','bei C, am rechten Winkel',['bei A','in der Mitte von a','bei B']]],
+ ['Die Abschnitte p und q',()=>`<p>Die Höhe <b>zerschneidet die Hypotenuse c in zwei Stücke</b>. Diese Stücke heißen <b class="a">p</b> und <b class="b">q</b>.</p>${fig(16,9,{a:'a',b:'b',p:'p',q:'q',h:'h'})}<ul><li><b class="a">p</b> liegt unter der Seite <b class="a">a</b> (gleiche Farbe).</li><li><b class="b">q</b> liegt unter der Seite <b class="b">b</b>.</li><li>Zusammen sind sie die ganze Hypotenuse: <b>c = p + q</b>.</li></ul><p class="tip">Mit h, p und q arbeiten der <b>Höhensatz</b> (h² = p · q) und der <b>Kathetensatz</b> (a² = c · p). Die lernst du in Welt 3 und 4 in Ruhe. Hier musst du nur wissen, <b>was was ist</b>.</p>`,
+   ['p = 4 und q = 5. Wie lang ist c?','9',['20','1','41']]],
+ ['Formel umstellen',()=>`<p>Manchmal ist nicht c gesucht, sondern eine Kathete. Dann stellst du die Formel um, wie bei einer Waage: auf beiden Seiten dasselbe machen.</p><div class="ex">a² + b² = c² &nbsp; | − b²<br>a² = c² − b² &nbsp; | √<br><b>a = √(c² − b²)</b></div><p class="warn">Die Wurzel gilt für alles zusammen! √(9 + 16) = √25 = 5. Falsch wäre 3 + 4 = 7.</p>`,
+   ['c = 10, b = 6. Wie lang ist a?','8',['4','16','136']]]
+];
+function lessons(host){
+  LESSON.forEach(([title,body,[q,right,wrong]],i)=>{
+    const c=document.createElement('div');c.className='card stage';
+    c.innerHTML=`<h2>Schritt ${i+1}: ${title}</h2>${body()}<p><b>Kurz-Check:</b> ${q}</p><div class="row"></div><p class="fbk" aria-live="polite"></p>`;
+    shuffle([right,...wrong]).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=()=>{const ok=o===right;const m=c.querySelector('.fbk');m.className='fbk fb pop '+(ok?'ok':'no');m.textContent=ok?'Richtig! Weiter zum nächsten Schritt. ✓':'Noch nicht. Lies den Schritt nochmal und probier es erneut.';};
+      c.querySelector('.row').appendChild(b);});
+    host.appendChild(c);});
+}
+const STORIES={grund:lessons,pyth:storyPyth,kath:storyKath,hoehe:storyHoehe};
 const LOOK={grund:['--muted','M6 44 L6 8 L58 44 Z M6 34 h10 v10'],pyth:['--cc','M22 34 L22 16 L46 34 Z M22 34 h24 v18 h-24 Z M22 34 h-18 v-18 h18 Z'],kath:['--ca','M6 24 L58 24 L22 4 Z M22 24 v26 h36 v-26'],hoehe:['--cb','M4 44 L60 44 L44 8 Z M44 8 V44'],mix:['--star','M32 4 L39 20 L57 22 L43 34 L47 50 L32 42 L17 50 L21 34 L7 22 L25 20 Z'],text:['--ca','M10 48 h44 M44 48 V4 M16 48 L44 10'],figur:['--cc','M10 18 h30 v30 h-30 Z M10 18 l14 -12 h30 l-14 12 M54 6 v30 l-14 12']};
 const icon=id=>`<svg viewBox="0 0 64 56" aria-hidden="true"><path d="${LOOK[id][1]}" style="fill:var(${LOOK[id][0]});fill-opacity:.2;stroke:var(${LOOK[id][0]});stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round"/></svg>`;
 
