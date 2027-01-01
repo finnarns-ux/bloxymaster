@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
-/* Layout: Karopapier-Heft. Startseite = Lernplan-Karte, jede Welt = Erklärung -> Fragen -> Übungen. a/b/c haben überall dieselbe Farbe. */
+/* Layout: Karopapier-Heft. Startseite = Held-Tafel mit Countdown, Heute-Karte + Timer, Lernweg Tag für Tag, Welten. a/b/c haben überall dieselbe Farbe. */
 :root{
   --paper:#f3f6fb; --grid:#dbe4f2; --card:#ffffff; --ink:#17223b; --muted:#56617d; --line:#c9d4e8;
   --ca:#c8432b; --cb:#0f7b65; --cc:#3b4cca; --star:#f2a900; --good:#0f7b45; --bad:#b92b27;
@@ -78,12 +78,49 @@ label input[type=range]{width:100%;padding:0}
 .pop{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.hero{background:#24348f linear-gradient(#ffffff14 1px,transparent 1px) 0 0/24px 24px;color:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-bottom:8px solid #172463}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,6vw,2.7rem)}
+.hero .days{font:800 clamp(3.2rem,14vw,5.5rem)/1 var(--display);color:#ffd34d}
+.hero label{font-size:.9rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hero input{color:#17223b;background:#fff;color-scheme:light;padding:4px 8px}
+.mascot{width:clamp(90px,26vw,170px);height:auto;margin:0;animation:bob 3s ease-in-out infinite}
+.bubble{grid-column:1/-1;background:#fff;color:#17223b;border-radius:16px;padding:10px 14px;font-weight:700}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .5s}
+.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.task input{width:24px;height:24px;flex:none;accent-color:var(--good);margin:0}
+.task .grow{flex:1;min-width:0}
+.task.done .grow{text-decoration:line-through;color:var(--muted)}
+.task button{padding:4px 12px}
+.timer{display:grid;justify-items:center;gap:8px;text-align:center}
+.ring{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cb) calc(var(--p)*1%),var(--line) 0)}
+.ring b{background:var(--card);width:136px;height:136px;border-radius:50%;display:grid;place-items:center;font:800 2.2rem var(--display);font-variant-numeric:tabular-nums}
+.path{list-style:none;margin:0;padding:0}
+.path>li{position:relative;padding:0 0 14px 58px}
+.path>li::before{content:"";position:absolute;left:20px;top:0;bottom:0;border-left:4px dashed var(--line)}
+.path>li:last-child::before{display:none}
+.node{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font:800 1.1rem var(--display)}
+.path li.now .node{background:var(--star);border-color:var(--star);color:#17223b;box-shadow:0 0 0 7px color-mix(in srgb,var(--star) 30%,transparent)}
+.path li.done .node{background:var(--good);border-color:var(--good);color:var(--on)}
+.path details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0}
+.path li.now details{border-color:var(--star)}
+.tile{border-top-width:8px;align-items:flex-start}
+.tile svg{margin:0;width:64px;height:52px}
+.stage svg{width:100%;max-width:440px}
+.stage svg text{font-size:19px}
+.stage .mv{transition:transform 1.4s ease-in-out}
+.stage .fade{transition:opacity .5s}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:480px){.hero{padding:16px}}
+@media (prefers-reduced-motion:reduce){.mascot,.confetti{animation:none}.confetti{display:none}.stage .mv,.stage .fade{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <button id="homeBtn">← Übersicht</button>
+    <button id="homeBtn">← Übersicht</button><button id="timerPill" class="pill" hidden></button>
     <div class="wallet"><span class="pill" id="starCount"></span><span class="pill" id="coinCount"></span></div>
   </header>
   <main id="app"></main>
@@ -355,6 +392,127 @@ function askBox(host,key,context,starter){
   if(starter){const b=document.createElement('button');b.type='button';b.textContent=starter.label;b.onclick=()=>{b.remove();send(starter.text);};box.insertBefore(b,form);}
 }
 
+/* ---------- Maskottchen, Konfetti, Bild-Erklärungen ---------- */
+const mascot=`<svg class="mascot" viewBox="0 0 120 120" role="img" aria-label="Pyto, das Dreieck"><path d="M14 104 L14 14 L108 104 Z" style="fill:#ffd34d;stroke:#fff;stroke-width:6;stroke-linejoin:round"/><path d="M15 90 h13 v13" style="fill:none;stroke:#17223b;stroke-width:3"/><circle cx="35" cy="62" r="9" style="fill:#fff"/><circle cx="59" cy="70" r="9" style="fill:#fff"/><circle cx="37" cy="63" r="4" style="fill:#17223b"/><circle cx="61" cy="71" r="4" style="fill:#17223b"/><path d="M34 82 q11 13 27 3" style="fill:none;stroke:#17223b;stroke-width:4;stroke-linecap:round"/></svg>`;
+function confetti(){
+  for(let i=0;i<60;i++){const d=document.createElement('i');d.className='confetti';
+    d.style.cssText=`left:${rnd(0,100)}vw;background:${pick(['#c8432b','#0f7b65','#3b4cca','#f2a900'])};animation-duration:${rnd(18,35)/10}s;animation-delay:${rnd(0,8)/10}s`;
+    d.addEventListener('animationend',()=>d.remove());document.body.appendChild(d);setTimeout(()=>d.remove(),5000);}
+}
+const poly=(pts,col,op=.35,extra='')=>`<polygon points="${pts}" style="fill:var(${col});fill-opacity:${op};stroke:var(${col});stroke-width:2" ${extra}/>`;
+const txt=(x,y,t,col='--ink')=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(${col})">${t}</text>`;
+/* Bildergeschichte: Liste von Schritten, jeder mit Text. draw(i) setzt das Bild. */
+function story(host,title,steps,setup,draw){
+  const box=document.createElement('div');box.className='card stage';
+  box.innerHTML=`<h2>${title}</h2><div class="pic">${setup}</div><p class="tip" aria-live="polite"></p><div class="row" style="justify-content:center"><button type="button" class="prev">Zurück</button><span class="muted"></span><button type="button" class="primary next">Weiter ▶</button></div>`;
+  host.appendChild(box);let i=0;
+  const show=()=>{draw(box,i);box.querySelector('p').innerHTML=steps[i];box.querySelector('span').textContent=`Bild ${i+1} von ${steps.length}`;box.querySelector('.prev').disabled=i===0;box.querySelector('.next').textContent=i===steps.length-1?'Von vorn ↺':'Weiter ▶';};
+  box.querySelector('.prev').onclick=()=>{i--;show();};
+  box.querySelector('.next').onclick=()=>{i=(i+1)%steps.length;show();};
+  show();
+}
+function layers(box,i){box.querySelectorAll('[data-from]').forEach(g=>g.style.opacity=i>=+g.dataset.from?1:0);}
+function storyPyth(host){ /* Ergänzungsbeweis: a=3, b=4, Quadrat 7x7 */
+  const k=50,P=l=>l.map(([x,y])=>x*k+','+y*k).join(' ');
+  const T=[[[0,0],[4,0],[0,3]],[[7,0],[7,4],[4,0]],[[7,7],[3,7],[7,4]],[[0,7],[0,3],[3,7]]], move=[[3,0],[-4,3],[0,-4],[0,0]];
+  const svg=`<svg viewBox="-4 -4 358 358" role="img" aria-label="Beweis durch Verschieben von vier Dreiecken"><rect width="350" height="350" style="fill:var(--card);stroke:var(--ink);stroke-width:3"/>
+   <g class="fade c2">${poly(P([[4,0],[7,4],[3,7],[0,3]]),'--cc')}${txt(175,182,'c²','--cc')}</g>
+   <g class="fade ab" style="opacity:0">${poly(P([[0,0],[3,0],[3,3],[0,3]]),'--ca')}${txt(75,80,'a²','--ca')}${poly(P([[3,3],[7,3],[7,7],[3,7]]),'--cb')}${txt(250,255,'b²','--cb')}</g>
+   ${T.map(t=>`<g class="mv">${poly(P(t),'--muted',.55)}</g>`).join('')}</svg>`;
+  story(host,'🎬 Warum stimmt a² + b² = c²?',[
+    'Ein großes Quadrat mit vier <b>gleichen</b> rechtwinkligen Dreiecken. Die freie Fläche in der Mitte ist ein Quadrat mit der Seite c, also <b class="c">c²</b>.',
+    'Jetzt <b>verschieben</b> wir nur die Dreiecke. Das große Quadrat und die Dreiecke bleiben gleich groß.',
+    'Die freie Fläche besteht jetzt aus <b class="a">a²</b> und <b class="b">b²</b>. Sie ist genauso groß wie vorher. Also gilt <b>a² + b² = c²</b>. 🎉'
+  ],svg,(box,i)=>{box.querySelectorAll('.mv').forEach((g,n)=>g.style.transform=i?`translate(${move[n][0]*k}px,${move[n][1]*k}px)`:'translate(0px,0px)');
+    box.querySelector('.c2').style.opacity=i?0:1;box.querySelector('.ab').style.opacity=i===2?1:0;});
+}
+function storyKath(host){ /* q=9, p=16: A(0,0) B(250,0) D(90,0) C(90,-120) */
+  const L=(from,inner)=>`<g class="fade" data-from="${from}">${inner}</g>`;
+  const svg=`<svg viewBox="-130 -290 520 555" role="img" aria-label="Kathetensatz als Flächenbild">
+   ${poly('0,0 250,0 90,-120','--muted',.15)}
+   ${L(1,poly('90,-120 250,0 370,-160 210,-280','--ca')+txt(230,-135,'a²','--ca'))}
+   ${L(2,'<line x1="90" y1="-120" x2="90" y2="250" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5"/>'+txt(45,18,'q','--cb')+txt(170,18,'p','--ca'))}
+   ${L(3,poly('90,0 250,0 250,250 90,250','--ca')+txt(170,132,'c · p','--ca'))}
+   ${L(4,poly('0,0 90,-120 -30,-210 -120,-90','--cb')+txt(-8,-100,'b²','--cb'))}
+   ${L(4,poly('0,0 90,0 90,250 0,250','--cb')+txt(45,132,'c · q','--cb'))}
+   ${txt(-12,8,'A')}${txt(264,8,'B')}${txt(100,-128,'C')}</svg>`;
+  story(host,'🎬 Der Kathetensatz als Bild',[
+    'Unser rechtwinkliges Dreieck mit dem rechten Winkel bei C.',
+    'Über der Kathete a bauen wir ein Quadrat: <b class="a">a²</b>.',
+    'Die Höhe teilt die Hypotenuse in <b class="b">q</b> und <b class="a">p</b>.',
+    'Das Rechteck mit den Seiten c und p ist <b>genauso groß</b> wie das rote Quadrat: <b class="a">a² = c · p</b>.',
+    'Links genauso: <b class="b">b² = c · q</b>. Beide Rechtecke zusammen sind c², und da ist der Pythagoras!'
+  ],svg,layers);
+}
+function storyHoehe(host){ /* q=16, p=4 in Einheiten von 14: h=8 */
+  const L=(from,inner)=>`<g class="fade" data-from="${from}">${inner}</g>`;
+  const svg=`<svg viewBox="-20 -135 320 380" role="img" aria-label="Höhensatz als Flächenbild">
+   ${poly('0,0 280,0 224,-112','--muted',.15)}
+   ${L(1,'<line x1="224" y1="0" x2="224" y2="-112" style="stroke:var(--ink);stroke-width:4"/>'+txt(236,-40,'h')+txt(112,-8,'q = 16','--cb')+txt(252,-8,'p = 4','--ca'))}
+   ${L(2,poly('112,0 224,0 224,-112 112,-112','--cc')+txt(168,-60,'h² = 64','--cc'))}
+   ${L(3,poly('224,0 280,0 280,224 224,224','--star',.45)+txt(252,116,'p·q'))}
+   ${txt(-10,6,'A')}${txt(292,6,'B')}${txt(224,-120,'C')}</svg>`;
+  story(host,'🎬 Der Höhensatz als Bild',[
+    'Das rechtwinklige Dreieck.',
+    'Die Höhe h steht senkrecht auf der Hypotenuse und teilt sie in q = 16 und p = 4.',
+    'Über der Höhe ein Quadrat: h² ist hier 64, also h = 8.',
+    'Das gelbe Rechteck hat die Seiten p = 4 und q = 16. Fläche: 4 · 16 = <b>64</b>. Genauso groß wie das Quadrat: <b>h² = p · q</b>. 🎉'
+  ],svg,layers);
+}
+const STORIES={pyth:storyPyth,kath:storyKath,hoehe:storyHoehe};
+const LOOK={grund:['--muted','M6 44 L6 8 L58 44 Z M6 34 h10 v10'],pyth:['--cc','M22 34 L22 16 L46 34 Z M22 34 h24 v18 h-24 Z M22 34 h-18 v-18 h18 Z'],kath:['--ca','M6 24 L58 24 L22 4 Z M22 24 v26 h36 v-26'],hoehe:['--cb','M4 44 L60 44 L44 8 Z M44 8 V44'],mix:['--star','M32 4 L39 20 L57 22 L43 34 L47 50 L32 42 L17 50 L21 34 L7 22 L25 20 Z'],text:['--ca','M10 48 h44 M44 48 V4 M16 48 L44 10'],figur:['--cc','M10 18 h30 v30 h-30 Z M10 18 l14 -12 h30 l-14 12 M54 6 v30 l-14 12']};
+const icon=id=>`<svg viewBox="0 0 64 56" aria-hidden="true"><path d="${LOOK[id][1]}" style="fill:var(${LOOK[id][0]});fill-opacity:.2;stroke:var(${LOOK[id][0]});stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round"/></svg>`;
+
+/* ---------- Lernprogramm ---------- */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const addDays=(a,n)=>{const d=new Date(a+'T00:00');d.setDate(d.getDate()+n);return iso(d);};
+S.done=S.done||{}; S.mins=S.mins||{};
+if(!S.planStart){S.planStart=today();}
+const worldTasks=id=>{const n=worldById(id).title.slice(4);return [
+  {key:id+':read',label:`${n}: Erklärung & Bilder ansehen`,min:8,go:()=>go({name:'world',id})},
+  ...[0,1,2].map(l=>({key:id+':'+l,label:`${n}: „${LEVELS[l]}“ mit mindestens 2 Sternen`,min:[6,8,10][l],auto:()=>best(id,l)>=2,go:()=>startRound(id,l)}))];};
+const STATIONS=()=>[
+  ['Start: Grundlagen',worldTasks('grund')],['Satz des Pythagoras',worldTasks('pyth')],['Kathetensatz',worldTasks('kath')],['Höhensatz',worldTasks('hoehe')],
+  ['Welcher Satz? Alles gemischt',worldTasks('mix')],['Textaufgaben',worldTasks('text')],['Profi: Figuren & Körper',worldTasks('figur')],
+  ['Vorbereitungsarbeit',[{key:'exam',label:'Probearbeit schreiben (mit Zettel und Stift)',min:45,auto:()=>!!S.examDone,go:()=>startExam()}]],
+  ['Fehler ausbügeln',[{key:'fix',label:'Alles unter 3 Sternen nochmal üben',min:20},{key:'formeln',label:'Die drei Formeln auswendig aufschreiben',min:5}]],
+  ['Kurz & entspannt',[{key:'sheet',label:'Merkzettel anschauen und Formeln einmal erklären',min:10},{key:'pack',label:'Taschenrechner, Geodreieck und Stifte einpacken',min:3},{key:'sleep',label:'Früh schlafen gehen 😴',min:0}]]
+];
+function plan(){
+  const st=STATIONS(), total=dayDiff(S.planStart,S.date), n=Math.max(1,Math.min(total,st.length));
+  return Array.from({length:n},(_,i)=>{const part=st.slice(Math.floor(i*st.length/n),Math.floor((i+1)*st.length/n));
+    return {date:addDays(S.planStart,i),title:part.map(x=>x[0]).join(' + '),tasks:part.flatMap(x=>x[1])};});
+}
+const isDone=t=>!!S.done[t.key]||!!(t.auto&&t.auto());
+function dateName(d){const n=dayDiff(today(),d);return n===0?'Heute':n===1?'Morgen':new Date(d+'T00:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});}
+function taskList(host,tasks){
+  tasks.forEach(t=>{const row=document.createElement('div');row.className='task'+(isDone(t)?' done':'');
+    row.innerHTML=`<input type="checkbox" aria-label="Erledigt: ${t.label}" ${isDone(t)?'checked':''} ${t.auto&&t.auto()?'disabled':''}><div class="grow">${t.label}<br><span class="muted">${t.min?'ca. '+t.min+' Min.':'Wichtig!'}</span></div>`;
+    row.querySelector('input').onchange=e=>{S.done[t.key]=e.target.checked;save();const y=scrollY;home();scrollTo(0,y);if(e.target.checked)confetti();};
+    if(t.go){const b=document.createElement('button');b.textContent='Los ▶';b.onclick=t.go;row.appendChild(b);}
+    host.appendChild(row);});
+}
+
+/* ---------- Lern-Timer ---------- */
+let timer={len:20,left:1200,end:0};
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function paintTimer(){
+  const run=!!timer.end, pill=$('timerPill');
+  pill.hidden=view.name==='home'||!run; pill.textContent='⏱ '+mmss(timer.left);
+  if(!$('ring')) return;
+  $('ring').style.setProperty('--p',100-timer.left/(timer.len*60)*100);
+  $('clock').textContent=mmss(timer.left);
+  $('tStart').textContent=run?'⏸ Pause':timer.left<timer.len*60?'▶ Weiter':'▶ Lernzeit starten';
+  $('tToday').textContent=`Heute schon ${S.mins[today()]||0} Minuten gelernt.`;
+}
+setInterval(()=>{ if(!timer.end) return; timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));
+  if(!timer.left){timer.end=0;S.mins[today()]=(S.mins[today()]||0)+timer.len;S.coins+=timer.len;save();confetti();timer.left=timer.len*60;
+    const m=document.createElement('p');m.className='tip pop';m.textContent=`⏰ Lernzeit geschafft! +${timer.len} Münzen. Mach 5 Minuten Pause.`;app.prepend(m);}
+  paintTimer();},500);
+$('timerPill').onclick=()=>go({name:'home'});
+
 /* ---------- Ansichten ---------- */
 let view={name:'home'}, round=null, gameStop=null;
 function go(v){ if(gameStop){gameStop();gameStop=null;} view=v; render(); window.scrollTo(0,0); }
@@ -365,44 +523,55 @@ const best=(id,l)=>S.stars[id+':'+l]||0;
 function render(){
   wallet(); $('homeBtn').hidden=view.name==='home';
   ({home,world,round:showRound,result,exam,examResult,game})[view.name]();
+  paintTimer();
 }
 
 function home(){
-  const days=Math.round((new Date(S.date+'T00:00')-new Date(new Date().toDateString()))/864e5);
-  app.innerHTML=`<h1>Pythagoras, Höhen&shy;satz, Katheten&shy;satz</h1>
-  <div class="card row" style="justify-content:space-between"><div><b style="font:800 1.4rem var(--display)">${days>1?'Noch '+days+' Tage bis zur Arbeit':days===1?'Morgen ist die Arbeit':days===0?'Heute ist die Arbeit. Viel Erfolg!':'Trag dein neues Datum ein'}</b></div>
-   <label class="row">Datum der Arbeit <input type="date" id="examDate" value="${S.date}"></label></div>
-  <div class="card"><h2>Zieh an den Reglern</h2><div id="demo"></div>
-   <div class="grid"><label><b class="a">a</b><input type="range" id="ra" min="2" max="10" value="3"></label><label><b class="b">b</b><input type="range" id="rb" min="2" max="10" value="4"></label></div><div class="formula" id="demoF"></div></div>
-  <h2 style="margin-top:24px">Deine Lernwelten</h2><div class="grid" id="worlds"></div>
+  const days=dayDiff(today(),S.date), P=plan();
+  const all=P.flatMap(d=>d.tasks), ready=all.filter(isDone).length, pct=Math.round(ready/all.length*100);
+  let now=P.findIndex(d=>!d.tasks.every(isDone)); const fin=now<0; if(fin) now=P.length-1;
+  const say=days<0?'Die Arbeit ist vorbei. Trag das nächste Datum ein, wenn du weiter üben willst.':days===0?'Heute ist es so weit. Du hast geübt, du kannst das! 🍀':fin?'WOW, alles abgehakt! Du bist bereit. 🏆':pct===0?'Hi, ich bin Pyto! Wir fangen klein an. Tipp unten bei „Jetzt dran“ auf „Los“.':pct<50?'Stark, du bist unterwegs! Mach bei „Jetzt dran“ weiter.':'Mehr als die Hälfte geschafft. Endspurt! 🚀';
+  app.innerHTML=`<section class="hero"><div><h1>Deine Mathearbeit</h1>
+    ${days>0?`<div>Du hast noch</div><div class="days">${days} ${days===1?'Tag':'Tage'}</div><div>Zeit zum Lernen.</div>`:days===0?'<div class="days">Heute!</div>':''}
+    <label>Datum <input type="date" id="examDate" value="${S.date}"></label></div>${mascot}<div class="bubble">${say}</div></section>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>So bereit bist du</b><b>${pct} %</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+  <div class="grid"><div class="card" style="margin:0"><h2>🎯 Jetzt dran</h2><p class="muted">Tag ${now+1}: ${P[now].title} · ca. ${P[now].tasks.reduce((x,t)=>x+t.min,0)} Minuten</p><div id="todayList"></div></div>
+    <div class="card timer" style="margin:0"><h2>⏱ Lern-Timer</h2><div class="ring" id="ring" style="--p:0"><b id="clock"></b></div>
+     <div class="row" style="justify-content:center">${[10,20,30].map(m=>`<button type="button" data-min="${m}" aria-pressed="${timer.len===m}" class="${timer.len===m?'primary':''}">${m} Min</button>`).join('')}</div>
+     <button class="primary" id="tStart"></button><span class="muted" id="tToday"></span><span class="muted">Handy weg, Zettel raus, los geht's.</span></div></div>
+  <h2 style="margin-top:28px">🗺️ Dein Lernprogramm</h2><ol class="path" id="path"></ol>
+  <h2 style="margin-top:28px">📚 Lernwelten</h2><div class="grid" id="worlds"></div>
   <div class="grid" style="margin-top:12px"><button class="world" id="examBtn"><b>📝 Probearbeit</b><span>12 Aufgaben wie in echt, mit Punkten und Note</span></button>
    <button class="world" id="gameBtn"><b>🎮 Belohnungsspiel</b><span>Sternenfänger, 30 Sekunden für 15 Münzen</span></button></div>
-  <div class="card"><h2>Lernplan</h2><ol><li>Welt 1 und 2 (Grundlagen, Pythagoras)</li><li>Welt 3 (Kathetensatz)</li><li>Welt 4 (Höhensatz)</li><li>Welt 5 (gemischt)</li><li>Welt 6 (Textaufgaben)</li><li>Welt 7 (Profi)</li><li>Probearbeit, dann alles wiederholen, was noch keine 3 Sterne hat</li></ol>
-   <p class="muted">Lieber jeden Tag 20 Minuten als alles am letzten Abend. Deine Sterne werden in diesem Browser gespeichert.</p></div>`;
-  WORLDS.forEach(w=>{const b=document.createElement('button');b.className='world';
-    const avg=[0,1,2].reduce((s,l)=>s+best(w.id,l),0)/3;
-    b.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>${starHTML(Math.floor(avg*2)/2)}`;
+  <div class="card"><h2>✨ Merkzettel</h2><div class="formula"><span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span></div><div class="formula"><span class="a">a² = c · p</span> &nbsp; <span class="b">b² = c · q</span></div><div class="formula">h² = <span class="a">p</span> · <span class="b">q</span></div></div>
+  <div class="card"><h2>🧠 So lernst du richtig</h2><ol><li><b>Erst Bilder ansehen</b>, dann rechnen.</li><li><b>20 Minuten lernen, 5 Minuten Pause.</b></li><li><b>Immer eine Skizze</b> zeichnen und den rechten Winkel markieren.</li><li><b>Fehler sind gut:</b> Lies den Lösungsweg oder frag Claude.</li><li><b>Erklär es jemandem.</b> Wenn du es erklären kannst, hast du es verstanden.</li></ol></div>`;
+  taskList($('todayList'),P[now].tasks);
+  P.forEach((d,i)=>{const ok=d.tasks.every(isDone), li=document.createElement('li');
+    li.className=ok?'done':i===now?'now':'';
+    li.innerHTML=`<span class="node">${ok?'✓':i+1}</span><details id="day${i}"><summary>${dateName(d.date)} · ${d.title}</summary><span class="muted">${d.tasks.filter(isDone).length} von ${d.tasks.length} erledigt · ca. ${d.tasks.reduce((x,t)=>x+t.min,0)} Minuten</span></details>`;
+    taskList(li.querySelector('details'),d.tasks);$('path').appendChild(li);});
+  const goal=document.createElement('li');goal.innerHTML=`<span class="node">🏁</span><details><summary>${dateName(S.date)} · Die Mathearbeit</summary><p>Lies jede Aufgabe zweimal, fang mit der leichtesten an und schreib immer einen Antwortsatz. Viel Erfolg!</p></details>`;$('path').appendChild(goal);
+  WORLDS.forEach(w=>{const b=document.createElement('button');b.className='world tile';b.style.borderTopColor=`var(${LOOK[w.id][0]})`;
+    const avg=[0,1,2].reduce((x,l)=>x+best(w.id,l),0)/3;
+    b.innerHTML=`${icon(w.id)}<b>${w.title}</b><span>${w.sub}</span>${starHTML(Math.floor(avg*2)/2)}`;
     b.onclick=()=>go({name:'world',id:w.id}); $('worlds').appendChild(b);});
-  $('examDate').onchange=e=>{if(e.target.value){S.date=e.target.value;save();home();}};
+  $('examDate').onchange=e=>{if(e.target.value){S.date=e.target.value;S.planStart=today();save();home();}};
   $('examBtn').onclick=startExam; $('gameBtn').onclick=()=>go({name:'game'});
-  const demo=()=>{const a=+$('ra').value,b=+$('rb').value,c2=a*a+b*b;
-    /* Dreieck mit Quadraten über allen Seiten */
-    const C=[0,0],B=[a,0],A=[0,-b],pts=P=>P.map(p=>p.join(',')).join(' ');
-    const qa=[C,B,[a,a],[0,a]], qb=[A,C,[-b,0],[-b,-b]], qc=[B,A,[b,-b-a],[a+b,-a]];
-    const all=[...qa,...qb,...qc], xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
-    const x0=Math.min(...xs)-.5,y0=Math.min(...ys)-.5,w=Math.max(...xs)-x0+.5,h=Math.max(...ys)-y0+.5, fs=w/22;
-    const poly=(P,col,txt)=>{const m=[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length];return `<polygon points="${pts(P)}" style="fill:var(${col});fill-opacity:.2;stroke:var(${col});stroke-width:${w/200}"/><text x="${m[0]}" y="${m[1]+fs/3}" text-anchor="middle" style="font-size:${fs}px;fill:var(${col})">${txt}</text>`;};
-    $('demo').innerHTML=`<svg viewBox="${x0} ${y0} ${w} ${h}" style="width:100%;max-height:320px" role="img" aria-label="Quadrate über den drei Seiten">${poly(qa,'--ca','a² = '+a*a)}${poly(qb,'--cb','b² = '+b*b)}${poly(qc,'--cc','c² = '+c2)}<polygon points="${pts([A,B,C])}" style="fill:var(--card);stroke:var(--ink);stroke-width:${w/200}"/></svg>`;
-    $('demoF').innerHTML=`<span class="a">${a*a}</span> + <span class="b">${b*b}</span> = <span class="c">${c2}</span> → <span class="c">c ${Number.isInteger(sq(c2))?'=':'≈'} ${f(sq(c2))}</span>`;};
-  $('ra').oninput=$('rb').oninput=demo; demo();
+  app.querySelectorAll('[data-min]').forEach(btn=>btn.onclick=()=>{timer={len:+btn.dataset.min,left:btn.dataset.min*60,end:0};const y=scrollY;home();scrollTo(0,y);});
+  $('tStart').onclick=()=>{ if(timer.end){timer.end=0;} else timer.end=Date.now()+timer.left*1000; paintTimer();};
+  paintTimer();
 }
 
 function world(){
   const w=worldById(view.id);
   app.innerHTML=`<h1>${w.title}</h1>
-  <div class="card"><h2>Üben</h2><div class="grid" id="lv"></div><p class="muted">8 Aufgaben. Ohne Fehler: 3 Sterne, jeder Fehler kostet einen halben. Falsche Aufgaben kommen am Ende nochmal. Die Zahlen sind jedes Mal neu.</p></div>
-  <div class="card"><h2>Erklärung</h2>${w.text}<h3>Häufige Fragen</h3>${w.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
-  <div class="card" id="askCard"><h2>Stell deine Frage</h2></div>`;
+  <div id="storyHost"></div>
+  <div class="card"><h2>Erklärung</h2>${w.text}<h3>Häufige Fragen</h3>${w.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}<button type="button" id="readBtn"></button></div>
+  <div class="card" id="askCard"><h2>🙋 Stell deine Frage</h2></div>
+  <div class="card"><h2>✏️ Jetzt üben</h2><div class="grid" id="lv"></div><p class="muted">8 Aufgaben. Ohne Fehler: 3 Sterne, jeder Fehler kostet einen halben. Falsche Aufgaben kommen am Ende nochmal. Die Zahlen sind jedes Mal neu.</p></div>`;
+  if(STORIES[w.id]) STORIES[w.id]($('storyHost'));
+  const mark=()=>{$('readBtn').textContent=S.done[w.id+':read']?'✓ Verstanden (abgehakt)':'Verstanden! Abhaken';};
+  $('readBtn').onclick=()=>{S.done[w.id+':read']=!S.done[w.id+':read'];save();mark();if(S.done[w.id+':read'])confetti();};mark();
   LEVELS.forEach((n,l)=>{const b=document.createElement('button');b.className='world';
     b.innerHTML=`<b>${n}</b>${starHTML(best(w.id,l))}`;b.onclick=()=>startRound(w.id,l);$('lv').appendChild(b);});
   askBox($('askCard'),w.id,'Die Erklärseite '+w.title+': '+plain(w.text));
@@ -478,6 +647,7 @@ function result(){
   if($('up')) $('up').onclick=()=>startRound(v.id,v.l+1);
   $('back').onclick=()=>go({name:'world',id:v.id});
   $('play').onclick=()=>go({name:'game'});
+  if(v.stars===3) confetti();
 }
 
 /* ---------- Probearbeit ---------- */
@@ -508,7 +678,7 @@ function exam(){
     const open=ex.answers.filter(a=>!a).length;
     if(open&&!sure){sure=true;$('examNote').textContent=`${open} Aufgaben sind noch leer. Nochmal drücken zum Abgeben.`;return;}
     ex.end=Date.now(); ex.got=ex.tasks.reduce((s,t,i)=>s+(ex.answers[i]&&isRight(t,ex.answers[i])?t.pts:0),0);
-    S.coins+=ex.got;save();go({name:'examResult'});
+    S.coins+=ex.got;S.examDone=true;save();go({name:'examResult'});
   };
 }
 function examResult(){
@@ -555,8 +725,8 @@ function game(){
 
 /* ---------- Start (Zustand bleibt beim Neuladen einer neuen Version erhalten) ---------- */
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot) hot.snapshot(()=>({view,round,ex,chats}));
-function start(d){ if(d&&d.view){view=d.view;round=d.round;ex=d.ex;Object.assign(chats,d.chats||{});} render(); }
+if(hot&&hot.snapshot) hot.snapshot(()=>({view,round,ex,chats,timer}));
+function start(d){ if(d&&d.view){view=d.view;round=d.round;ex=d.ex;timer=d.timer||timer;Object.assign(chats,d.chats||{});} render(); }
 hot&&hot.ready?hot.ready(start):start((hot&&hot.data)||{});
 </script>
 </body>
