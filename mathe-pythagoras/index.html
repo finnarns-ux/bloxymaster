@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Pythagoras-Trainer Klasse 9</title>
+<meta name="claude:search" content="Lernseite für die Mathearbeit in Klasse 9 zu Satz des Pythagoras, Kathetensatz und Höhensatz. Mit Erklärungen, Frage-Box, Übungen in drei Stufen, Textaufgaben, Sternen, Münzen, Belohnungsspiel und Probearbeit. Lern-App im Karopapier-Stil.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: Karopapier-Heft. Startseite = Lernplan-Karte, jede Welt = Erklärung -> Fragen -> Übungen. a/b/c haben überall dieselbe Farbe. */
+:root{
+  --paper:#f3f6fb; --grid:#dbe4f2; --card:#ffffff; --ink:#17223b; --muted:#56617d; --line:#c9d4e8;
+  --ca:#c8432b; --cb:#0f7b65; --cc:#3b4cca; --star:#f2a900; --good:#0f7b45; --bad:#b92b27;
+  --goodbg:#e2f5e9; --badbg:#fdeae8; --on:#ffffff;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101627; --grid:#1c2540; --card:#182039; --ink:#eaf0ff; --muted:#a4b0d0; --line:#30395c;
+  --ca:#ff8a72; --cb:#4fd1b0; --cc:#97a6ff; --star:#ffc53d; --good:#6ee7a0; --bad:#ff8d86;
+  --goodbg:#123524; --badbg:#42191d; --on:#101627; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#101627; --grid:#1c2540; --card:#182039; --ink:#eaf0ff; --muted:#a4b0d0; --line:#30395c;
+  --ca:#ff8a72; --cb:#4fd1b0; --cc:#97a6ff; --star:#ffc53d; --good:#6ee7a0; --bad:#ff8d86;
+  --goodbg:#123524; --badbg:#42191d; --on:#101627; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:17px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px;z-index:-1}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:800}
+h2{font-size:1.5rem;font-weight:800} h3{font-size:1.15rem;font-weight:600;margin-top:1.2em}
+p{margin:.5em 0}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.wallet{display:flex;gap:8px;font-weight:700}
+.pill{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 16px;font-weight:700}
+button:hover:not(:disabled){border-color:var(--cc)}
+button:disabled{cursor:default;opacity:.65}
+button.primary{background:var(--cc);border-color:var(--cc);color:var(--on)}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+input,textarea{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.world{text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 16px}
+.world b{font:800 1.15rem/1.2 var(--display)}
+.world span{color:var(--muted);font-weight:400;font-size:.92rem}
+.stars{display:inline-block;position:relative;letter-spacing:2px;color:var(--line);white-space:nowrap;line-height:1}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;color:var(--star);font-style:normal}
+.big{font-size:3.4rem}
+.formula{font:800 1.5rem/1.4 var(--display);text-align:center;border:2px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.a{color:var(--ca)} .b{color:var(--cb)} .c{color:var(--cc)}
+.ex{border-left:5px solid var(--cc);padding:2px 0 2px 14px;margin:12px 0}
+.warn{background:var(--badbg);border-radius:12px;padding:10px 14px}
+.tip{background:var(--goodbg);border-radius:12px;padding:10px 14px}
+svg{display:block;margin:8px auto;max-width:100%;height:auto;fill:var(--ink)}
+svg text{font:700 15px var(--body)}
+.tablewrap{overflow-x:auto} table{border-collapse:collapse;width:100%} td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.dot{height:10px;flex:1;min-width:14px;border-radius:9px;background:var(--line)}
+.dot.ok{background:var(--good)} .dot.no{background:var(--bad)} .dot.now{background:var(--cc)}
+.q{font-size:1.15rem}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choices button{text-align:left;font-weight:400}
+.choices button.right{background:var(--goodbg);border-color:var(--good);opacity:1}
+.choices button.wrong{background:var(--badbg);border-color:var(--bad);opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px}
+.fb.ok{background:var(--goodbg)} .fb.no{background:var(--badbg)}
+.fb ol{margin:6px 0;padding-left:22px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;padding:10px 14px;margin:8px 0;border:2px solid var(--line)}
+.msg.me{margin-left:12%;border-color:var(--cc)}
+.muted{color:var(--muted);font-size:.93rem}
+details{margin:8px 0} summary{cursor:pointer;font-weight:700}
+canvas{display:block;width:100%;max-width:480px;margin:10px auto;border:2px solid var(--line);border-radius:14px;touch-action:none;background:var(--card)}
+label input[type=range]{width:100%;padding:0}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="homeBtn">← Übersicht</button>
+    <div class="wallet"><span class="pill" id="starCount"></span><span class="pill" id="coinCount"></span></div>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $ = id => document.getElementById(id);
+const app = $('app');
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = arr => arr[rnd(0,arr.length-1)];
+const shuffle = arr => { const x=arr.slice(); for(let i=x.length-1;i>0;i--){const j=rnd(0,i);[x[i],x[j]]=[x[j],x[i]];} return x; };
+const r2 = x => Math.round((x+Number.EPSILON)*100)/100;
+const f = x => String(r2(x)).replace('.',',');
+const sq = Math.sqrt;
+const plain = h => h.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- Speicher ---------- */
+const KEY='pytha9';
+let S={coins:0,stars:{},date:'2027-01-11'};
+try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} wallet(); };
+const starHTML = (n,cls='') => `<span class="stars ${cls}" role="img" aria-label="${f(n)} von 3 Sternen">★★★<i style="width:${n/3*100}%">★★★</i></span>`;
+function wallet(){
+  const total=Object.values(S.stars).reduce((a,b)=>a+b,0);
+  $('starCount').textContent='★ '+f(total); $('coinCount').textContent='🪙 '+S.coins;
+}
+
+/* ---------- Zeichnungen ---------- */
+/* Rechtwinkliges Dreieck: rechter Winkel bei C, Hypotenuse c unten. q = AD (links), p = DB (rechts). */
+function fig(p,q,lab={},opt={}){
+  const c=p+q, h=sq(p*q);
+  const s=Math.min(340/c, 190/h), W=c*s, H=h*s;
+  const ox=(420-W)/2, oy=26+H;
+  const A=[ox,oy], B=[ox+W,oy], C=[ox+q*s,oy-H], D=[ox+q*s,oy];
+  const t=(x,y,txt,col='var(--ink)',anchor='middle')=>txt?`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${col}">${txt}</text>`:'';
+  const line=(P,Q,col,extra='')=>`<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" style="stroke:${col};stroke-width:4;stroke-linecap:round" ${extra}/>`;
+  const u=(P)=>{const dx=P[0]-C[0],dy=P[1]-C[1],l=Math.hypot(dx,dy);return [dx/l,dy/l];};
+  const ua=u(A), ub=u(B), k=16;
+  let o=`<svg viewBox="0 0 420 ${oy+62}" width="420" role="img" aria-label="Skizze eines rechtwinkligen Dreiecks">`;
+  o+=line(A,B,'var(--cc)')+line(A,C,'var(--cb)')+line(B,C,'var(--ca)');
+  o+=`<path d="M${C[0]+ua[0]*k} ${C[1]+ua[1]*k} L${C[0]+(ua[0]+ub[0])*k} ${C[1]+(ua[1]+ub[1])*k} L${C[0]+ub[0]*k} ${C[1]+ub[1]*k}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+  if(opt.h!==false){
+    o+=line(C,D,'var(--muted)','stroke-dasharray="6 5"');
+    o+=`<path d="M${D[0]} ${D[1]-12} h12 v12" style="fill:none;stroke:var(--muted)"/>`;
+    o+=t(D[0]+(p<q?-7:7),D[1]-H*0.38,lab.h,'var(--ink)',p<q?'end':'start');
+    o+=t((A[0]+D[0])/2,oy+20,lab.q,'var(--cb)')+t((D[0]+B[0])/2,oy+20,lab.p,'var(--ca)');
+  }
+  o+=t((A[0]+C[0])/2-8,(A[1]+C[1])/2-6,lab.b,'var(--cb)','end')+t((B[0]+C[0])/2+8,(B[1]+C[1])/2-6,lab.a,'var(--ca)','start');
+  o+=t(ox+W/2,oy+(opt.h===false?22:44),lab.c,'var(--cc)');
+  const v=opt.v||['A','B','C'];
+  o+=t(A[0]-12,A[1]+6,v[0])+t(B[0]+12,B[1]+6,v[1])+t(C[0],C[1]-9,v[2]);
+  return o+'</svg>';
+}
+const figAB=(a,b,lab)=>{const c=sq(a*a+b*b);return fig(a*a/c,b*b/c,lab,{h:false});};
+
+/* ---------- Aufgaben-Bausteine ---------- */
+const num=(q,ans,unit,steps,hint)=>({type:'num',q,ans,unit,steps,hint});
+const mc=(q,right,wrongs,steps,hint)=>({type:'mc',q,right,options:shuffle([right,...wrongs]),steps,hint});
+const TRIPLES=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[7,24,25],[12,16,20],[20,21,29],[10,24,26],[15,20,25],[9,40,41],[12,35,37]];
+const HT=[[4,9,6],[2,8,4],[3,12,6],[1,4,2],[9,16,12],[4,16,8],[5,20,10],[8,18,12],[4,25,10],[2,18,6]]; /* p,q,h */
+const KT=[[25,9,15],[25,16,20],[9,4,6],[16,9,12],[8,2,4],[12,3,6],[50,18,30],[36,4,12],[18,8,12],[20,5,10]]; /* c,p,a */
+const cm=' cm';
+
+/* ---------- Grundlagen ---------- */
+function g_hyp(){
+  const names=pick([['x','y','z'],['u','v','w'],['k','l','m'],['r','s','t']]);
+  const [h,k1,k2]=shuffle(names);
+  return mc(`In einem rechtwinkligen Dreieck mit den Seiten ${names.join(', ')} liegt die Seite <b>${h}</b> gegenüber dem rechten Winkel. Welche Gleichung stimmt?`,
+    `${k1}² + ${k2}² = ${h}²`,[`${h}² + ${k1}² = ${k2}²`,`${h}² + ${k2}² = ${k1}²`,`${k1} + ${k2} = ${h}`],
+    [`${h} liegt dem rechten Winkel gegenüber, ist also die Hypotenuse.`,`Die Quadrate der beiden Katheten ergeben zusammen das Hypotenusenquadrat.`],'Die Hypotenuse steht allein auf einer Seite.');
+}
+function g_root(){
+  if(Math.random()<.5){const n=rnd(11,25);return num(`Berechne √${n*n}`,n,'',[`${n} · ${n} = ${n*n}, also √${n*n} = ${n}.`],'Quadratzahlen bis 25² solltest du kennen.');}
+  const n=rnd(20,150);return num(`Berechne √${n} auf 2 Nachkommastellen.`,sq(n),'',[`√${n} ≈ ${f(sq(n))}`],'Taschenrechner benutzen und runden.');
+}
+function g_trap(){
+  return mc(...pick([
+    ['Was ist √(9² + 12²)?','15',['21','225','10,5'],['9² + 12² = 81 + 144 = 225','√225 = 15. Die Wurzel darf man nicht einzeln aus jedem Summanden ziehen!']],
+    ['Stelle a² + b² = c² nach a um.','a = √(c² − b²)',['a = c − b','a = √(c² + b²)','a = c² − b²'],['a² = c² − b²','Dann die Wurzel aus der ganzen Differenz ziehen.']],
+    ['Welche Seite ist in einem rechtwinkligen Dreieck immer die längste?','die Hypotenuse',['die Höhe','die Ankathete','das ist immer verschieden'],['Die Hypotenuse liegt dem größten Winkel (90°) gegenüber.']],
+    ['Was sind p und q?','die zwei Teile der Hypotenuse, in die die Höhe sie teilt',['die beiden Katheten','die zwei Teile der Höhe','die spitzen Winkel'],['Die Höhe auf c trifft c in einem Punkt und teilt sie in p und q. Also p + q = c.']]
+  ]));
+}
+/* ---------- Pythagoras ---------- */
+function py_hypEasy(){const [a,b,c]=pick(TRIPLES);return num(`Berechne die Hypotenuse c.${figAB(a,b,{a:'a = '+a,b:'b = '+b,c:'c = ?'})}`,c,cm,[`c² = a² + b² = ${a*a} + ${b*b} = ${c*c}`,`c = √${c*c} = ${c} cm`],'Gesucht ist die längste Seite: addieren.');}
+function py_legEasy(){const [a,b,c]=pick(TRIPLES);return num(`c = ${c} cm, a = ${a} cm. Berechne die Kathete b.${figAB(a,b,{a:'a = '+a,b:'b = ?',c:'c = '+c})}`,b,cm,[`b² = c² − a² = ${c*c} − ${a*a} = ${b*b}`,`b = ${b} cm`],'Gesucht ist eine Kathete: subtrahieren.');}
+function py_dec(){
+  const a=rnd(21,95)/10,b=rnd(21,95)/10;
+  if(Math.random()<.5){const c=sq(a*a+b*b);return num(`a = ${f(a)} cm, b = ${f(b)} cm, γ = 90°. Berechne c.`,c,cm,[`c = √(${f(a)}² + ${f(b)}²) = √${f(a*a+b*b)}`,`c ≈ ${f(c)} cm`],'c liegt gegenüber von γ.');}
+  const c=a+rnd(12,60)/10,x=sq(c*c-a*a);return num(`a = ${f(a)} cm, c = ${f(c)} cm, γ = 90°. Berechne b.`,x,cm,[`b = √(${f(c)}² − ${f(a)}²) = √${f(c*c-a*a)}`,`b ≈ ${f(x)} cm`],'c ist die Hypotenuse.');
+}
+function py_other(){
+  const a=rnd(4,12),c=a+rnd(3,9),x=sq(c*c-a*a);
+  return num(`Dreieck PQR hat den rechten Winkel bei <b>P</b>. Es ist QR = ${c} cm und PQ = ${a} cm. Wie lang ist PR?`,x,cm,[`Rechter Winkel bei P → Hypotenuse ist QR.`,`PR² = QR² − PQ² = ${c*c} − ${a*a} = ${c*c-a*a}`,`PR ≈ ${f(x)} cm`],'Welche Seite liegt gegenüber von P?');
+}
+function py_conv(){
+  const [a,b,c]=pick(TRIPLES), right=Math.random()<.5, cc=right?c:c+pick([-1,1]);
+  return mc(`Ist das Dreieck mit den Seiten ${a} cm, ${b} cm und ${cc} cm rechtwinklig?`,right?'Ja, es ist rechtwinklig.':'Nein, es ist nicht rechtwinklig.',[right?'Nein, es ist nicht rechtwinklig.':'Ja, es ist rechtwinklig.'],
+    [`Umkehrung des Satzes: Längste Seite prüfen.`,`${a}² + ${b}² = ${a*a+b*b} und ${cc}² = ${cc*cc}`,right?'Beide gleich → rechtwinklig.':'Nicht gleich → nicht rechtwinklig.'],'Rechne a² + b² und vergleiche mit dem Quadrat der längsten Seite.');
+}
+/* ---------- Kathetensatz ---------- */
+function k_name(){
+  return mc(...pick([
+    [`Welche Gleichung ist der Kathetensatz für a?${fig(9,16,{a:'a',b:'b',c:'c',p:'p',q:'q',h:'h'})}`,'a² = c · p',['a² = c · q','a² = p · q','a = c · p'],['a liegt über dem Abschnitt p, also a² = c · p.']],
+    [`Welche Gleichung ist der Kathetensatz für b?${fig(9,16,{a:'a',b:'b',c:'c',p:'p',q:'q',h:'h'})}`,'b² = c · q',['b² = c · p','b² = p · q','b² = a · q'],['b liegt über dem Abschnitt q, also b² = c · q.']],
+    [`Rechter Winkel bei R. Die Höhe von R trifft PQ im Punkt F. Welche Gleichung stimmt?${fig(9,14,{},{v:['P','Q','R']})}`,'PR² = PQ · PF',['PR² = PQ · FQ','PR² = PF · FQ','QR² = PQ · PF'],['Kathete PR: ihr Nachbarabschnitt auf der Hypotenuse ist PF (beide beginnen bei P).']]
+  ]));
+}
+function k_a(){const [c,p,a]=pick(KT);return num(`Berechne die Kathete a.${fig(p,c-p,{a:'a = ?',c:'c = '+c,p:'p = '+p})}`,a,cm,[`a² = c · p = ${c} · ${p} = ${c*p}`,`a = √${c*p} = ${a} cm`],'Kathete² = Hypotenuse · anliegender Abschnitt');}
+function k_p(){const [c,p,a]=pick(KT);return num(`a = ${a} cm, c = ${c} cm. Berechne den Abschnitt p.`,p,cm,[`a² = c · p → p = a² : c`,`p = ${a*a} : ${c} = ${p} cm`],'Kathetensatz nach p umstellen.');}
+function k_dec(){const q=rnd(15,80)/10,p=rnd(15,80)/10,c=p+q,b=sq(c*q);return num(`p = ${f(p)} cm, q = ${f(q)} cm. Berechne die Kathete b.`,b,cm,[`Erst c = p + q = ${f(c)} cm`,`b² = c · q = ${f(c)} · ${f(q)} = ${f(c*q)}`,`b ≈ ${f(b)} cm`],'Zuerst brauchst du c.');}
+function k_chain(){const a=rnd(5,11),p=rnd(2,a-2),c=a*a/p,q=c-p,b=sq(c*q);return num(`a = ${a} cm und p = ${p} cm. Berechne die Kathete b.`,b,cm,[`c = a² : p = ${a*a} : ${p} ≈ ${f(c)} cm`,`q = c − p ≈ ${f(q)} cm`,`b = √(c · q) ≈ ${f(b)} cm (ohne Zwischenrunden rechnen)`],'Drei Schritte: c, dann q, dann b.');}
+/* ---------- Höhensatz ---------- */
+function h_name(){
+  return mc(...pick([
+    ['Wie lautet der Höhensatz?','h² = p · q',['h² = c · p','h = p · q','h² = p² + q²'],['Das Quadrat über der Höhe ist so groß wie das Rechteck aus den Abschnitten p und q.']],
+    [`Rechter Winkel bei C. Die Höhe CD teilt AB. Welche Gleichung stimmt?${fig(10,14,{},{v:['A','B','C']})}`,'CD² = AD · DB',['CD² = AB · AD','CD² = AC · BC','AD² = CD · DB'],['AD = q und DB = p, CD = h.']]
+  ]));
+}
+function h_h(){const [p,q,h]=pick(HT);return num(`Berechne die Höhe h.${fig(p,q,{h:'h = ?',p:'p = '+p,q:'q = '+q})}`,h,cm,[`h² = p · q = ${p} · ${q} = ${p*q}`,`h = ${h} cm`],'Höhe² = p · q');}
+function h_q(){const [p,q,h]=pick(HT);return num(`h = ${h} cm, p = ${p} cm. Berechne q.`,q,cm,[`q = h² : p = ${h*h} : ${p} = ${q} cm`],'Höhensatz nach q umstellen.');}
+function h_dec(){const p=rnd(15,90)/10,q=rnd(15,90)/10,h=sq(p*q);return num(`p = ${f(p)} m, q = ${f(q)} m. Berechne die Höhe h.`,h,' m',[`h = √(${f(p)} · ${f(q)}) = √${f(p*q)}`,`h ≈ ${f(h)} m`],'Erst multiplizieren, dann Wurzel.');}
+function h_area(){const h=rnd(4,12),p=rnd(2,9),q=h*h/p,A=(p+q)*h/2;return num(`In einem rechtwinkligen Dreieck ist h = ${h} cm und p = ${p} cm. Berechne den Flächeninhalt.`,A,' cm²',[`q = h² : p ≈ ${f(q)} cm`,`c = p + q ≈ ${f(p+q)} cm`,`A = ½ · c · h ≈ ${f(A)} cm²`],'Für die Fläche brauchst du c und h.');}
+function h_rect(){const a=rnd(8,20),b=rnd(2,7),s=sq(a*b);return num(`Ein Rechteck ist ${a} cm lang und ${b} cm breit. Mit dem Höhensatz konstruiert man ein flächengleiches Quadrat. Wie lang ist dessen Seite?`,s,cm,[`p = ${a}, q = ${b}; dann ist h² = p · q`,`h = √${a*b} ≈ ${f(s)} cm`],'Die Quadratseite ist die Höhe h.');}
+/* ---------- Mix ---------- */
+function m_which(){
+  return mc(...pick([
+    ['Gegeben: p und q. Gesucht: h. Welcher Satz passt direkt?','Höhensatz',['Kathetensatz','Satz des Pythagoras'],['Nur h, p, q → Höhensatz.']],
+    ['Gegeben: c und q. Gesucht: b. Welcher Satz passt direkt?','Kathetensatz',['Höhensatz','Satz des Pythagoras'],['Kathete, Hypotenuse, Abschnitt → Kathetensatz.']],
+    ['Gegeben: a und b. Gesucht: c. Welcher Satz passt direkt?','Satz des Pythagoras',['Höhensatz','Kathetensatz'],['Nur die drei Seiten → Pythagoras.']],
+    ['Gegeben: h und p. Gesucht: a. Welcher Satz passt direkt?','Satz des Pythagoras im Teildreieck',['Höhensatz','Kathetensatz'],['h, p, a bilden selbst ein rechtwinkliges Dreieck: a² = h² + p².']],
+    ['Gegeben: a und p. Gesucht: c. Welcher Satz passt direkt?','Kathetensatz',['Höhensatz','Satz des Pythagoras'],['a² = c · p → c = a² : p']]
+  ]));
+}
+function m_full(){
+  const p=rnd(2,12),q=rnd(2,12),c=p+q,h=sq(p*q),a=sq(c*p),b=sq(c*q),A=c*h/2;
+  const [want,val,st]=pick([['a',a,[`c = ${c} cm`,`a = √(c · p) = √${c*p} ≈ ${f(a)} cm`]],['b',b,[`c = ${c} cm`,`b = √(c · q) = √${c*q} ≈ ${f(b)} cm`]],['den Umfang u',a+b+c,[`c = ${c}, a = √${c*p} ≈ ${f(a)}, b = √${c*q} ≈ ${f(b)}`,`u = a + b + c ≈ ${f(a+b+c)} cm`]]]);
+  return num(`p = ${p} cm, q = ${q} cm. Berechne ${want}.${fig(p,q,{p:'p = '+p,q:'q = '+q,a:'a',b:'b',h:'h'})}`,val,cm,st,'Zuerst c = p + q.');
+}
+function m_hp(){const h=rnd(4,11),p=rnd(3,9),a=sq(h*h+p*p),c=p+h*h/p,b=sq(c*(c-p));
+  return num(`h = ${h} cm, p = ${p} cm. Berechne die Kathete b.${fig(p,h*h/p,{h:'h = '+h,p:'p = '+p,b:'b = ?'})}`,b,cm,[`q = h² : p ≈ ${f(h*h/p)} cm`,`b = √(h² + q²) ≈ ${f(b)} cm`],'Erst q mit dem Höhensatz.');}
+function m_ch(){const [a,b,c]=pick(TRIPLES),h=a*b/c;return num(`Ein rechtwinkliges Dreieck hat a = ${a} cm und b = ${b} cm. Wie lang ist die Höhe h auf der Hypotenuse?`,h,cm,[`c = √(${a*a} + ${b*b}) = ${c} cm`,`Fläche auf zwei Arten: a · b = c · h`,`h = ${a*b} : ${c} ≈ ${f(h)} cm`],'Die Fläche ist ½ab und auch ½ch.');}
+/* ---------- Textaufgaben ---------- */
+function t_ladder(){const l=rnd(40,80)/10,d=rnd(10,22)/10,h=sq(l*l-d*d);return num(`Eine ${f(l)} m lange Leiter lehnt an einer Hauswand. Ihr Fuß steht ${f(d)} m von der Wand entfernt. In welcher Höhe berührt sie die Wand?`,h,' m',[`Die Leiter ist die Hypotenuse.`,`h = √(${f(l)}² − ${f(d)}²) ≈ ${f(h)} m`],'Wand und Boden bilden den rechten Winkel.');}
+function t_tv(){const [w,h]=pick([[88.6,49.8],[121.8,68.5],[110.7,62.3],[143.9,80.9]]),d=sq(w*w+h*h);return num(`Ein Fernseher ist ${f(w)} cm breit und ${f(h)} cm hoch. Wie viel <b>Zoll</b> hat die Bildschirmdiagonale? (1 Zoll = 2,54 cm)`,d/2.54,' Zoll',[`d = √(${f(w)}² + ${f(h)}²) ≈ ${f(d)} cm`,`${f(d)} : 2,54 ≈ ${f(d/2.54)} Zoll`],'Erst die Diagonale in cm, dann umrechnen.');}
+function t_short(){const a=rnd(6,18)*10,b=rnd(6,18)*10,d=sq(a*a+b*b);return num(`Lena muss um ein rechteckiges Feld herum: erst ${a} m, dann im rechten Winkel ${b} m. Wie viele Meter spart sie, wenn sie diagonal hinübergeht?`,a+b-d,' m',[`Diagonale: √(${a}² + ${b}²) ≈ ${f(d)} m`,`Ersparnis: ${a+b} − ${f(d)} ≈ ${f(a+b-d)} m`],'Vergleiche Umweg und Diagonale.');}
+function t_kite(){const s=rnd(40,90),d=rnd(20,35),g=1.5,h=sq(s*s-d*d)+g;return num(`Ein Drachen hängt an einer straff gespannten ${s} m langen Schnur. Er steht senkrecht über einem Punkt, der ${d} m von dir entfernt ist. Du hältst die Schnur 1,5 m über dem Boden. Wie hoch fliegt er?`,h,' m',[`√(${s}² − ${d}²) ≈ ${f(h-g)} m`,`Plus Handhöhe: ≈ ${f(h)} m`],'Handhöhe nicht vergessen!');}
+function t_tree(){const H=rnd(14,24),d=rnd(5,10),x=(H*H-d*d)/(2*H);return num(`Ein ${H} m hoher Baum knickt im Sturm ab. Die Spitze berührt ${d} m vom Stamm entfernt den Boden, das abgeknickte Stück hängt noch fest. In welcher Höhe ist der Baum geknickt?`,x,' m',[`Bruchhöhe x, abgeknicktes Stück (Hypotenuse) ${H} − x`,`x² + ${d}² = (${H} − x)²`,`x² + ${d*d} = ${H*H} − ${2*H}x + x²`,`x = (${H*H} − ${d*d}) : ${2*H} ≈ ${f(x)} m`],'Die Hypotenuse ist nicht gegeben: Nenne die Höhe x.');}
+function t_reed(){const d=rnd(4,9),e=rnd(1,3),x=(d*d-e*e)/(2*e);return num(`Ein Schilfrohr steht senkrecht im Teich und ragt ${e} dm aus dem Wasser. Zieht man die Spitze zur Seite, taucht sie ${d} dm vom ursprünglichen Punkt entfernt genau in die Wasseroberfläche ein. Wie tief ist der Teich?`,x,' dm',[`Tiefe x, Rohrlänge x + ${e}`,`x² + ${d}² = (x + ${e})²`,`${d*d} = ${2*e}x + ${e*e}`,`x ≈ ${f(x)} dm`],'Das Rohr ist die Hypotenuse und hat die Länge x + Überstand.');}
+function t_roof(){const w=rnd(8,14),h=rnd(25,50)/10,s=sq((w/2)**2+h*h),L=rnd(9,15),A=2*s*L;return num(`Ein Satteldach: Das Haus ist ${w} m breit, der Giebel ${f(h)} m hoch, das Dach ${L} m lang. Wie groß ist die gesamte Dachfläche (beide Seiten, ohne Überstand)?`,A,' m²',[`Halbe Breite: ${f(w/2)} m`,`Sparren: √(${f(w/2)}² + ${f(h)}²) ≈ ${f(s)} m`,`A = 2 · ${f(s)} · ${L} ≈ ${f(A)} m² (ohne Zwischenrunden)`],'Im Giebel steckt ein rechtwinkliges Dreieck mit der halben Breite.');}
+function t_tunnel(){const r=rnd(4,7),x=rnd(1,r-1),p=r-x,q=r+x,h=sq(p*q);return num(`Ein Tunnel hat als Querschnitt einen Halbkreis mit ${2*r} m Breite. Wie hoch ist der Tunnel ${x} m neben der Mitte?`,h,' m',[`Satz des Thales: Über dem Durchmesser entsteht ein rechtwinkliges Dreieck.`,`p = ${r} − ${x} = ${p}, q = ${r} + ${x} = ${q}`,`h = √(${p} · ${q}) ≈ ${f(h)} m`],'Thales + Höhensatz.');}
+function t_box(){const a=rnd(8,14)*10,b=rnd(4,7)*10,c=rnd(3,6)*10,d=sq(a*a+b*b+c*c);return num(`Ein Paket ist innen ${a} cm × ${b} cm × ${c} cm groß. Wie lang darf ein dünner Stab höchstens sein, der hineinpasst?`,d,' cm',[`Bodendiagonale: e² = ${a}² + ${b}² = ${a*a+b*b}`,`Raumdiagonale: d² = e² + ${c}² = ${a*a+b*b+c*c}`,`d ≈ ${f(d)} cm`],'Zweimal Pythagoras.');}
+function t_towers(){const h1=rnd(20,35),h2=h1-rnd(6,14),d=rnd(20,40),l=sq(d*d+(h1-h2)**2);return num(`Zwischen den Spitzen zweier Türme (${h1} m und ${h2} m hoch, ${d} m Abstand) wird ein Seil straff gespannt. Wie lang ist es?`,l,' m',[`Höhenunterschied: ${h1-h2} m`,`l = √(${d}² + ${h1-h2}²) ≈ ${f(l)} m`],'Nur der Höhenunterschied zählt.');}
+function t_ships(){const v=rnd(12,20),w=rnd(9,18),t=pick([2,3,4]),d=sq(v*v+w*w)*t;return num(`Zwei Schiffe starten gleichzeitig im selben Hafen. Eines fährt mit ${v} km/h nach Norden, das andere mit ${w} km/h nach Osten. Wie weit sind sie nach ${t} Stunden voneinander entfernt?`,d,' km',[`Wege: ${v*t} km und ${w*t} km`,`d = √(${v*t}² + ${w*t}²) ≈ ${f(d)} km`],'Norden und Osten stehen senkrecht aufeinander.');}
+/* ---------- Figuren & Körper ---------- */
+function x_equi(){const s=rnd(4,16);if(Math.random()<.5){const h=s/2*sq(3);return num(`Gleichseitiges Dreieck mit Seitenlänge ${s} cm. Berechne die Höhe.`,h,cm,[`h² = ${s}² − ${f(s/2)}²`,`h = ${s}/2 · √3 ≈ ${f(h)} cm`],'Die Höhe halbiert die Grundseite.');}const A=s*s*sq(3)/4;return num(`Gleichseitiges Dreieck mit Seitenlänge ${s} cm. Berechne den Flächeninhalt.`,A,' cm²',[`h = √(${s}² − ${f(s/2)}²) ≈ ${f(s/2*sq(3))} cm`,`A = ½ · ${s} · h ≈ ${f(A)} cm²`],'Erst die Höhe.');}
+function x_coord(){const x=rnd(-6,1),y=rnd(-6,1),[a,b]=pick([[3,4],[5,7],[6,8],[4,9],[7,3]]),d=sq(a*a+b*b);return num(`Wie weit sind die Punkte P(${x}|${y}) und Q(${x+a}|${y+b}) voneinander entfernt (in Längeneinheiten)?`,d,' LE',[`Unterschied in x: ${a}, in y: ${b}`,`d = √(${a}² + ${b}²) ≈ ${f(d)} LE`],'Zeichne ein Steigungsdreieck.');}
+function x_rhomb(){const [a,b,c]=pick(TRIPLES);return num(`Eine Raute hat die Diagonalen e = ${2*a} cm und f = ${2*b} cm. Berechne den <b>Umfang</b>.`,4*c,cm,[`Die Diagonalen halbieren sich rechtwinklig: ${a} cm und ${b} cm`,`Seite = √(${a}² + ${b}²) = ${c} cm`,`u = 4 · ${c} = ${4*c} cm`],'Vier rechtwinklige Dreiecke.');}
+function x_trap(){const c=rnd(4,9),d=pick([3,5,6]),h=pick([4,8,12]),a=c+2*d,s=sq(d*d+h*h);return num(`Gleichschenkliges Trapez: a = ${a} cm, c = ${c} cm, Höhe ${h} cm. Wie lang ist ein Schenkel?`,s,cm,[`Überstand je Seite: (${a} − ${c}) : 2 = ${d} cm`,`s = √(${d}² + ${h}²) ≈ ${f(s)} cm`],'Fälle die Höhen von den oberen Ecken.');}
+function x_chord(){const [a,b,r]=pick(TRIPLES);return num(`In einem Kreis mit Radius ${r} cm liegt eine Sehne, die ${2*a} cm lang ist. Welchen Abstand hat sie zum Mittelpunkt?`,b,cm,[`Das Lot vom Mittelpunkt halbiert die Sehne: ${a} cm`,`Abstand = √(${r}² − ${a}²) = ${b} cm`],'Der Radius ist die Hypotenuse.');}
+function x_pyr(){const a=rnd(4,12),h=rnd(5,14),s=sq(h*h+a*a/2);return num(`Quadratische Pyramide: Grundkante a = ${a} cm, Körperhöhe h = ${h} cm. Wie lang ist eine Seitenkante s?`,s,cm,[`Grundflächendiagonale d = ${a}·√2, halbe Diagonale ≈ ${f(a*sq(2)/2)} cm`,`s = √(h² + (d/2)²) ≈ ${f(s)} cm`],'Die Spitze liegt über der Mitte der Diagonalen.');}
+function x_sym(){
+  return mc(...pick([
+    ['Wie lang ist die Diagonale eines Quadrats mit Seite a?','a · √2',['2a','a²','a · √3'],['d² = a² + a² = 2a² → d = a√2']],
+    ['Wie lang ist die Raumdiagonale eines Würfels mit Kante a?','a · √3',['a · √2','3a','a³'],['d² = (a√2)² + a² = 3a²']],
+    ['Höhe im gleichseitigen Dreieck mit Seite a?','(a/2) · √3',['(a/2) · √2','a · √3','a/2'],['h² = a² − (a/2)² = ¾a²']],
+    ['Rechtwinklig mit Katheten 2x und x. Wie lang ist die Hypotenuse?','x · √5',['3x','x · √3','5x'],['c² = 4x² + x² = 5x²']],
+    ['Hypotenuse 5x, eine Kathete 3x. Die andere Kathete ist…','4x',['2x','x · √34','8x'],['b² = 25x² − 9x² = 16x²']]
+  ]));
+}
+function x_eq(){const k=rnd(1,8),a=3*k,b=4*k,c=5*k;return num(`In einem rechtwinkligen Dreieck ist eine Kathete ${a} cm lang. Die Hypotenuse ist ${c-b} cm länger als die andere Kathete. Wie lang ist die Hypotenuse?`,c,cm,[`Andere Kathete x, Hypotenuse x + ${c-b}`,`${a}² + x² = (x + ${c-b})²`,`${a*a} = ${2*(c-b)}x + ${(c-b)**2} → x = ${b}`,`Hypotenuse: ${c} cm`],'Stelle eine Gleichung mit x auf (binomische Formel!).');}
+function x_rectsys(){const [a,b,c]=pick(TRIPLES);return num(`Ein Rechteck hat den Umfang ${2*(a+b)} cm. Eine Seite ist ${Math.abs(b-a)} cm länger als die andere. Wie lang ist die Diagonale?`,c,cm,[`x + (x + ${b-a}) = ${a+b} → x = ${a}`,`Seiten: ${a} cm und ${b} cm`,`d = √(${a*a} + ${b*b}) = ${c} cm`],'Erst die Seiten aus dem Umfang.');}
+
+/* ---------- Welten ---------- */
+const EX_FIG = fig(9,16,{a:'a',b:'b',c:'c = p + q',p:'p',q:'q',h:'h'});
+const WORLDS=[
+{id:'grund',title:'1 · Grundlagen',sub:'Hypotenuse, Katheten, p und q, Wurzeln',
+ levels:[[g_hyp,g_root,g_trap],[g_hyp,g_root,g_trap],[g_trap,g_hyp,x_sym]],
+ text:`<p>Alle drei Sätze gelten <b>nur in rechtwinkligen Dreiecken</b>. Bevor du rechnest, musst du die Teile richtig benennen.</p>${EX_FIG}
+ <ul><li><b class="c">Hypotenuse c</b>: liegt gegenüber dem rechten Winkel, immer die längste Seite.</li>
+ <li><b class="a">Kathete a</b> und <b class="b">Kathete b</b>: bilden den rechten Winkel.</li>
+ <li><b>Höhe h</b>: vom rechten Winkel senkrecht auf c.</li>
+ <li><b>p und q</b>: die Hypotenusenabschnitte. <b class="a">p</b> liegt unter a, <b class="b">q</b> liegt unter b.</li></ul>
+ <p class="warn"><b>Achtung:</b> Die Buchstaben können anders sein! Suche immer zuerst den rechten Winkel. Die Seite gegenüber ist die Hypotenuse.</p>
+ <p class="warn">√(a² + b²) ist <b>nicht</b> a + b. Beispiel: √(9 + 16) = 5, nicht 7.</p>`,
+ faq:[['Wie finde ich die Hypotenuse?','Suche den rechten Winkel. Die Seite, die ihn nicht berührt, ist die Hypotenuse.']]},
+{id:'pyth',title:'2 · Satz des Pythagoras',sub:'a² + b² = c² und die Umkehrung',
+ levels:[[py_hypEasy,py_legEasy],[py_dec,py_other,py_conv],[py_other,x_eq,x_equi,x_rectsys]],
+ text:`<div class="formula"><span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span></div>
+ <p>Zeichnest du über jede Seite ein Quadrat, dann sind die beiden Kathetenquadrate zusammen genauso groß wie das Hypotenusenquadrat. Probier es mit den Reglern auf der Startseite aus.</p>
+ <div class="ex"><b>Hypotenuse gesucht → addieren</b><br>a = 6, b = 8<br>c² = 36 + 64 = 100<br>c = 10</div>
+ <div class="ex"><b>Kathete gesucht → subtrahieren</b><br>c = 13, a = 5<br>b² = 169 − 25 = 144<br>b = 12</div>
+ <h3>Die Umkehrung</h3><p>Gilt a² + b² = c² (c = längste Seite), dann <b>ist</b> das Dreieck rechtwinklig. Ist a² + b² größer als c², ist es spitzwinklig, ist es kleiner, stumpfwinklig.</p>
+ <h3>Beweis in Kurzform (Ergänzungsbeweis)</h3><p>Lege vier gleiche Dreiecke in ein Quadrat mit der Seite a + b. Innen bleibt ein Quadrat mit der Seite c. Also (a + b)² = 4 · ½ab + c². Ausmultiplizieren: a² + 2ab + b² = 2ab + c², also a² + b² = c². ∎</p>
+ <p class="tip"><b>Rechenschema für die Arbeit:</b> 1. Skizze, rechten Winkel markieren. 2. Formel mit den richtigen Buchstaben. 3. Umstellen. 4. Einsetzen. 5. Runden, Einheit, Antwortsatz.</p>`,
+ faq:[['Wann addiere ich, wann subtrahiere ich?','Suchst du die Hypotenuse, addierst du die Kathetenquadrate. Suchst du eine Kathete, rechnest du Hypotenusenquadrat minus das andere Kathetenquadrat.']]},
+{id:'kath',title:'3 · Kathetensatz',sub:'a² = c · p und b² = c · q',
+ levels:[[k_name,k_a],[k_a,k_p,k_dec],[k_dec,k_chain,k_name]],
+ text:`<div class="formula"><span class="a">a²</span> = <span class="c">c</span> · <span class="a">p</span><br><span class="b">b²</span> = <span class="c">c</span> · <span class="b">q</span></div>${EX_FIG}
+ <p>In Worten: Das Quadrat über einer Kathete ist so groß wie das Rechteck aus der Hypotenuse und dem <b>anliegenden</b> Hypotenusenabschnitt.</p>
+ <div class="ex"><b>Beispiel:</b> c = 25, p = 9<br>a² = 25 · 9 = 225 → a = 15</div>
+ <p class="tip">Merkhilfe: Kathete und ihr Abschnitt haben dieselbe Farbe, sie berühren sich in einem Eckpunkt.</p>
+ <h3>Warum gilt das?</h3><p>Das Teildreieck rechts hat die gleichen Winkel wie das ganze Dreieck (beide haben 90° und den Winkel β). Sie sind ähnlich, also a : c = p : a. Über Kreuz: a² = c · p. ∎</p>
+ <p class="tip">Addierst du beide Kathetensätze, bekommst du a² + b² = c · (p + q) = c². Das ist der Pythagoras!</p>`,
+ faq:[['Woher weiß ich, ob p oder q?','Nimm den Abschnitt, der an deine Kathete angrenzt. a und p treffen sich bei B, b und q bei A.']]},
+{id:'hoehe',title:'4 · Höhensatz',sub:'h² = p · q',
+ levels:[[h_name,h_h],[h_h,h_q,h_dec],[h_area,h_rect,h_q,m_ch]],
+ text:`<div class="formula">h² = <span class="a">p</span> · <span class="b">q</span></div>${EX_FIG}
+ <p>In Worten: Das Quadrat über der Höhe ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten.</p>
+ <div class="ex"><b>Beispiel:</b> p = 4, q = 9<br>h² = 36 → h = 6</div>
+ <h3>Warum gilt das?</h3><p>Im Teildreieck gilt Pythagoras: h² = a² − p². Mit dem Kathetensatz a² = c · p folgt h² = c·p − p² = p · (c − p) = p · q. ∎</p>
+ <h3>Nützlich: Fläche zweimal</h3><p>½ · a · b = ½ · c · h, also <b>h = a · b : c</b>.</p>
+ <h3>Satz des Thales</h3><p>Liegt C auf dem Halbkreis über AB, ist der Winkel bei C ein rechter. Deshalb funktioniert der Höhensatz auch bei Tunnel-Aufgaben.</p>`,
+ faq:[['Was mache ich, wenn nur h und c gegeben sind?','Setze q = c − p in h² = p · q ein. Das ergibt eine quadratische Gleichung für p.']]},
+{id:'mix',title:'5 · Welcher Satz?',sub:'Alle drei gemischt, mehrere Schritte',
+ levels:[[m_which,h_h,k_a,py_hypEasy],[m_which,m_full,m_ch,k_p],[m_full,m_hp,k_chain,h_area]],
+ text:`<p>In der Arbeit steht nicht dabei, welchen Satz du nehmen sollst. Schau, was gegeben und gesucht ist:</p>
+ <div class="tablewrap"><table><tr><th>Beteiligt</th><th>Satz</th></tr><tr><td>a, b, c</td><td>Pythagoras</td></tr><tr><td>Kathete, c, Abschnitt</td><td>Kathetensatz</td></tr><tr><td>h, p, q</td><td>Höhensatz</td></tr><tr><td>Kathete, h, Abschnitt</td><td>Pythagoras im Teildreieck</td></tr></table></div>
+ <p class="tip">Fehlt ein Wert? Denk an <b>c = p + q</b>. Rechne mit ungerundeten Zwischenergebnissen (Speichertaste) und runde erst am Ende.</p>`,
+ faq:[['Es gibt mehrere Wege, ist das okay?','Ja. Jeder richtige Satz führt zum selben Ergebnis. Kleine Unterschiede kommen nur vom Runden.']]},
+{id:'text',title:'6 · Textaufgaben',sub:'Leiter, Tunnel, Baum, Schiffe …',
+ levels:[[t_ladder,t_towers,t_ships],[t_short,t_kite,t_tv,t_box,t_roof],[t_tree,t_reed,t_tunnel,t_roof,t_box]],
+ text:`<p>So knackst du jede Textaufgabe:</p><ol><li><b>Zweimal lesen.</b> Was ist gesucht?</li><li><b>Skizze</b> zeichnen und alle Zahlen eintragen.</li><li><b>Rechtwinkliges Dreieck finden</b> (Wand und Boden, Nord und Ost, Höhe und Grundseite).</li><li>Fehlt eine Länge, nenne sie <b>x</b>.</li><li>Rechnen, Einheit prüfen, <b>Antwortsatz</b>.</li></ol>
+ <div class="ex"><b>Beispiel:</b> Eine 5 m lange Leiter steht 3 m von der Wand. Wie hoch reicht sie?<br>h² = 5² − 3² = 16 → h = 4 m.<br>Antwort: Die Leiter reicht 4 m hoch.</div>
+ <p class="warn">Plausibilität: Eine Kathete darf nie länger als die Hypotenuse sein.</p>`,
+ faq:[['Ich sehe kein Dreieck. Was tun?','Suche nach Richtungen, die senkrecht zueinander sind: Höhe und Boden, Länge und Breite, Radius und Sehnenhälfte.']]},
+{id:'figur',title:'7 · Figuren & Körper',sub:'Profi-Level: Trapez, Raute, Pyramide, Terme',
+ levels:[[x_coord,x_rhomb,x_equi],[x_trap,x_chord,x_sym,x_coord],[x_pyr,x_eq,x_rectsys,x_sym,x_chord]],
+ text:`<p>Der Trick bei allen Figuren: eine <b>Hilfslinie</b> einzeichnen, damit ein rechtwinkliges Dreieck entsteht.</p>
+ <ul><li><b>Quadrat:</b> Diagonale d = a√2</li><li><b>Würfel:</b> Raumdiagonale d = a√3</li><li><b>Quader:</b> d = √(a² + b² + c²)</li><li><b>Gleichseitiges Dreieck:</b> h = (a/2)√3, A = (a²/4)√3</li><li><b>Koordinaten:</b> Abstand = √(Δx² + Δy²)</li><li><b>Raute:</b> Diagonalen halbieren sich rechtwinklig</li><li><b>Kreissehne:</b> Lot vom Mittelpunkt halbiert die Sehne</li></ul>`,
+ faq:[['Muss ich die Formeln auswendig können?','Es hilft, aber du kannst jede mit dem Pythagoras herleiten. Genau das wird oft gefragt.']]}
+];
+const LEVELS=['Leicht','Mittel','Schwer'];
+
+/* ---------- Claude-Fragen ---------- */
+let sample=null, sampleReady=false;
+const sampleP = (window.claude&&window.claude.use) ? window.claude.use('sample').catch(()=>null) : Promise.resolve(null);
+sampleP.then(s=>{sample=s;sampleReady=true;document.querySelectorAll('.askbox').forEach(b=>b.dispatchEvent(new Event('ready')));});
+const chats={};
+const TUTOR='Du bist eine geduldige, genaue Mathe-Nachhilfe für die 9. Klasse Gymnasium (Deutschland). Thema: Satz des Pythagoras, Kathetensatz (a²=c·p, b²=c·q), Höhensatz (h²=p·q), rechter Winkel bei C, p liegt unter a. Antworte auf Deutsch, einfach und Schritt für Schritt, mit einem kleinen Beispiel wenn es hilft. Schreibe reinen Text ohne Markdown und ohne LaTeX, nutze ², √ und ·. Höchstens etwa 200 Wörter. Prüfe deine Rechnungen. Wenn die Musterlösung falsch wäre, sag das ehrlich.';
+function askBox(host,key,context,starter){
+  const box=document.createElement('div'); box.className='askbox';
+  box.innerHTML=`<div class="log" aria-live="polite"></div><form class="row" style="margin-top:8px"><input id="ask-${key}" aria-label="Deine Frage" placeholder="Deine Frage, z. B. „Warum muss ich hier minus rechnen?“" style="flex:1 1 220px" autocomplete="off"><button class="primary" type="submit">Fragen</button></form><p class="muted"></p>`;
+  host.appendChild(box);
+  const log=box.querySelector('.log'), form=box.querySelector('form'), inp=box.querySelector('input'), note=box.querySelector('p');
+  const hist=chats[key]||(chats[key]=[]);
+  const add=(text,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;log.appendChild(d);return d;};
+  hist.forEach(m=>add(m.content,m.role==='user'));
+  const status=()=>{ if(sampleReady&&!sample){form.hidden=true;note.textContent='Fragen beantworten geht nur, wenn du die Seite als Artifact auf claude.ai öffnest und angemeldet bist.';} else note.textContent='Claude antwortet (KI, kann sich auch mal irren). Das zählt zu deinem Claude-Nutzungslimit.'; };
+  box.addEventListener('ready',status); status();
+  let busy=false;
+  async function send(text){
+    if(busy||!text) return; busy=true; form.querySelector('button').disabled=true;
+    add(text,true); const out=add('Claude denkt nach …',false);
+    const s=await sampleP;
+    try{
+      if(!s) throw {code:'unavailable'};
+      const msgs=[...hist.slice(-8),{role:'user',content:text}];
+      msgs[0]={role:'user',content:TUTOR+'\n\nWorum es gerade geht: '+context+'\n\nFrage: '+msgs[0].content};
+      const res=await s(msgs,{cache:false,onText:({text:t})=>{out.textContent=t;}});
+      out.textContent=res.text; hist.push({role:'user',content:text},{role:'assistant',content:res.text}); inp.value='';
+    }catch(e){
+      out.textContent = e&&e.code==='rate_limited' ? 'Gerade zu viele Fragen. Warte kurz und frag dann nochmal.' : e&&e.code==='not_granted' ? 'Du hast die Erlaubnis nicht gegeben, deshalb kann Claude hier nicht antworten.' : 'Die Antwort hat nicht geklappt. Drück nochmal auf Fragen.';
+    }
+    busy=false; form.querySelector('button').disabled=false;
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();send(inp.value.trim());});
+  if(starter){const b=document.createElement('button');b.type='button';b.textContent=starter.label;b.onclick=()=>{b.remove();send(starter.text);};box.insertBefore(b,form);}
+}
+
+/* ---------- Ansichten ---------- */
+let view={name:'home'}, round=null, gameStop=null;
+function go(v){ if(gameStop){gameStop();gameStop=null;} view=v; render(); window.scrollTo(0,0); }
+$('homeBtn').onclick=()=>{ round=null; go({name:'home'}); };
+const worldById=id=>WORLDS.find(w=>w.id===id);
+const best=(id,l)=>S.stars[id+':'+l]||0;
+
+function render(){
+  wallet(); $('homeBtn').hidden=view.name==='home';
+  ({home,world,round:showRound,result,exam,examResult,game})[view.name]();
+}
+
+function home(){
+  const days=Math.round((new Date(S.date+'T00:00')-new Date(new Date().toDateString()))/864e5);
+  app.innerHTML=`<h1>Pythagoras, Höhen&shy;satz, Katheten&shy;satz</h1>
+  <div class="card row" style="justify-content:space-between"><div><b style="font:800 1.4rem var(--display)">${days>1?'Noch '+days+' Tage bis zur Arbeit':days===1?'Morgen ist die Arbeit':days===0?'Heute ist die Arbeit. Viel Erfolg!':'Trag dein neues Datum ein'}</b></div>
+   <label class="row">Datum der Arbeit <input type="date" id="examDate" value="${S.date}"></label></div>
+  <div class="card"><h2>Zieh an den Reglern</h2><div id="demo"></div>
+   <div class="grid"><label><b class="a">a</b><input type="range" id="ra" min="2" max="10" value="3"></label><label><b class="b">b</b><input type="range" id="rb" min="2" max="10" value="4"></label></div><div class="formula" id="demoF"></div></div>
+  <h2 style="margin-top:24px">Deine Lernwelten</h2><div class="grid" id="worlds"></div>
+  <div class="grid" style="margin-top:12px"><button class="world" id="examBtn"><b>📝 Probearbeit</b><span>12 Aufgaben wie in echt, mit Punkten und Note</span></button>
+   <button class="world" id="gameBtn"><b>🎮 Belohnungsspiel</b><span>Sternenfänger, 30 Sekunden für 15 Münzen</span></button></div>
+  <div class="card"><h2>Lernplan</h2><ol><li>Welt 1 und 2 (Grundlagen, Pythagoras)</li><li>Welt 3 (Kathetensatz)</li><li>Welt 4 (Höhensatz)</li><li>Welt 5 (gemischt)</li><li>Welt 6 (Textaufgaben)</li><li>Welt 7 (Profi)</li><li>Probearbeit, dann alles wiederholen, was noch keine 3 Sterne hat</li></ol>
+   <p class="muted">Lieber jeden Tag 20 Minuten als alles am letzten Abend. Deine Sterne werden in diesem Browser gespeichert.</p></div>`;
+  WORLDS.forEach(w=>{const b=document.createElement('button');b.className='world';
+    const avg=[0,1,2].reduce((s,l)=>s+best(w.id,l),0)/3;
+    b.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>${starHTML(Math.floor(avg*2)/2)}`;
+    b.onclick=()=>go({name:'world',id:w.id}); $('worlds').appendChild(b);});
+  $('examDate').onchange=e=>{if(e.target.value){S.date=e.target.value;save();home();}};
+  $('examBtn').onclick=startExam; $('gameBtn').onclick=()=>go({name:'game'});
+  const demo=()=>{const a=+$('ra').value,b=+$('rb').value,c2=a*a+b*b;
+    /* Dreieck mit Quadraten über allen Seiten */
+    const C=[0,0],B=[a,0],A=[0,-b],pts=P=>P.map(p=>p.join(',')).join(' ');
+    const qa=[C,B,[a,a],[0,a]], qb=[A,C,[-b,0],[-b,-b]], qc=[B,A,[b,-b-a],[a+b,-a]];
+    const all=[...qa,...qb,...qc], xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+    const x0=Math.min(...xs)-.5,y0=Math.min(...ys)-.5,w=Math.max(...xs)-x0+.5,h=Math.max(...ys)-y0+.5, fs=w/22;
+    const poly=(P,col,txt)=>{const m=[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length];return `<polygon points="${pts(P)}" style="fill:var(${col});fill-opacity:.2;stroke:var(${col});stroke-width:${w/200}"/><text x="${m[0]}" y="${m[1]+fs/3}" text-anchor="middle" style="font-size:${fs}px;fill:var(${col})">${txt}</text>`;};
+    $('demo').innerHTML=`<svg viewBox="${x0} ${y0} ${w} ${h}" style="width:100%;max-height:320px" role="img" aria-label="Quadrate über den drei Seiten">${poly(qa,'--ca','a² = '+a*a)}${poly(qb,'--cb','b² = '+b*b)}${poly(qc,'--cc','c² = '+c2)}<polygon points="${pts([A,B,C])}" style="fill:var(--card);stroke:var(--ink);stroke-width:${w/200}"/></svg>`;
+    $('demoF').innerHTML=`<span class="a">${a*a}</span> + <span class="b">${b*b}</span> = <span class="c">${c2}</span> → <span class="c">c ${Number.isInteger(sq(c2))?'=':'≈'} ${f(sq(c2))}</span>`;};
+  $('ra').oninput=$('rb').oninput=demo; demo();
+}
+
+function world(){
+  const w=worldById(view.id);
+  app.innerHTML=`<h1>${w.title}</h1>
+  <div class="card"><h2>Üben</h2><div class="grid" id="lv"></div><p class="muted">8 Aufgaben. Ohne Fehler: 3 Sterne, jeder Fehler kostet einen halben. Falsche Aufgaben kommen am Ende nochmal. Die Zahlen sind jedes Mal neu.</p></div>
+  <div class="card"><h2>Erklärung</h2>${w.text}<h3>Häufige Fragen</h3>${w.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+  <div class="card" id="askCard"><h2>Stell deine Frage</h2></div>`;
+  LEVELS.forEach((n,l)=>{const b=document.createElement('button');b.className='world';
+    b.innerHTML=`<b>${n}</b>${starHTML(best(w.id,l))}`;b.onclick=()=>startRound(w.id,l);$('lv').appendChild(b);});
+  askBox($('askCard'),w.id,'Die Erklärseite '+w.title+': '+plain(w.text));
+}
+
+/* ---------- Übungsrunde ---------- */
+function makeTasks(gens,n){
+  const out=[], seen=new Set(); let order=[], guard=0;
+  while(out.length<n){ if(!order.length) order=shuffle(gens); const t=order.pop()(); const key=t.q+'|'+(t.right||t.ans);
+    if(!seen.has(key)||++guard>60){seen.add(key);out.push(t);} }
+  return out;
+}
+function startRound(id,l){
+  const tasks=makeTasks(worldById(id).levels[l],8);
+  round={id,l,queue:tasks.map((t,i)=>({t,i,retry:false})),pos:0,marks:Array(8).fill(null),done:false};
+  go({name:'round'});
+}
+function parseNum(s){ const m=s.replace(/\s/g,'').replace(',','.').match(/^-?(\d+\.?\d*|\.\d+)/); return m?parseFloat(m[0]):NaN; }
+const isRight=(t,v)=>t.type==='mc'?v===t.right:Math.abs(parseNum(v)-t.ans)<=Math.max(0.02,Math.abs(t.ans)*0.001);
+const solution=t=>`<ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const shown=t=>t.type==='mc'?t.right:f(t.ans)+(t.unit||'');
+
+/* Baut das Antwortfeld; ruft onAnswer(wert) auf. */
+function answerUI(host,t,onAnswer,preset){
+  if(t.type==='mc'){
+    const d=document.createElement('div');d.className='choices';
+    t.options.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.dataset.v=o;if(preset===o)b.className='right';b.onclick=()=>onAnswer(o,d);d.appendChild(b);});
+    host.appendChild(d); return d;
+  }
+  const form=document.createElement('form');form.className='row';
+  form.innerHTML=`<input id="ans" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" placeholder="Deine Antwort" style="width:180px"><span>${t.unit||''}</span><button class="primary" type="submit">Prüfen</button><span class="muted">auf 2 Stellen runden</span>`;
+  const inp=form.querySelector('input'); if(preset) inp.value=preset;
+  form.onsubmit=e=>{e.preventDefault(); if(isNaN(parseNum(inp.value))){inp.focus();return;} onAnswer(inp.value,form);};
+  host.appendChild(form); return form;
+}
+function showRound(){
+  const r=round; if(!r) return go({name:'home'});
+  const item=r.queue[r.pos], t=item.t, w=worldById(r.id);
+  app.innerHTML=`<p class="muted">${w.title} · ${LEVELS[r.l]}${item.retry?' · Wiederholung':''}</p>
+  <div class="dots">${r.marks.map((m,i)=>`<span class="dot ${i===item.i&&m===null?'now':m===true?'ok':m===false?'no':''}"></span>`).join('')}</div>
+  <div class="card"><div class="q">${t.q}</div><div id="ansHost"></div><div class="row" style="margin-top:10px"><button id="hintBtn" type="button">💡 Tipp</button></div><div id="fb"></div></div>`;
+  if(!t.hint) $('hintBtn').hidden=true;
+  $('hintBtn').onclick=()=>{$('fb').innerHTML=`<p class="tip">${t.hint}</p>`;$('hintBtn').disabled=true;};
+  let answered=false;
+  answerUI($('ansHost'),t,(val,ui)=>{
+    if(answered) return; answered=true;
+    const ok=isRight(t,val);
+    ui.querySelectorAll('button,input').forEach(e=>e.disabled=true);
+    if(t.type==='mc') ui.querySelectorAll('button').forEach(b=>{if(b.dataset.v===t.right)b.classList.add('right');else if(b.dataset.v===val)b.classList.add('wrong');});
+    if(!item.retry){r.marks[item.i]=ok; if(ok){S.coins+=r.l+1;save();}}
+    if(!ok) r.queue.push({t,i:item.i,retry:true});
+    $('hintBtn').hidden=true;
+    $('fb').innerHTML=`<div class="fb pop ${ok?'ok':'no'}"><b>${ok?pick(['Richtig!','Stark!','Genau so!','Sauber gerechnet!']):'Noch nicht. Richtig ist: '+shown(t)}</b>${solution(t)}</div><div class="row" style="margin-top:10px"><button class="primary" id="next">Weiter</button></div><div id="helpHost"></div>`;
+    if(!ok) askBox($('helpHost'),'task'+Date.now(),'Aufgabe: '+plain(t.q)+' Richtige Lösung: '+shown(t)+'. Lösungsweg: '+plain(t.steps.join('; '))+'. Antwort des Schülers: '+val,{label:'🙋 Erklär mir meinen Fehler',text:'Erklär mir meinen Fehler bei dieser Aufgabe.'});
+    $('next').onclick=()=>{ r.pos++; if(r.pos>=r.queue.length) finishRound(); else go({name:'round'}); };
+    $('next').focus();
+  });
+  const inp=$('ans'); if(inp) inp.focus({preventScroll:true});
+}
+function finishRound(){
+  const r=round, wrong=r.marks.filter(m=>!m).length, stars=Math.max(0,3-wrong*0.5), key=r.id+':'+r.l;
+  const record=stars>(S.stars[key]||0); if(record) S.stars[key]=stars;
+  const bonus=stars===3?10:0; S.coins+=bonus; save();
+  go({name:'result',id:r.id,l:r.l,stars,wrong,bonus,record}); round=null;
+}
+function result(){
+  const v=view;
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="pop">${starHTML(v.stars,'big')}</div>
+  <h2>${v.wrong===0?'Perfekt! Alles richtig!':v.stars>=2?'Richtig gut!':v.stars>=1?'Guter Anfang, noch eine Runde!':'Lies nochmal die Erklärung und versuch es erneut.'}</h2>
+  <p>${8-v.wrong} von 8 beim ersten Versuch richtig.${v.bonus?' Bonus: +'+v.bonus+' Münzen.':''}${v.record&&v.stars>0?' Neuer Rekord!':''}</p>
+  <div class="row" style="justify-content:center"><button class="primary" id="again">Nochmal (neue Zahlen)</button>${v.l<2?'<button id="up">Nächste Stufe</button>':''}<button id="back">Zur Erklärung</button><button id="play">🎮 Spielen</button></div></div>`;
+  $('again').onclick=()=>startRound(v.id,v.l);
+  if($('up')) $('up').onclick=()=>startRound(v.id,v.l+1);
+  $('back').onclick=()=>go({name:'world',id:v.id});
+  $('play').onclick=()=>go({name:'game'});
+}
+
+/* ---------- Probearbeit ---------- */
+let ex=null;
+const EXAM=[[g_hyp,1],[py_dec,2],[py_conv,2],[k_a,2],[h_dec,2],[m_which,1],[m_full,3],[m_hp,3],[t_ladder,3],[t_tunnel,4],[t_tree,4],[x_pyr,4]];
+function startExam(){
+  ex={tasks:EXAM.map(([g,pts])=>({...g(),pts})),answers:Array(EXAM.length).fill(''),start:Date.now(),end:0};
+  go({name:'exam'});
+}
+function exam(){
+  if(!ex) return go({name:'home'});
+  app.innerHTML=`<h1>Probearbeit</h1><p>Nimm Zettel, Stift und Taschenrechner. Plane etwa 45 Minuten ein. Die Lösungen siehst du erst nach dem Abgeben.</p><div id="list"></div>
+  <div class="row"><button class="primary" id="submitExam">Arbeit abgeben</button><span class="muted" id="examNote"></span></div>`;
+  ex.tasks.forEach((t,i)=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<p class="muted">Aufgabe ${i+1} · ${t.pts} ${t.pts>1?'Punkte':'Punkt'}</p><div class="q">${t.q}</div>`;
+    if(t.type==='mc'){
+      const ui=answerUI(c,t,(v,d)=>{ex.answers[i]=v;d.querySelectorAll('button').forEach(b=>{b.className='';b.style.borderColor=b.dataset.v===v?'var(--cc)':'';b.setAttribute('aria-pressed',b.dataset.v===v);b.textContent=(b.dataset.v===v?'● ':'')+b.dataset.v;});});
+      const v=ex.answers[i]; if(v) ui.querySelectorAll('button').forEach(b=>{if(b.dataset.v===v){b.style.borderColor='var(--cc)';b.textContent='● '+v;}});
+    } else {
+      c.insertAdjacentHTML('beforeend',`<div class="row"><input id="ex${i}" inputmode="decimal" autocomplete="off" aria-label="Antwort Aufgabe ${i+1}" style="width:180px"><span>${t.unit||''}</span></div>`);
+      const inp=c.querySelector('input');inp.value=ex.answers[i];inp.oninput=()=>ex.answers[i]=inp.value;
+    }
+    $('list').appendChild(c);
+  });
+  let sure=false;
+  $('submitExam').onclick=()=>{
+    const open=ex.answers.filter(a=>!a).length;
+    if(open&&!sure){sure=true;$('examNote').textContent=`${open} Aufgaben sind noch leer. Nochmal drücken zum Abgeben.`;return;}
+    ex.end=Date.now(); ex.got=ex.tasks.reduce((s,t,i)=>s+(ex.answers[i]&&isRight(t,ex.answers[i])?t.pts:0),0);
+    S.coins+=ex.got;save();go({name:'examResult'});
+  };
+}
+function examResult(){
+  if(!ex) return go({name:'home'});
+  const max=ex.tasks.reduce((s,t)=>s+t.pts,0), pct=ex.got/max*100;
+  const note=pct>=87.5?1:pct>=75?2:pct>=62.5?3:pct>=50?4:pct>=25?5:6;
+  app.innerHTML=`<div class="card" style="text-align:center"><div>${starHTML(Math.floor(pct/100*6)/2,'big')}</div><h2>${ex.got} von ${max} Punkten · ungefähr Note ${note}</h2>
+  <p class="muted">Dauer: ${Math.max(1,Math.round((ex.end-ex.start)/60000))} Minuten. Deine Lehrkraft kann anders bewerten, z. B. auch Punkte für den Rechenweg geben.</p><button class="primary" id="newExam">Neue Probearbeit</button></div><div id="list"></div>`;
+  $('newExam').onclick=startExam;
+  ex.tasks.forEach((t,i)=>{
+    const a=ex.answers[i], ok=a&&isRight(t,a), c=document.createElement('div');c.className='card';
+    c.innerHTML=`<p class="muted">Aufgabe ${i+1}</p><div class="q">${t.q}</div><div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ '+t.pts+' P.':'✘ 0 P.'}</b> Richtig: ${shown(t)}<br><span class="mine"></span>${solution(t)}</div>`;
+    c.querySelector('.mine').textContent='Deine Antwort: '+(a||'keine');
+    if(!ok) askBox(c,'ex'+ex.start+'-'+i,'Aufgabe: '+plain(t.q)+' Richtige Lösung: '+shown(t)+'. Antwort des Schülers: '+(a||'keine'),{label:'🙋 Erklär mir diese Aufgabe',text:'Erklär mir diese Aufgabe Schritt für Schritt.'});
+    $('list').appendChild(c);
+  });
+}
+
+/* ---------- Belohnungsspiel ---------- */
+function game(){
+  app.innerHTML=`<h1>Sternenfänger</h1><p>Bewege dein Dreieck mit Finger, Maus oder Pfeiltasten. Fang die Sterne ★ und weich den roten ✘ aus. Eine Runde kostet 15 Münzen.</p>
+  <canvas id="cv" width="480" height="560" aria-label="Spielfeld"></canvas><div class="row" style="justify-content:center"><button class="primary" id="startGame">Start (15 🪙)</button><b id="gameInfo">Rekord: ${S.record||0}</b></div>`;
+  const cv=$('cv'), g=cv.getContext('2d'); let raf=0,x=240,items=[],score=0,end=0,last=0,spawn=0,keys={};
+  const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const draw=()=>{g.clearRect(0,0,480,560);g.font='34px sans-serif';g.textAlign='center';
+    items.forEach(it=>{g.fillStyle=col(it.bad?'--bad':'--star');g.fillText(it.bad?'✘':'★',it.x,it.y);});
+    g.fillStyle=col('--cc');g.beginPath();g.moveTo(x-40,540);g.lineTo(x+40,540);g.lineTo(x-40,495);g.closePath();g.fill();};
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(keys.ArrowLeft)x-=380*dt; if(keys.ArrowRight)x+=380*dt; x=Math.max(40,Math.min(440,x));
+    spawn-=dt; if(spawn<=0){spawn=.38;items.push({x:rnd(25,455),y:0,v:rnd(170,300),bad:Math.random()<.25});}
+    items=items.filter(it=>{it.y+=it.v*dt; if(it.y>500&&it.y<550&&Math.abs(it.x-x)<46){score=Math.max(0,score+(it.bad?-3:1));return false;} return it.y<590;});
+    draw(); const left=Math.ceil((end-now)/1000);
+    if(left<=0){S.record=Math.max(S.record||0,score);save();$('gameInfo').textContent=`Fertig! ${score} Punkte · Rekord: ${S.record}`;$('startGame').disabled=false;raf=0;return;}
+    $('gameInfo').textContent=`${left} s · ${score} Punkte`; raf=requestAnimationFrame(loop);};
+  const move=e=>{const r=cv.getBoundingClientRect();x=(e.clientX-r.left)/r.width*480;};
+  cv.onpointermove=move; cv.onpointerdown=move;
+  const kd=e=>{if(e.key.startsWith('Arrow')){keys[e.key]=true;e.preventDefault();}}, ku=e=>{keys[e.key]=false;};
+  addEventListener('keydown',kd); addEventListener('keyup',ku);
+  $('startGame').onclick=()=>{ if(S.coins<15){$('gameInfo').textContent='Noch zu wenig Münzen. Löse ein paar Aufgaben!';return;}
+    S.coins-=15;save();$('startGame').disabled=true;items=[];score=0;last=performance.now();end=last+30000;raf=requestAnimationFrame(loop);};
+  gameStop=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);};
+  draw();
+}
+
+/* ---------- Start (Zustand bleibt beim Neuladen einer neuen Version erhalten) ---------- */
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot) hot.snapshot(()=>({view,round,ex,chats}));
+function start(d){ if(d&&d.view){view=d.view;round=d.round;ex=d.ex;Object.assign(chats,d.chats||{});} render(); }
+hot&&hot.ready?hot.ready(start):start((hot&&hot.data)||{});
+</script>
+</body>
+</html>
