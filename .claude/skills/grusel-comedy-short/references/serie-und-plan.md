@@ -58,3 +58,16 @@ Schritt 2 spart am meisten: Was nicht gefällt, wird an sechs Bildern geändert 
 7. Farben wie in `farben.md`: kühle Wände, warmes Holz, jede Figur eine eigene Knallfarbe.
 
 Erster Test: Küche in `kit3d/beispiel-stern/web/kueche.js`, Brot und Handy in `sachen.js`. Noch offen: Flur, Hausfront, Kleidung mit mehr Einzelheiten.
+
+## Ideen außerhalb vom Haus
+Der Nutzer wollte nach "Ein Stern." ein Video mit einer ganz anderen Idee. Also nicht immer Haus und Küche: Ort, Gegner und Schluss wechseln. Noch keine ausgewählt.
+
+| Idee | Was gerade passiert | Schluss |
+|---|---|---|
+| **Der Nachtbus** (Empfehlung) | Nachts, letzter Bus, Nebel. Alle Fahrgäste starren Bruno stumm an und kommen langsam näher. Er isst Pommes und beschwert sich über das Starren. | Die Kamera fährt zurück: Er sitzt auf dem Fahrersitz. "Fahren wir jetzt mal?" |
+| Der Aufzug | Licht flackert, Aufzug steckt fest, ein unheimlicher Mann flüstert: "Hier kommen wir nie raus." | Bruno lehnt die ganze Zeit am Stopp-Knopf |
+| Das Zelt | Im Wald schleicht ein riesiger Schatten mit Krallen ums Zelt | Es ist ein winziger Waschbär. Am Morgen liegt er im Schlafsack und Bruno draußen |
+| Die Geisterbahn | Alle wollen Bruno erschrecken, er gibt jedem eine Note | Er bekommt den Job und erschreckt alle mit "Morgen ist Mathe-Test" |
+| Nachts in der Schule | Schritte und Schlüsselklirren im dunklen Gang, der Hausmeister sucht ihn | Bruno ist freiwillig da: "Zu Hause ist das WLAN schlecht" |
+
+Beim Nachtbus darf man das Lenkrad bis zum Schluss nicht sehen. Ein kleiner Hinweis muss trotzdem früh ins Bild: ein Schild "Bitte nicht mit dem Fahrer sprechen" hinter Brunos Kopf.
