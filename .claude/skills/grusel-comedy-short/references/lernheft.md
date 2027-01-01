@@ -30,6 +30,19 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Folge 10, "Mama"** (Nutzer schickt einen langen Auftrag: "Bruno Extreme Storytime Comedy"). Alles steht in `extrem-comedy.md`. Zurücknehmen: `git log --grep "Folge 10"`, dann `git revert <Nummer>`.
+
+| Wunsch aus dem Auftrag | Neue Regel | So gebaut |
+|---|---|---|
+| Monster wie nervige Leute behandeln | Erst Charakter aufschreiben, dann bauen | eitler Grollo, langsamer Blobb, winzige Mama |
+| Ton professionell und genau zum Bild | **Echte Aufnahmen und echte Instrumente**, kein gerechneter Ton | `beispiel-mama/klang.py`, alles CC0 |
+| Musik bei Pointen weg | Stille vor und nach dem Spruch | `musik: 'aus'` je Szene |
+| Reaktion nach jedem Spruch | Eigenes Bild vom Gegner | 26 kurze Szenen statt 14 |
+| Viel Bewegung, Akrobatik | Salto mit voller Schale, ohne zu verschütten | Szene 13 und 14 |
+| Kreative Beleidigungen, nicht in jedem Satz | Vergleich, falsches Lob, Einzeiler, Tipp abwechseln | siehe Tabelle in `extrem-comedy.md` |
+
+Ob Stimmen und Ton dem Nutzer gefallen, ist noch offen. Claude kann nicht hören, also nachfragen.
+
 **Folge 9, die Geisterbahn: sechs Bilder vor dem Film** (Nutzer: "ein anderes Video mit einer anderen Idee", dann "Wir machen Geisterbahn"). Beim Bauen gelernt:
 - **Das heilige Essen nie vor das Gesicht halten**, sondern seitlich auf Brusthöhe. Zuckerwatte aus vielen kleinen Kugeln mit einem Umriss nur außen. Große gestreifte Kugeln sehen aus wie Wolle.
 - **Decken gestalten.** Im Hochformat ist das obere Drittel oft nur Decke: Wimpel, Fledermäuse an Fäden, Lichterbogen.

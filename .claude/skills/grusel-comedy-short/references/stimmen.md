@@ -61,6 +61,8 @@ Satzmelodie: beginnt oft höher und fällt zum Ende 3 bis 5 Halbtöne ab. Ganz k
 - Fertiges Video prüfen: `hoertest.py film.mp4` versteht jeden Satz an seiner Stelle.
 - Nur Stimmen mischen: `stimmton.py`. Figuren im Tunnel bekommen etwas Hall und stehen links oder rechts, der Erzähler ist trocken in der Mitte.
 
+**Folge 10 "Mama" (auf Probe):** Bruno und Erzähler wie immer, Grollo nach der Grafen-Stimme und danach tiefer, Mama und Blobb frei entworfen (`monster.py`). Warum und wie: `extrem-comedy.md`, "Stimmen für Monster".
+
 **ElevenLabs:** Stand heute: Das Gratis-Konto zeigt 10.000 freie Punkte an, das Sprechen wird aber mit "unusual activity" abgelehnt. In der Meldung steht, dass es nur mit einem Bezahl-Abo weitergeht. Ein kostenloses Konto hat 10.000 Punkte im Monat. Kein zweites Gratis-Konto anlegen: Es wurde sofort gesperrt ("unusual activity"), das nicht umgehen.
 Eigene Stimmen entwerfen geht über die Schnittstelle nur mit Abo.
 

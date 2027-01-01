@@ -253,3 +253,20 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 | 8 | Licht aus, Taschenlampe unterm Kinn | BRUNO: Morgen ist Mathe-Test. / ALLE: Aaaah! |
 | 9 | Alle rennen hinaus, das Schild wackelt | ERZÄHLER: Seit heute arbeitet Bruno hier. |
 | 10 | Dunkel, ein neuer Gast, Taschenlampe an. Zum Schluss Dackel Wurst mit dem Gebiss vom Grafen | BRUNO: Hast du dein Zimmer aufgeräumt? |
+
+## Folge 10: Mama (3D, 45 Sekunden, mit Stimmen, Geräuschen und Musik)
+
+**Idee:** Ein eitles Zottelmonster und ein langsamer Schleim wollen Bruno fressen. Bruno isst Cornflakes und findet, das Monster sieht aus wie ein Badteppich. Am Ende holt das Monster seine Mama.
+**Heilige Sache:** Cornflakes. **Gegner:** Grollo, Blobb und die winzige Mama. **Hinweis von Anfang an:** Am Fell hängt ein Waschzettel: "Badteppich, 30 Grad, nicht föhnen".
+
+| Nr | Bild | Text |
+|---|---|---|
+| 1, 2 | Draußen schleichen zwei Monster im Regen, drinnen isst Bruno. Hinter ihm geht die Tür auf | ERZÄHLER: Mitternacht. Bruno isst Cornflakes. Ein ganz normaler Abend. |
+| 3 bis 5 | Grollo baut sich auf, macht dann brav die Tür zu | GROLLO: Ich werde dich fressen! / BRUNO: Tür zu. Es zieht. |
+| 6 bis 8 | Große Show. Bruno mustert ihn, Schnitt auf den Waschzettel | GROLLO: Ich bin der Schrecken der Nacht! / BRUNO: Bruder, du siehst aus wie der Badteppich von meiner Oma. |
+| 9 bis 12 | Grollo beleidigt, Blobb lacht über den Falschen | GROLLO: Was soll das heißen? / BRUNO: Nichts. Der Teppich ist schöner. / BLOBB: Hihi. Der war gut. / GROLLO: Du gehörst zu mir! / BLOBB: Ach so. |
+| 13, 14 | Angriff, Bruno macht einen Salto mit voller Schale, Grollo kracht in den Kühlschrank | BRUNO: Der Kühlschrank war teurer als du. |
+| 15, 16 | Gebrüll in die Kamera, Bruno steht im Wind | GROLLO: Raaaaaah! / BRUNO: Putz dir mal die Zähne. Alle drei. |
+| 17, 18 | Grollo heult, der Tisch bebt | GROLLO: Das sag ich meiner Mama! / ERZÄHLER: Zwei Minuten später. |
+| 19 bis 22 | Tür knallt auf, die Kamera fährt nach unten: winzig, Lockenwickler. Alle zeigen auf Bruno, Bruno zeigt auf Blobb. Dann hat er zum ersten Mal Angst | MAMA: Wer hat mein Baby beleidigt? Und warum bist du noch wach? |
+| 23 bis 26 | Alle drei im selben Bett, Licht aus, nur Augen | BRUNO: Dein Fell kitzelt. / GROLLO: Deine Füße stinken. / BLOBB: Wer frisst ihn jetzt? / MAMA: Ruhe! |
