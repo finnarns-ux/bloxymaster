@@ -24,6 +24,10 @@ dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidun
 `references/lernheft.md` sammelt alles, was der Nutzer zum Stil gesagt hat, und was davon gilt, auf Probe ist oder verworfen wurde. **Vor jeder Folge lesen, nach jeder
 Rückmeldung ergänzen.** Vor einem Umbau immer die alte Version sichern: Sagt der Nutzer am Ende "nicht gut", kommt alles zurück.
 
+## Zuerst lesen: unsere Serie
+`references/serie-und-plan.md`: die eigene Serie "Hausnummer 13", die erste Staffel, der Arbeitsplan (sechs Bilder zeigen, bevor der Film gebaut wird) und die Bild-Regeln.
+**Neue Ideen kommen von dort, nicht aus fremden Videos.**
+
 ## Ablauf
 1. **Wunsch klären.** Neue Idee, fertiges Skript oder Video? Fehlt nur Kleinkram, sinnvoll entscheiden und sagen.
 2. **Ideen** (wenn gefragt): 10 Stück, je ein Satz mit Widerspruch und Schluss. `references/folgen-analyse.md` lesen,

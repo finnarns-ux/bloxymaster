@@ -5,6 +5,8 @@ Eigene Figur mit derselben Art Humor (gruselige Welt, genervter Junge), nicht No
 **Bruno:** Topfschnitt bis knapp über die müden Augen, grüner Bademantel, Hasen-Hausschuhe, immer eine
 Schüssel Müsli in der Hand. Regel: Ihm ist alles egal, außer sein Müsli.
 
+**Ab jetzt gilt die eigene Serie "Hausnummer 13"**, siehe `.claude/skills/grusel-comedy-short/references/serie-und-plan.md`. Die Liste hier ist der ältere Ideen-Vorrat.
+
 ## 10 Ideen
 1. **Das Monster unterm Bett.** Unter dem Bett atmet etwas. Am Ende hat das Monster selbst Angst: Unter ihm atmet noch was.
 2. **Der Aufzug in den 13. Stock.** Das Haus hat nur fünf. Bruno: "Endlich mal kein Gedränge."
@@ -210,7 +212,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Jule:** Eine hab ich noch. Für den hinter dir.
 - **Bruno:** Schuhe aus, du Vogel.
 
-## Folge 8: Ein Stern. (3D, 45 Sekunden, fertig gebaut, Version 5: Alles passiert gerade jetzt)
+## Folge 8: Ein Stern. (3D, 45 Sekunden, fertig gebaut, Version 6: wie Version 5, aber schönere Küche)
 **Heilige Sache:** das Käsebrot · **Hinweis im ersten Bild:** Der Dackel starrt auf die langen Haare · **Schluss:** Der Dackel trägt die Haare
 
 - **Erzähler:** Zwei Uhr nachts. Bruno macht sich ein Käsebrot. Sonst ist alles ruhig. *(Dazu schleicht der Einbrecher ins Haus. Die Diele knarrt)*

@@ -29,6 +29,18 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Eigener Plan und schönere Bilder: Version 6** (Nutzer: "fokussieren wir uns erstmal darauf, dass die Videos gut aussehen und wir einen guten Plan haben und nicht immer andere Videos klauen müssen").
+Zurücknehmen: `git log --grep "Ein Stern. Version 6"`, dann `git revert <Nummer>`. Stimmen ruhen so lange, es bleibt bei der jetzigen.
+
+| Schwach in Version 5 | Neue Regel | So gebaut |
+|---|---|---|
+| Große leere Flächen: Tisch, Kühlschrank, Flur, Handy | **Jede große Fläche bekommt etwas darauf** | Holzmaserung, Zettel, Bilder, gefüllte Kühlschranktür |
+| Das Käsebrot sah wie Pappe aus | **Der wichtigste Gegenstand ist der schönste** | Kruste, Krume, laufender Käse |
+| Licht kam von nirgendwo | **Man sieht, woher das Licht kommt** | Mondstrahl, Lampe im Flur, Lichterkette |
+| Jede Idee begann mit einem fremden Video | **Ideen kommen aus der eigenen Serie** | `serie-und-plan.md`: "Hausnummer 13" mit acht Folgen |
+
+Verworfen beim Ausprobieren: dicke Lichtstrahlen (alles wurde milchig), Käsetropfen aus einzelnen Stäben (sah aus wie eine Gabel).
+
 **Umbau von "Ein Stern." zu Version 2** (Nutzer: "Wie machen wir das noch besser", dann "Mach das mal"). Version 1 ist gesichert.
 Zurücknehmen: `git log --grep "Ein Stern. Version 2"` nennt die Nummer, dann `git revert <Nummer>`. Dieses Heft danach nicht mit zurücksetzen, sondern den Stand ändern.
 
