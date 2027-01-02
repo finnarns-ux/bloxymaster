@@ -326,22 +326,22 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Mama:** Nur noch fünf Minuten!
 - **Bruno:** Verräter.
 
-## Folge 13: Das WLAN ist weg (Skript, Alltag, etwa 35 Sekunden)
+## Folge 13: Das WLAN ist weg (Alltag, 39 Sekunden, fertig gebaut: `kit3d/beispiel-wlan`)
 
 **Idee:** Das WLAN ist weg. Alle drehen durch, nur Bruno nicht. **Hinweis von Anfang an:** Das Körbchen vom Hund ist leer, und ein Kabel läuft aus dem Bild.
 
 | Bild | Text | Gesicht |
 |---|---|---|
 | Wohnzimmer. Bruno sitzt mit dem Handy auf dem Sofa, Papa schläft daneben. Das Körbchen ist leer, ein Kabel rutscht langsam aus dem Bild | **Mama:** Das WLAN ist weg! | Bruno guckt weiter aufs Handy |
-| Mama steht auf dem Tisch, hält den Laptop hoch und umklammert mit der anderen Hand die Gardinenstange | **Mama:** Ich hab einen Balken! | Mama strahlt |
-| Die Gardine kracht herunter und begräbt Mama | **Bruno:** Das ist die Gardinenstange. | tot |
-| Ein Arm kommt unter der Gardine hervor und zeigt zum Sofa | **Mama:** Hol Papa! | Bruno guckt nur zur Seite |
-| Papa, Augen zu, hebt einen Finger | **Papa:** Einfach mal aus- und wieder anmachen. | schläft |
+| Mama steht auf einem Stuhl, der auf einem Hocker steht, hält den Laptop hoch und umklammert mit der anderen Hand die Gardinenstange | **Mama:** Ich hab einen Balken! | Mama strahlt |
+| Nah auf Bruno. Danach gibt die Stange nach, Mama fällt mit ihr aus dem Bild | **Bruno:** Das ist die Gardinenstange. | tot |
+| Aus dem Gardinen-Haufen gucken nur Mamas Kopf und ein Arm. Sie winkt | **Mama:** Hol Papa! | Bruno guckt nur zur Seite |
+| Papa, Augen zu, hebt die Hand | **Papa:** Mach ihn mal aus und wieder an. | schläft |
 | Nah auf Bruno | **Bruno:** Dich? | tot |
-| Schwarzes Bild mit Schrift, dann: Lagerfeuer aus Fernsehzeitungen, Papa malt Strichmännchen an die Wand | **Erzähler:** Zehn Minuten später. | |
+| Abend. Lagerfeuer aus Fernsehzeitungen, Papa malt mit Mayo Strichmännchen und ein WLAN-Zeichen an die Wand, Gardinen als Fell | **Erzähler:** Zehn Minuten später. | |
 | Mama liest mit Tränen in den Augen auf einer Flasche | **Mama:** So ein schönes Ende. | gerührt |
 | Bruno guckt auf die Flasche | **Bruno:** Das ist Shampoo. | tot |
-| Alle sitzen steif nebeneinander. Stille | **Papa:** Und? Wie läuft's im Kindergarten? | bemüht |
+| Alle sitzen steif nebeneinander. Stille | **Papa:** Und? Wie läuft es im Kindergarten? | bemüht |
 | Bruno, lange Pause | **Bruno:** Ich bin vierzehn. | tot |
-| Bruno geht dem Kabel nach. Hinter dem Sofa: der Hund mit Decke, Router und Laptop. Er guckt eine Serie über Würste. Beide sehen sich an. Der Hund rückt ein Stück | **Mama:** Bruno! Hast du das WLAN gefunden? | Mama nur zu hören |
+| Bruno geht dem Kabel nach. Der Hund sitzt in einem Zelt aus Decken (Schild "PRIVAT", Fanclub-Plakat) mit Router und Laptop. Er guckt eine Serie über Würste. Beide sehen sich an. Der Hund rückt ein Stück | **Mama:** Bruno! Hast du das WLAN gefunden? | Mama nur zu hören |
 | Bruno sitzt neben dem Hund unter der Decke, beide essen Chips | **Bruno:** Nö. | tot |

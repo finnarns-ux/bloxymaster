@@ -21,7 +21,7 @@ Der Nutzer fand die Storys zu kurz und deshalb nicht witzig. Ein Spruch und ein 
 - **Ort oder Person wechseln**, mindestens zweimal. Nie die ganze Folge lang dasselbe Gespräch.
 - **Nach dem vermeintlichen Ende kommt noch etwas.** Erst der Schluss zur Hauptsache, dann ein zweiter zur Sache aus dem ersten Bild.
 - **Probe:** Lässt sich eine Station streichen, ohne dass etwas fehlt, ist sie zu schwach. Bessere suchen.
-Muster: Folge 12 "Essen ist fertig!" in `docs/neue-folgen.md`.
+Muster: Folge 12 "Essen ist fertig!" und, in der neuen kurzen Länge, Folge 13 "Das WLAN ist weg" in `docs/neue-folgen.md`.
 
 ## Was sich im Bild ändert
 - Auch mal Tag: Sonne durchs Fenster, hellblauer Himmel, trotzdem kräftige Farben.

@@ -35,6 +35,17 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Folge 13, "Das WLAN ist weg"** (Nutzer zum Skript: "Dann mach das Video besser"). 39 Sekunden, 17 Szenen. Zurücknehmen: `git log --grep "Folge 13"`, dann `git revert <Nummer>`.
+- **Zuerst die schwächste Figur neu bauen.** Bruno sah gut aus, Mama nicht. Neue Mama: große Augen mit Wimpern, großer Mund, Dutt mit Kochlöffel, rosa Strickjacke, Ringelshirt (`Mutter` in `familie.js`).
+- **Jeder Satz bekommt einen Witz im Bild.** Mama fällt mit der Gardine herunter, danach guckt nur ihr Kopf aus dem Haufen. Papa malt mit Mayo ein WLAN-Zeichen an die Wand. Beim Hund hängt ein Fanclub-Plakat.
+- **Alle werden wilder, Bruno bleibt gleich.** Er sitzt in fast jeder Szene am selben Platz mit demselben Gesicht. Genau dadurch wird der Rest lustig.
+- **Die Lösung liegt im ersten Bild:** leeres Körbchen und ein Kabel, das wegrutscht. Keiner sagt etwas dazu.
+- **Erst das Bild kaputt machen, dann der Spruch aus.** Nach "Das ist die Gardinenstange." kommt eine kleine Stille, dann kracht es.
+- **Was danach kaputt ist, bleibt kaputt:** Die Gardine hängt als Umhang an Mama und als Schärpe an Papa, das Bild hängt schief.
+- **Nie ein einzelner Finger nach oben.** Das sah aus wie ein Stinkefinger. Offene Hand oder winken.
+- **Wichtige kleine Dinge brauchen eine Farbe, die sonst nicht im Bild ist.** Das gelbe Kabel war auf dem bunten Teppich kaum zu sehen, jetzt ist es lila.
+- **Fremdwörter für die Aufnahme so schreiben, wie man sie spricht** ("Weelahn", "Schampuh"). Im Untertitel steht das echte Wort. Nach neuen Aufnahmen die alten `roh/*.json` löschen, sonst wird das alte Ergebnis bewertet.
+
 **Folge 12, "Essen ist fertig!"** (erste reine Alltags-Folge, 34 Szenen). Zurücknehmen: `git log --grep "Folge 12"`, dann `git revert <Nummer>`.
 - **Alltag wie ein Abenteuer filmen:** Die rohe Kartoffel bekommt einen Lebensbalken und die Schrift "ENDGEGNER", wie in Brunos Spiel. Der Witz aus dem ersten Bild (Spiel) kommt in der Küche wieder.
 - **Jede Station hat ihren eigenen Ort oder ihr eigenes Ding:** Zimmer, Kartoffel, Schälen, Sofa, Auflauf, Telefon, Nacht. Alle 7 bis 10 Sekunden etwas Neues.
