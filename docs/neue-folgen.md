@@ -289,7 +289,7 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 | 14, 15 | Wind weht herein. Das Monster macht noch brav die Tür zu | BRUNO: Tür zu, es zieht. |
 | 16 | Bruno isst weiter. Der Betonmann steht plötzlich neben ihm und hält die Packung, das Monster klebt am Fenster | stumm |
 
-## Folge 12: Essen ist fertig! (Alltag, etwa 80 Sekunden)
+## Folge 12: Essen ist fertig! (Alltag, 72 Sekunden, fertig gebaut: `kit3d/beispiel-essen`)
 
 **Idee:** Mama ruft zum Essen, aber es gibt noch gar keins. Bruno muss alles machen, nur essen darf er nicht.
 **Heilige Sache:** sein letztes Level. **Gegner:** Mama, Papa auf dem Sofa, der Auflauf, das Telefon. **Hinweis von Anfang an:** Dackel Wurst starrt auf den Controller.

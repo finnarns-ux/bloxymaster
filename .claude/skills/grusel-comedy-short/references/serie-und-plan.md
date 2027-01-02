@@ -31,6 +31,7 @@ Neu sind jedes Mal: die besondere Figur, der Gag im Hintergrund, der Trick und d
 | Geisterbahn | Geisterbahn | Graf, Hexe, Mumie | Schulnoten, Preisschild am Grafen | Salto im Wagen | Bruno arbeitet dort |
 | Mama | Küche bei Nacht | Grollo, Blobb, winzige Mama | Waschzettel am Fell | Salto mit Müslischale | alle in einem Bett |
 | Der Betonmann | Küche bei Nacht | Betonmann | steht die ganze Zeit da, nur die Augen bewegen sich | keiner | steht plötzlich neben Bruno, Monster am Fenster |
+| Essen ist fertig! | Zimmer, Küche am Tag, Wohnzimmer | Mama, Papa auf dem Sofa, laufender Auflauf | Kartoffel als Endgegner, Papa guckt mit den Ohren | Schälen in Turbo | drei Stunden später, Dackel hat das Level gewonnen |
 
 Schon doppelt benutzt und deshalb erst mal Pause: Küche bei Nacht, Grollo, Cornflakes, Preisschild, Salto. Die nächste Folge spielt woanders und hat einen anderen Gegner, außer der Nutzer wünscht es anders.
 

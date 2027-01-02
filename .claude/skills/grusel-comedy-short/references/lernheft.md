@@ -33,6 +33,18 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
+**Folge 12, "Essen ist fertig!"** (erste reine Alltags-Folge, 34 Szenen). Zurücknehmen: `git log --grep "Folge 12"`, dann `git revert <Nummer>`.
+- **Alltag wie ein Abenteuer filmen:** Die rohe Kartoffel bekommt einen Lebensbalken und die Schrift "ENDGEGNER", wie in Brunos Spiel. Der Witz aus dem ersten Bild (Spiel) kommt in der Küche wieder.
+- **Jede Station hat ihren eigenen Ort oder ihr eigenes Ding:** Zimmer, Kartoffel, Schälen, Sofa, Auflauf, Telefon, Nacht. Alle 7 bis 10 Sekunden etwas Neues.
+- **Eine verrückte Sache pro Alltags-Folge reicht** (der Auflauf bekommt Beine), und alle behandeln sie normal: Mama ruft "Hinsetzen!", und auch der Auflauf setzt sich.
+- **Der Erste im Bild ist der Letzte im Bild:** Der Dackel starrt in Szene 1 auf den Controller und hat am Ende gewonnen.
+- **Keiner sagt, was passiert:** Bruno erklärt weder die Spinnweben noch Papas Bart. "Drei Stunden später" reicht.
+- **Ruf aus einem anderen Zimmer** klingt dumpf und mit Hall (`FERN` in `klang.py`).
+- **Innen am Tag** braucht mehr Licht von vorn, sonst sind die Gesichter dunkel (`tagL` in `buehne.js`).
+- **Erwachsene klingen wie Erwachsene:** Die alte Mama-Stimme war zu piepsig (400 Hz). Die neue liegt bei 230 Hz, Papa bei 85 Hz. Nach dem Aufnehmen immer messen.
+- **Ganze Figur prüfen:** Im letzten Bild steckte Bruno halb im Bett. Jede Szene einmal groß ansehen, auch das Ende.
+- **Stimme nachbauen:** Hinweistext und Aufnahme müssen genau gleich enden. Fehlt am Ende der Aufnahme ein Wort, sagt die Stimme es vor jedem neuen Satz.
+
 **Folge 11, "Der Betonmann"** (Nutzer schickt Figuren und Sätze fertig auf Englisch: Küche mit Blaugrün, Schachbrettboden, oranger Lampe, Bruno im blauen Pi-Hoodie, rosa Zottelmonster, grauer Betonmann, 25 bis 35 Sekunden).
 Zurücknehmen: `git log --grep "Folge 11"`, dann `git revert <Nummer>`.
 - **Genau so will er es haben:** Er beschreibt Küche, Bruno und Grollo so, wie sie in "Mama" aussehen. Farben, Linien und Bruno sind also die Vorlage für neue Folgen. Ort, Gegner und Gag wechseln trotzdem.
