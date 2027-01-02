@@ -65,7 +65,7 @@ def leg(Z,x,t,g,pan=0):
     x=x[:max(0,Z.shape[1]-k)]; Z[0,k:k+len(x)]+=x*g*np.cos((pan+1)*np.pi/4)*1.414; Z[1,k:k+len(x)]+=x*g*np.sin((pan+1)*np.pi/4)*1.414
 fehlt=sorted({n for _,n,_ in P['laute'] if n not in K}|{e[0] for L in K.values() for e in L if e[1] and not len(lade(e[0]))}); print('fehlt:',fehlt or 'nichts')
 # ---------- Stimmen ----------
-ST=np.zeros((2,N)); PAN={'n':0,'t':-.08,'f':.12,'p':.08,'w':.05}; VOL={'n':1,'t':1,'f':1,'p':.95,'w':.95}; LAUT={'f1':1.3,'t8':1.1,'t3':1.1,'t4':1.1}; FERN={'f1','f11'}; TV={'w1','w2'}
+ST=np.zeros((2,N)); PAN={'n':0,'t':-.08,'f':.12,'p':.08,'w':.05}; VOL={'n':1,'t':1,'f':1,'p':.95,'w':.95}; LAUT={'f1':1.3,'t8':1.3,'t3':1.1,'t4':1.1}; FERN={'f1','f11'}; TV={'w1','w2'}
 def stimme(i):
     w=wave.open(f'v/{i}_f.wav'); return np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
 def laut(x):
@@ -170,7 +170,7 @@ for a,b,m in M:
     if m!='aus':huell[int(a*SR):int(b*SR)]=1
 g=np.ones(int(.12*SR))/int(.12*SR); MU*=np.convolve(huell,g,'same')
 # jeder Musikteil bekommt seine eigene Lautstärke (dB unter der Stimme), sonst verschwindet das Zupfen neben den Posaunen
-PEG={'hektik':-23,'floete':-20,'engel':-19,'steinzeit':-17,'schmalz':-22,'an':-10,'leise':-15,'tick':-15,'drama':-8,'schlaf':-12,'schluss':-7,'spiel':-13,'sieg':-8,'werbung':-11,'drama2':-9}; gm=np.ones(N)
+PEG={'hektik':-23,'floete':-29,'engel':-19,'steinzeit':-17,'schmalz':-22,'an':-10,'leise':-15,'tick':-15,'drama':-8,'schlaf':-12,'schluss':-7,'spiel':-13,'sieg':-8,'werbung':-11,'drama2':-9}; gm=np.ones(N)
 def teilpegel(m):
     x=np.concatenate([MU[:,int(a*SR):int(b*SR)] for a,b,q in M if q==m],1); h=np.sqrt((x[:,:x.shape[1]//2205*2205].reshape(2,-1,2205)**2).mean((0,2))); h=h[h>.15*h.max()]; return np.sqrt((h**2).mean())
 for m in PEG:
