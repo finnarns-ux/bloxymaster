@@ -21,8 +21,17 @@ Der Nutzer hat nach "Essen ist fertig!" genau aufgeschrieben, wie Bruno und die 
 - Kleine absurde Übertreibungen sind erwünscht, auch ein Auflauf, der wegläuft, oder Spinnweben nach Stunden.
 - Der Witz muss sofort klar sein. Nichts erklären. Kurze Sätze, die auch als Untertitel funktionieren.
 
+## Viel Gerede, viel los (neueste Rückmeldung)
+Der Nutzer fand 47 Wörter in 39 Sekunden zu wenig: "Da passiert zu wenig, zu wenig gesagt, die anderen sollen mehr reden."
+- **Mama und Papa reden fast ohne Pause**, Bruno bleibt bei ein bis vier Wörtern. Gerade dieser Unterschied ist lustig.
+- **Lange Sätze der anderen brauchen einen Witz am Ende.** "Ich war mitten im Video! Der Mann wollte gerade den Kuchen anschneiden!"
+- **Aufbau pro Szene:** Jemand regt sich über Kleinkram auf, steigert sich hinein, Bruno macht mit einem Wort die Luft raus.
+- **Telefonate sind Gold:** Man hört nur Mamas Hälfte und denkt sich den Rest. "Nein, keiner ist verletzt!"
+- **In jeder Szene passiert auch etwas im Bild**, das mit dem Satz zu tun hat. Keine Szene, in der einer nur sitzt und redet.
+- Pausen nur direkt vor oder nach einer Pointe, höchstens eine Sekunde.
+
 ## Länge und Aufbau
-**25 bis 45 Sekunden**, rund 50 bis 85 Wörter. Kurz heißt nicht dünn: Zu dünne Storys fand der Nutzer früher nicht witzig, also in jede Szene einen eigenen Witz.
+**25 bis 45 Sekunden**, bei viel Gerede bis etwa 60. Rund 3 Wörter pro Sekunde. Kurz heißt nicht dünn: Zu dünne Storys fand der Nutzer früher nicht witzig, also in jede Szene einen eigenen Witz.
 1. Bruno macht etwas Normales.
 2. Etwas stört oder geht schief.
 3. Zwei bis drei kurze Wortwechsel, Bruno antwortet trocken.

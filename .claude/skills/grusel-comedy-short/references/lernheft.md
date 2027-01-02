@@ -32,10 +32,18 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "mit den Stimmen machen wir nicht weiter, wir verbessern die Personen" | Brunos Stimme so lassen, Arbeit in Figuren stecken |
 | "Der Betonmann soll vielleicht in einem Video drin sein, nicht in allen, und immer unterschiedliche Sachen" | **Jede Folge bekommt etwas Neues.** Besondere Figuren und ihr Gag gelten nur für eine Folge. Keinen Dauerwitz daraus machen, außer der Nutzer wünscht es. Liste der verbrauchten Sachen: `serie-und-plan.md`, "Schon benutzt" |
 | "Die Storys sind immer zu kurz und dann nicht mehr witzig" | **Mehr Geschichte:** mindestens fünf Stationen, an jeder geht etwas Neues schief. Ideen nie nur als Witz plus Schluss zeigen, sondern gleich ganz erzählen. Regeln: `alltag.md`, "Genug Geschichte" |
+| "Da passiert zu wenig, zu wenig gesagt manchmal, mach es viel besser mit dem, was die sagen, die anderen sollen mehr reden" (zu Folge 13, Version 1) | **Die anderen reden viel, Bruno wenig.** Rund 130 bis 160 Wörter, davon Bruno höchstens 20. Keine stumme Szene länger als 2 Sekunden, etwa alle 2 Sekunden ein neues Bild. Genaue Regeln: `bruno-sketch.md`, "Viel Gerede, viel los" |
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
-**Folge 13, "Das WLAN ist weg"** (Nutzer zum Skript: "Dann mach das Video besser"). 39 Sekunden, 17 Szenen. Zurücknehmen: `git log --grep "Folge 13"`, dann `git revert <Nummer>`.
+**Folge 13, Version 2** (Nutzer zu Version 1: "zu wenig passiert, zu wenig gesagt, die anderen sollen mehr reden"). Zurücknehmen: `git log --grep "Folge 13 Version 2"`, dann `git revert <Nummer>`.
+- **47 Wörter wurden rund 155.** Bruno hat davon nur 18. Mama jammert über ein Kuchenvideo, telefoniert mit Sabine und liest Shampoo vor. Papa redet im Schlaf und erklärt seine Kunst.
+- **Jede Figur hat ihre eigene Art Quatsch:** Mama macht aus Kleinkram ein Drama, Papa ist stolz auf Unsinn, Bruno verbessert mit einem Wort.
+- **Was gesagt wird, sieht man auch:** "Keiner atmet!" und sogar Papas Zzz bleibt in der Luft stehen. "Energiesparmodus" und über Papa blinkt ein leerer Akku. "Mathe-Hausaufgaben" und die Hefte mit der Fünf liegen im Feuer.
+- **Ein Grund für das letzte Wort:** Bruno sagt erst "Nö.", als die Serie gerade spannend ist. Danach kommt noch ein Witz obendrauf ("Ich bin vegan." sagt die Wurst).
+- **Auch Dinge dürfen reden:** Die Würste in der Serie haben einen Mund und eine eigene Stimme (`oper` in `wlan.js`, Stimme `w`).
+
+**Folge 13, Version 1, "Das WLAN ist weg"** (Nutzer zum Skript: "Dann mach das Video besser"). 39 Sekunden, 17 Szenen. Zurücknehmen: `git log --grep "Folge 13"`, dann `git revert <Nummer>`.
 - **Zuerst die schwächste Figur neu bauen.** Bruno sah gut aus, Mama nicht. Neue Mama: große Augen mit Wimpern, großer Mund, Dutt mit Kochlöffel, rosa Strickjacke, Ringelshirt (`Mutter` in `familie.js`).
 - **Jeder Satz bekommt einen Witz im Bild.** Mama fällt mit der Gardine herunter, danach guckt nur ihr Kopf aus dem Haufen. Papa malt mit Mayo ein WLAN-Zeichen an die Wand. Beim Hund hängt ein Fanclub-Plakat.
 - **Alle werden wilder, Bruno bleibt gleich.** Er sitzt in fast jeder Szene am selben Platz mit demselben Gesicht. Genau dadurch wird der Rest lustig.
