@@ -1,11 +1,13 @@
 ---
 name: grusel-comedy-short
-description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels), in denen etwas wirklich Gruseliges passiert und die Hauptfigur nur genervt ist. Enthält Humor-Regeln, Satzmuster, Mimik, passende ElevenLabs-Stimmen, Figurenbau, Stadt, Look, Folgen-Bauplan, genaue Maße zum Nachbauen und einen fertigen Zeichen-Baukasten für MP4-Videos aus der Analyse von acht Vorbildern sowie die eigene Figur Bruno. Immer benutzen, wenn es um Bruno, Nox oder "so Videos wie vorhin" geht, um neue Folgen, Ideen, Sprüche, Skripte, Stimmen, Monster oder Storyboards für gruselig-lustige Cartoons, um eine genervte oder coole Figur gegen Monster, oder wenn jemand weitere solche Videos zum Studieren schickt, auch wenn das Wort Skill nicht fällt.
+description: Schreibt und plant kurze Hochkant-Cartoons (TikTok, Shorts, Reels), in denen ganz normale Alltagssachen oder etwas Gruseliges passieren und die freche Hauptfigur Bruno nur genervt ist. Enthält Humor-Regeln, Satzmuster, Mimik, passende ElevenLabs-Stimmen, Figurenbau, Stadt, Look, Folgen-Bauplan, genaue Maße zum Nachbauen und einen fertigen Zeichen-Baukasten für MP4-Videos aus der Analyse von acht Vorbildern sowie die eigene Figur Bruno. Immer benutzen, wenn es um Bruno, Nox oder "so Videos wie vorhin" geht, um neue Folgen, Ideen, Sprüche, Skripte, Stimmen, Monster oder Storyboards für gruselig-lustige Cartoons, um eine genervte oder coole Figur gegen Monster, oder wenn jemand weitere solche Videos zum Studieren schickt, auch wenn das Wort Skill nicht fällt.
 ---
 
 # Grusel-Comedy-Short
 
 Der ganze Humor steht auf einem Satz: **Die Welt meint den Horror ernst, nur die Hauptfigur nicht.**
+**Nicht jede Folge ist Grusel.** Der Nutzer will vor allem normale Sachen aus dem Alltag (Schule, Familie, Supermarkt), in denen Bruno frech und entspannt bleibt: zuerst `references/alltag.md` lesen. Was unten über Monster und Gefahr steht, gilt nur für Grusel-Folgen.
+
 Bild, Licht und Musik nehmen die Gefahr ernst. Die Hauptfigur ist wie ein **14-Jähriger in der Pubertät**: völlig entspannt,
 genervt, frech, und sie regt sich nur über Kleinkram auf. Sobald sie Angst zeigt, ist der Witz weg.
 
@@ -47,7 +49,7 @@ Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß.
 passende Referenz schreiben und dabei falsche alte Regeln berichtigen, statt nur anzuhängen.
 
 ## Länge: 45 Sekunden
-Der Nutzer will Folgen von **höchstens 45 Sekunden**, auch wenn die Vorbilder 70 bis 117 Sekunden dauern. Das sind rund
+Der Nutzer will, dass die Folgen **immer 45 Sekunden** dauern (44 bis 45,0 s, nicht länger und nicht viel kürzer), auch wenn die Vorbilder 70 bis 117 Sekunden dauern. Das sind rund
 **100 bis 110 gesprochene Wörter** in 20 kurzen Sätzen. Pausen im Satz auf 0,2 s kürzen, das Monster darf 0,3 s haben.
 Teil 3 und 4 des Bauplans zusammenziehen, nur eine Runde statt drei.
 
@@ -134,7 +136,7 @@ Brotdose), nicht über Blut. Ein Tritt darf wehtun wie im Zeichentrick (Stern, w
 Freche Schimpfwörter sind erwünscht, siehe oben.
 
 ## Checkliste
-- Höchstens 45 Sekunden?
+- 44 bis 45 Sekunden?
 - Hat jede Szene ihren eigenen kleinen Witz? Kommt vor der Pointe eine Pause und danach Stille?
 - Gibt es Gegensätze, also mindestens einen Gelangweilten und einen Nervösen?
 - Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?

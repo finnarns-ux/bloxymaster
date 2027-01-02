@@ -17,6 +17,9 @@ Damit dreht sich das Gruselhaus um: Nicht der Gast ist das Problem für das Haus
 5. **Die Bewertung:** ein Stern, drei kurze Sätze, der letzte trifft.
 6. **Das Regal:** Im Flur steht ein Regal mit allen geklauten Sachen. Jede Folge steht eine mehr darin. Wer alles kennt, sucht danach.
 
+## Nicht immer Grusel
+Der Nutzer will auch ganz normale Geschichten. Erst in `alltag.md` nach einer Idee schauen, dann hier.
+
 ## Jede Folge etwas Neues
 Wunsch des Nutzers: nicht dieselbe Sache in allen Videos, sondern **immer unterschiedliche**. Fest bleibt nur Bruno mit seiner Art und der Look.
 Neu sind jedes Mal: die besondere Figur, der Gag im Hintergrund, der Trick und der Schluss. Auch Ort und Essen möglichst wechseln. Vor jedem Skript in diese Liste schauen und danach ergänzen.
