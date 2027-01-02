@@ -24,12 +24,12 @@ Neu sind jedes Mal: die besondere Figur, der Gag im Hintergrund, der Trick und d
 **Schon benutzt**
 | Folge | Ort | Besondere Figur | Gag | Trick | Schluss |
 |---|---|---|---|---|---|
-| Ein Stern. | Flur, Küche | Einbrecher mit langen Haaren | Dackel klaut die Haare | siehe Folge | schlechte Bewertung |
+| Ein Stern. | Flur, Küche | Einbrecher mit langen Haaren | Dackel klaut die Haare | Käse mit dem Fuß zurück aufs Brot gekickt | schlechte Bewertung, Dackel trägt die Haare |
 | Geisterbahn | Geisterbahn | Graf, Hexe, Mumie | Schulnoten, Preisschild am Grafen | Salto im Wagen | Bruno arbeitet dort |
 | Mama | Küche bei Nacht | Grollo, Blobb, winzige Mama | Waschzettel am Fell | Salto mit Müslischale | alle in einem Bett |
 | Der Betonmann | Küche bei Nacht | Betonmann | steht die ganze Zeit da, nur die Augen bewegen sich | keiner | steht plötzlich neben Bruno, Monster am Fenster |
 
-Küche bei Nacht und Grollo kamen zweimal hintereinander. Die nächste Folge spielt woanders und hat einen anderen Gegner, außer der Nutzer wünscht es anders.
+Schon doppelt benutzt und deshalb erst mal Pause: Küche bei Nacht, Grollo, Cornflakes, Preisschild, Salto. Die nächste Folge spielt woanders und hat einen anderen Gegner, außer der Nutzer wünscht es anders.
 
 ## Erste Staffel
 | Nr | Gast | Er will | Bruno isst | Wurst klaut | Bewertung |
