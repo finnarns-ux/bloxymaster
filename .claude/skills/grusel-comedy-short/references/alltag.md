@@ -12,6 +12,15 @@ Bei Grusel nimmt die Welt den Horror ernst. Im Alltag gilt: **Die anderen machen
 5. **Der Gegner ist ein normaler Mensch mit einer Macke** und schlagfertig. Er darf auch mal gewinnen. Mama gewinnt immer.
 6. **Der Schluss dreht es um:** Bruno macht genau das, worüber er sich beschwert hat, oder der andere bekommt es zurück.
 
+## Genug Geschichte für 45 Sekunden
+Der Nutzer fand die Storys zu kurz und deshalb nicht witzig. Ein Spruch und ein Schluss reichen nicht.
+- **Mindestens fünf Stationen.** Alle 5 bis 8 Sekunden kommt ein neues Problem, und es entsteht aus dem letzten.
+- **Jede Station hat Aufbau, Spruch und Konter.** Der andere antwortet, und der Konter ist oft der bessere Witz ("Ich bin fertig. Mit den Nerven.").
+- **Ort oder Person wechseln**, mindestens zweimal. Nie die ganze Folge lang dasselbe Gespräch.
+- **Nach dem vermeintlichen Ende kommt noch etwas.** Erst der Schluss zur Hauptsache, dann ein zweiter zur Sache aus dem ersten Bild.
+- **Probe:** Lässt sich eine Station streichen, ohne dass etwas fehlt, ist sie zu schwach. Bessere suchen.
+Muster: Folge 12 "Essen ist fertig!" in `docs/neue-folgen.md`.
+
 ## Was sich im Bild ändert
 - Auch mal Tag: Sonne durchs Fenster, hellblauer Himmel, trotzdem kräftige Farben.
 - Übertreibung durch die Kamera statt durch Monster: dramatischer Zoom auf eine Kartoffel, Zeitlupe beim Kleingeld, Western-Duell an der Kasse.

@@ -29,6 +29,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "mach da gratis" | Nur kostenlose Werkzeuge |
 | "mit den Stimmen machen wir nicht weiter, wir verbessern die Personen" | Brunos Stimme so lassen, Arbeit in Figuren stecken |
 | "Der Betonmann soll vielleicht in einem Video drin sein, nicht in allen, und immer unterschiedliche Sachen" | **Jede Folge bekommt etwas Neues.** Besondere Figuren und ihr Gag gelten nur für eine Folge. Keinen Dauerwitz daraus machen, außer der Nutzer wünscht es. Liste der verbrauchten Sachen: `serie-und-plan.md`, "Schon benutzt" |
+| "Die Storys sind immer zu kurz und dann nicht mehr witzig" | **Mehr Geschichte in die 45 Sekunden:** mindestens fünf Stationen, an jeder geht etwas Neues schief. Ideen nie nur als Witz plus Schluss zeigen, sondern gleich ganz erzählen. Regeln: `alltag.md`, "Genug Geschichte" |
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
