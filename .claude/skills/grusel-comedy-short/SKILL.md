@@ -48,10 +48,9 @@ Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <vi
 Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die
 passende Referenz schreiben und dabei falsche alte Regeln berichtigen, statt nur anzuhängen.
 
-## Länge: 45 Sekunden
-Der Nutzer will, dass die Folgen **immer 45 Sekunden** dauern (44 bis 45,0 s, nicht länger und nicht viel kürzer), auch wenn die Vorbilder 70 bis 117 Sekunden dauern. Das sind rund
-**100 bis 110 gesprochene Wörter** in 20 kurzen Sätzen. Pausen im Satz auf 0,2 s kürzen, das Monster darf 0,3 s haben.
-Teil 3 und 4 des Bauplans zusammenziehen, nur eine Runde statt drei.
+## Länge: 1 Minute bis 1:30
+Neuester Wunsch des Nutzers: **"1.30 min oder 1 min, kommt auf die Story an".** Die früheren 45 Sekunden gelten nicht mehr, die Storys waren ihm damit zu kurz und nicht mehr witzig.
+Rund **130 bis 210 gesprochene Wörter**. Die Länge kommt aus mehr Stationen (`references/alltag.md`, "Genug Geschichte"), nicht aus längeren Pausen. Trägt die Story nur eine Minute, bei einer Minute aufhören.
 
 ## Comedy zuerst: der entspannte Teenager
 Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
@@ -79,7 +78,7 @@ Jule (Pizzabotin), Herr Krause (Nachbar) und der beleidigte Einbrecher mit den l
 - **Stimme:** normale, warme Stimme, höchstens 1 bis 2 Halbtöne tiefer. Nicht verzerren, nicht doppeln, kein großer Hall.
 - **Laut werden darf nur die Hauptfigur**, einmal.
 
-## Bauplan einer Folge (Zeiten für 60 bis 115 Sekunden, bei 45 Sekunden etwa halbieren)
+## Bauplan einer Folge (Zeiten für 60 bis 115 Sekunden)
 | Teil | Zeit | Was passiert |
 |---|---|---|
 | 1. Widerspruch | 0 bis 5 s | Zwei Dinge, die nicht zusammen wahr sein können. Gefahr schon im Bild |
@@ -136,7 +135,7 @@ Brotdose), nicht über Blut. Ein Tritt darf wehtun wie im Zeichentrick (Stern, w
 Freche Schimpfwörter sind erwünscht, siehe oben.
 
 ## Checkliste
-- 44 bis 45 Sekunden?
+- 60 bis 90 Sekunden, und keine Station ist Füllung?
 - Hat jede Szene ihren eigenen kleinen Witz? Kommt vor der Pointe eine Pause und danach Stille?
 - Gibt es Gegensätze, also mindestens einen Gelangweilten und einen Nervösen?
 - Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?

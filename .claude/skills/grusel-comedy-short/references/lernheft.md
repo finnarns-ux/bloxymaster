@@ -19,7 +19,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "die ganze Zeit so rumstehen" war schlecht | In jeder Szene passiert etwas mit Körper oder Händen |
 | "Mund und so sollen sich gut bewegen" | Lippen aus Buchstaben und gemessener Lautstärke |
 | "er soll nicht schon voraus sagen, was passiert oder ob einer hinter ihm steht, sondern irgendwas anderes" | **Der Held verrät nichts.** Erst passiert es, dann Stille, dann ein Spruch über etwas anderes. Tabelle in `anfang.md` |
-| "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Zuletzt: "die Videos sollen immer 45 Sekunden gehen". Also **44 bis 45,0 s**, zuerst normale Pausen kürzen |
+| "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Überholt. **Neu: "1.30 min oder 1 min, kommt auf die Story an"**, also 60 bis 90 Sekunden |
 | "nicht nur immer so Grusel Storys, sondern einfach normale Sachen, die passieren, wo er halt ist, wie er ist, frech und so" | **Alltag ist der Normalfall**, Grusel nur ab und zu. Regeln und Ideen: `alltag.md` |
 | "Monster meistens nicht so krass" | Gegner sind normale Leute oder Hunde |
 | "die sagen auch voll viele Beleidigungen" | Freche, harmlose Beleidigungen wegen Kleinkram |
@@ -29,7 +29,7 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "mach da gratis" | Nur kostenlose Werkzeuge |
 | "mit den Stimmen machen wir nicht weiter, wir verbessern die Personen" | Brunos Stimme so lassen, Arbeit in Figuren stecken |
 | "Der Betonmann soll vielleicht in einem Video drin sein, nicht in allen, und immer unterschiedliche Sachen" | **Jede Folge bekommt etwas Neues.** Besondere Figuren und ihr Gag gelten nur für eine Folge. Keinen Dauerwitz daraus machen, außer der Nutzer wünscht es. Liste der verbrauchten Sachen: `serie-und-plan.md`, "Schon benutzt" |
-| "Die Storys sind immer zu kurz und dann nicht mehr witzig" | **Mehr Geschichte in die 45 Sekunden:** mindestens fünf Stationen, an jeder geht etwas Neues schief. Ideen nie nur als Witz plus Schluss zeigen, sondern gleich ganz erzählen. Regeln: `alltag.md`, "Genug Geschichte" |
+| "Die Storys sind immer zu kurz und dann nicht mehr witzig" | **Mehr Geschichte:** mindestens fünf Stationen, an jeder geht etwas Neues schief. Ideen nie nur als Witz plus Schluss zeigen, sondern gleich ganz erzählen. Regeln: `alltag.md`, "Genug Geschichte" |
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
@@ -40,7 +40,7 @@ Zurücknehmen: `git log --grep "Folge 11"`, dann `git revert <Nummer>`.
 - **Hintergrund-Gag (verbraucht, nicht wiederholen):** Eine Figur steht von der ersten Sekunde an regungslos da, niemand erklärt sie. In jeder Einstellung bewegen sich nur ihre Augen ein kleines Stück. Erst spät sagt sie leise einen Satz.
 - **Danach ein zweiter Gag ohne Worte:** Im letzten Bild steht sie plötzlich woanders (neben Bruno) und hält ihm die Packung hin. Das Monster klebt draußen am Fenster.
 - **Ein Satz bekommt ein Bild, das ihn beweist:** "Der Kühlschrank war teurer als du" zeigt das Preisschild am Fell (9,99) und dann das am Kühlschrank (999).
-- Die 25 bis 35 Sekunden galten nur für diese eine Folge. Danach hat der Nutzer wieder 45 Sekunden für alle festgelegt.
+- Die 25 bis 35 Sekunden galten nur für diese eine Folge. Jetzt gelten 60 bis 90 Sekunden.
 
 **Folge 10, "Mama"** (Nutzer schickt einen langen Auftrag: "Bruno Extreme Storytime Comedy"). Alles steht in `extrem-comedy.md`. Zurücknehmen: `git log --grep "Folge 10"`, dann `git revert <Nummer>`.
 
