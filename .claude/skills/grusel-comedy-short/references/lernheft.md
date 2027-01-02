@@ -19,7 +19,9 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "die ganze Zeit so rumstehen" war schlecht | In jeder Szene passiert etwas mit Körper oder Händen |
 | "Mund und so sollen sich gut bewegen" | Lippen aus Buchstaben und gemessener Lautstärke |
 | "er soll nicht schon voraus sagen, was passiert oder ob einer hinter ihm steht, sondern irgendwas anderes" | **Der Held verrät nichts.** Erst passiert es, dann Stille, dann ein Spruch über etwas anderes. Tabelle in `anfang.md` |
-| "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Überholt. **Neu: "1.30 min oder 1 min, kommt auf die Story an"**, also 60 bis 90 Sekunden |
+| "nur 45 Sekunden", später noch einmal: "erstmal nur so 45 Sekunden" | Zwischendurch "1.30 min oder 1 min". **Neu: 25 bis 45 Sekunden** |
+| Langer eigener Text: wie Bruno ist, wie die Videos sind ("reine Comedy und Sketch, kein Monster-Style", "Bruno redet so wenig wie möglich") | **Neueste und wichtigste Regeln: `bruno-sketch.md`** |
+| Nennt Sätze und Gags aus "Essen ist fertig!" als Muster (abgenommen, mit den Ohren gucken, Auflauf läuft weg, Hund gewinnt) | Diese Art Witz ist richtig. Gleiche Machart, aber jedes Mal neue Witze |
 | "nicht nur immer so Grusel Storys, sondern einfach normale Sachen, die passieren, wo er halt ist, wie er ist, frech und so" | **Alltag ist der Normalfall**, Grusel nur ab und zu. Regeln und Ideen: `alltag.md` |
 | "Monster meistens nicht so krass" | Gegner sind normale Leute oder Hunde |
 | "die sagen auch voll viele Beleidigungen" | Freche, harmlose Beleidigungen wegen Kleinkram |
@@ -52,7 +54,7 @@ Zurücknehmen: `git log --grep "Folge 11"`, dann `git revert <Nummer>`.
 - **Hintergrund-Gag (verbraucht, nicht wiederholen):** Eine Figur steht von der ersten Sekunde an regungslos da, niemand erklärt sie. In jeder Einstellung bewegen sich nur ihre Augen ein kleines Stück. Erst spät sagt sie leise einen Satz.
 - **Danach ein zweiter Gag ohne Worte:** Im letzten Bild steht sie plötzlich woanders (neben Bruno) und hält ihm die Packung hin. Das Monster klebt draußen am Fenster.
 - **Ein Satz bekommt ein Bild, das ihn beweist:** "Der Kühlschrank war teurer als du" zeigt das Preisschild am Fell (9,99) und dann das am Kühlschrank (999).
-- Die 25 bis 35 Sekunden galten nur für diese eine Folge. Jetzt gelten 60 bis 90 Sekunden.
+- Die 25 bis 35 Sekunden galten nur für diese eine Folge. Jetzt gelten 25 bis 45 Sekunden.
 
 **Folge 10, "Mama"** (Nutzer schickt einen langen Auftrag: "Bruno Extreme Storytime Comedy"). Alles steht in `extrem-comedy.md`. Zurücknehmen: `git log --grep "Folge 10"`, dann `git revert <Nummer>`.
 

@@ -60,7 +60,7 @@ Einmal Nein: andere Idee nehmen.
 |---|---|---|
 | 1. Idee | drei Sätze und die Bewertung am Ende | der Nutzer lacht oder sagt ja |
 | 2. Sechs Bilder | die wichtigsten Momente in voller Qualität, noch ohne Film | Bilder gefallen |
-| 3. Text | 25 bis 40 kurze Sätze, 60 bis 90 Sekunden | Checkliste in `SKILL.md` stimmt |
+| 3. Text | 10 bis 18 kurze Sätze, 25 bis 45 Sekunden | Checkliste in `SKILL.md` stimmt |
 | 4. Film | Bewegung, Ton, Schnitt | alle Prüfungen sauber |
 | 5. Merken | Lern-Heft ergänzen | |
 

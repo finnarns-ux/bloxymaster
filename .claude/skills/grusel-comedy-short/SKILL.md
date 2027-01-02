@@ -18,9 +18,11 @@ Die Vorbilder stammen vom Kanal @levrai_nox. Ihre Machart ist frei, ihre Figuren
 Mutter, Mr. Nighty und die anderen nicht auftreten lassen, keine Folge nacherzählen und keine Sprüche
 übernehmen. Zitate in den Referenzen zeigen nur, wie ein Muster funktioniert.
 
-**Standardfigur Bruno (14), der Nerd:** dicke Wuschelhaare, riesige runde Brille mit Klebeband, müde Augen, grüner Bademantel, rote Kopfhörer um den Hals, lila Hasen-Hausschuhe,
-immer eine Tasse Kakao mit der Aufschrift "NEIN.". Dazu gehören seine Mutter, vor der alle Angst haben, und Dackel Wurst. Will der Nutzer eine andere Figur, braucht sie
+**Standardfigur Bruno (14), der Nerd:** dicke Wuschelhaare, riesige runde Brille mit Klebeband, müde Augen, blauer Hoodie mit weißem π, rote Kopfhörer um den Hals. Dazu gehören seine Mutter, vor der alle Angst haben, und Dackel Wurst. Will der Nutzer eine andere Figur, braucht sie
 dieselben vier Dinge: eine einfache Kopfform, müde Augen, immer gleiche Kleidung, **eine Sache, die ihr heilig ist**.
+
+## Zuerst lesen: die neuesten Regeln
+**`references/bruno-sketch.md`** hat der Nutzer selbst so geschrieben: Bruno redet fast nichts und wird nie laut, nur Alltag, keine Monster, 25 bis 45 Sekunden. **Diese Seite gewinnt gegen alles andere hier.** Regeln zu Monstern, Beleidigungen in jedem zweiten Satz und Bademantel sind älter und gelten nur noch, wenn er es ausdrücklich will.
 
 ## Zuerst lesen: das Lern-Heft
 `references/lernheft.md` sammelt alles, was der Nutzer zum Stil gesagt hat, und was davon gilt, auf Probe ist oder verworfen wurde. **Vor jeder Folge lesen, nach jeder
@@ -48,9 +50,8 @@ Schickt der Nutzer neue Videos zum Studieren: `bash scripts/analyse_video.sh <vi
 Schnittliste und Tonspur. Alle Tafeln ansehen, das erste Bild einzeln und groß. Danach neue Erkenntnisse in die
 passende Referenz schreiben und dabei falsche alte Regeln berichtigen, statt nur anzuhängen.
 
-## Länge: 1 Minute bis 1:30
-Neuester Wunsch des Nutzers: **"1.30 min oder 1 min, kommt auf die Story an".** Die früheren 45 Sekunden gelten nicht mehr, die Storys waren ihm damit zu kurz und nicht mehr witzig.
-Rund **130 bis 210 gesprochene Wörter**. Die Länge kommt aus mehr Stationen (`references/alltag.md`, "Genug Geschichte"), nicht aus längeren Pausen. Trägt die Story nur eine Minute, bei einer Minute aufhören.
+## Länge: 25 bis 45 Sekunden
+Neuester Wunsch des Nutzers (davor galten 60 bis 90 Sekunden). Rund **50 bis 85 gesprochene Wörter**. Nennt er für eine Folge eine andere Länge, gilt die.
 
 ## Comedy zuerst: der entspannte Teenager
 Das wünscht sich der Nutzer am meisten. So sind die Vorbilder gebaut:
@@ -135,7 +136,7 @@ Brotdose), nicht über Blut. Ein Tritt darf wehtun wie im Zeichentrick (Stern, w
 Freche Schimpfwörter sind erwünscht, siehe oben.
 
 ## Checkliste
-- 60 bis 90 Sekunden, und keine Station ist Füllung?
+- 25 bis 45 Sekunden, Bruno höchstens zwei kurze Sätze pro Szene, klare Pointe?
 - Hat jede Szene ihren eigenen kleinen Witz? Kommt vor der Pointe eine Pause und danach Stille?
 - Gibt es Gegensätze, also mindestens einen Gelangweilten und einen Nervösen?
 - Ist der Gegner ein normaler Mensch oder ein Tier? Reden mindestens drei Figuren?

@@ -12,7 +12,9 @@ Bei Grusel nimmt die Welt den Horror ernst. Im Alltag gilt: **Die anderen machen
 5. **Der Gegner ist ein normaler Mensch mit einer Macke** und schlagfertig. Er darf auch mal gewinnen. Mama gewinnt immer.
 6. **Der Schluss dreht es um:** Bruno macht genau das, worüber er sich beschwert hat, oder der andere bekommt es zurück.
 
-## Genug Geschichte für 60 bis 90 Sekunden
+## Genug Geschichte
+**Neueste Länge: 25 bis 45 Sekunden** (`bruno-sketch.md`). Dann reichen vier bis fünf Stationen. Die Liste unten gilt für längere Folgen.
+
 Der Nutzer fand die Storys zu kurz und deshalb nicht witzig. Ein Spruch und ein Schluss reichen nicht.
 - **Mindestens sieben Stationen.** Alle 5 bis 8 Sekunden kommt ein neues Problem, und es entsteht aus dem letzten.
 - **Jede Station hat Aufbau, Spruch und Konter.** Der andere antwortet, und der Konter ist oft der bessere Witz ("Ich bin fertig. Mit den Nerven.").

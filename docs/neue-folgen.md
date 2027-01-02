@@ -325,3 +325,23 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Bruno:** Mama! Essen ist fertig!
 - **Mama:** Nur noch fünf Minuten!
 - **Bruno:** Verräter.
+
+## Folge 13: Das WLAN ist weg (Skript, Alltag, etwa 35 Sekunden)
+
+**Idee:** Das WLAN ist weg. Alle drehen durch, nur Bruno nicht. **Hinweis von Anfang an:** Das Körbchen vom Hund ist leer, und ein Kabel läuft aus dem Bild.
+
+| Bild | Text | Gesicht |
+|---|---|---|
+| Wohnzimmer. Bruno sitzt mit dem Handy auf dem Sofa, Papa schläft daneben. Das Körbchen ist leer, ein Kabel rutscht langsam aus dem Bild | **Mama:** Das WLAN ist weg! | Bruno guckt weiter aufs Handy |
+| Mama steht auf dem Tisch, hält den Laptop hoch und umklammert mit der anderen Hand die Gardinenstange | **Mama:** Ich hab einen Balken! | Mama strahlt |
+| Die Gardine kracht herunter und begräbt Mama | **Bruno:** Das ist die Gardinenstange. | tot |
+| Ein Arm kommt unter der Gardine hervor und zeigt zum Sofa | **Mama:** Hol Papa! | Bruno guckt nur zur Seite |
+| Papa, Augen zu, hebt einen Finger | **Papa:** Einfach mal aus- und wieder anmachen. | schläft |
+| Nah auf Bruno | **Bruno:** Dich? | tot |
+| Schwarzes Bild mit Schrift, dann: Lagerfeuer aus Fernsehzeitungen, Papa malt Strichmännchen an die Wand | **Erzähler:** Zehn Minuten später. | |
+| Mama liest mit Tränen in den Augen auf einer Flasche | **Mama:** So ein schönes Ende. | gerührt |
+| Bruno guckt auf die Flasche | **Bruno:** Das ist Shampoo. | tot |
+| Alle sitzen steif nebeneinander. Stille | **Papa:** Und? Wie läuft's im Kindergarten? | bemüht |
+| Bruno, lange Pause | **Bruno:** Ich bin vierzehn. | tot |
+| Bruno geht dem Kabel nach. Hinter dem Sofa: der Hund mit Decke, Router und Laptop. Er guckt eine Serie über Würste. Beide sehen sich an. Der Hund rückt ein Stück | **Mama:** Bruno! Hast du das WLAN gefunden? | Mama nur zu hören |
+| Bruno sitzt neben dem Hund unter der Decke, beide essen Chips | **Bruno:** Nö. | tot |
