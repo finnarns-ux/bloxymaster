@@ -23,7 +23,7 @@ def kurz(x,mx): # lange Pausen im Satz kürzen, Zeiten mitführen
     for q in te[1:]:
         f=300;r=np.linspace(0,1,f);o=np.concatenate([o[:-f],o[-f:]*(1-r)+q[:f]*r,q[f:]])
     return o,lambda t:t-sum(max(0,min(t,b)-a) for a,b in raus)
-TE={'n':1.06,'t':1.08,'f':1.06,'p':1.06}; LU={'n':.22,'t':.18,'f':.2,'p':.25}; HT={k:0 for k in 'ntfp'}; HI={} # Tonhöhe nie verstellen, Tempo höchstens 6 % ändern
+TE={'n':1.06,'t':1.08,'f':1.16,'p':1.15,'w':1.06}; LU={'n':.22,'t':.14,'f':.1,'p':.12,'w':.2}; HT={k:0 for k in 'ntfpw'}; HI={} # Tonhöhe nie verstellen, Tempo höchstens 6 % ändern
 NASE={'t':',highpass=f=150,equalizer=f=420:t=q:w=1:g=-3,equalizer=f=1350:t=q:w=1.1:g=5,equalizer=f=2900:t=q:w=0.9:g=8.5'} # Bruno näselt: Bereich 1 bis 4 kHz anheben
 def eine(z):
     i=z[0];f=f'v/{i}.wav';J=json.load(open(f'v/{i}.json'));al=J['al'];C=al['characters'];S=al['character_start_times_seconds'];En=al['character_end_times_seconds']

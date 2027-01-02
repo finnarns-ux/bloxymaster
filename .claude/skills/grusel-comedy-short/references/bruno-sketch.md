@@ -31,7 +31,7 @@ Der Nutzer fand 47 Wörter in 39 Sekunden zu wenig: "Da passiert zu wenig, zu we
 - Pausen nur direkt vor oder nach einer Pointe, höchstens eine Sekunde.
 
 ## Länge und Aufbau
-**25 bis 45 Sekunden**, bei viel Gerede bis etwa 60. Rund 3 Wörter pro Sekunde. Kurz heißt nicht dünn: Zu dünne Storys fand der Nutzer früher nicht witzig, also in jede Szene einen eigenen Witz.
+**25 bis 45 Sekunden**, bei viel Gerede bis etwa 70. Rund 3 Wörter pro Sekunde. Kurz heißt nicht dünn: Zu dünne Storys fand der Nutzer früher nicht witzig, also in jede Szene einen eigenen Witz.
 1. Bruno macht etwas Normales.
 2. Etwas stört oder geht schief.
 3. Zwei bis drei kurze Wortwechsel, Bruno antwortet trocken.

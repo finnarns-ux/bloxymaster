@@ -326,22 +326,31 @@ Bösewicht: die Zahnfee. Sie zahlt im Voraus und holt alle Zähne. Versteckter H
 - **Mama:** Nur noch fünf Minuten!
 - **Bruno:** Verräter.
 
-## Folge 13: Das WLAN ist weg (Alltag, 39 Sekunden, fertig gebaut: `kit3d/beispiel-wlan`)
+## Folge 13: Das WLAN ist weg (Alltag, Version 2, 69 Sekunden, fertig gebaut: `kit3d/beispiel-wlan`)
 
-**Idee:** Das WLAN ist weg. Alle drehen durch, nur Bruno nicht. **Hinweis von Anfang an:** Das Körbchen vom Hund ist leer, und ein Kabel läuft aus dem Bild.
+**Idee:** Das WLAN ist weg. Alle drehen durch, nur Bruno nicht. **Hinweis im ersten Bild:** Das Körbchen vom Hund ist leer, und ein Kabel rutscht weg. Version 1 hatte nur 47 Wörter und war dem Nutzer zu leer.
 
-| Bild | Text | Gesicht |
-|---|---|---|
-| Wohnzimmer. Bruno sitzt mit dem Handy auf dem Sofa, Papa schläft daneben. Das Körbchen ist leer, ein Kabel rutscht langsam aus dem Bild | **Mama:** Das WLAN ist weg! | Bruno guckt weiter aufs Handy |
-| Mama steht auf einem Stuhl, der auf einem Hocker steht, hält den Laptop hoch und umklammert mit der anderen Hand die Gardinenstange | **Mama:** Ich hab einen Balken! | Mama strahlt |
-| Nah auf Bruno. Danach gibt die Stange nach, Mama fällt mit ihr aus dem Bild | **Bruno:** Das ist die Gardinenstange. | tot |
-| Aus dem Gardinen-Haufen gucken nur Mamas Kopf und ein Arm. Sie winkt | **Mama:** Hol Papa! | Bruno guckt nur zur Seite |
-| Papa, Augen zu, hebt die Hand | **Papa:** Mach ihn mal aus und wieder an. | schläft |
-| Nah auf Bruno | **Bruno:** Dich? | tot |
-| Abend. Lagerfeuer aus Fernsehzeitungen, Papa malt mit Mayo Strichmännchen und ein WLAN-Zeichen an die Wand, Gardinen als Fell | **Erzähler:** Zehn Minuten später. | |
-| Mama liest mit Tränen in den Augen auf einer Flasche | **Mama:** So ein schönes Ende. | gerührt |
-| Bruno guckt auf die Flasche | **Bruno:** Das ist Shampoo. | tot |
-| Alle sitzen steif nebeneinander. Stille | **Papa:** Und? Wie läuft es im Kindergarten? | bemüht |
-| Bruno, lange Pause | **Bruno:** Ich bin vierzehn. | tot |
-| Bruno geht dem Kabel nach. Der Hund sitzt in einem Zelt aus Decken (Schild "PRIVAT", Fanclub-Plakat) mit Router und Laptop. Er guckt eine Serie über Würste. Beide sehen sich an. Der Hund rückt ein Stück | **Mama:** Bruno! Hast du das WLAN gefunden? | Mama nur zu hören |
-| Bruno sitzt neben dem Hund unter der Decke, beide essen Chips | **Bruno:** Nö. | tot |
+| Bild | Text |
+|---|---|
+| Wohnzimmer, Papa schläft, Kabel rutscht weg. WLAN-Balken fallen ab | **Mama (ruft):** Bruno! Das WLAN ist weg! |
+| Mama rennt mit dem Laptop ins Bild | **Mama:** Ich war mitten im Video! Der Mann wollte gerade den Kuchen anschneiden! |
+| Ganz nah, Tränen | **Mama:** Jetzt weiß ich nie, ob es Kirsche ist! **Bruno:** Es ist immer Kirsche. |
+| Mama auf Stuhl und Hocker, Laptop hoch | **Mama:** Warte! Hier oben! Ich hab einen Balken! |
+| Papas Zzz bleibt in der Luft stehen | **Mama:** Keiner atmet! |
+| Nah auf Bruno, dann kracht alles herunter | **Bruno:** Das ist die Gardinenstange. |
+| Nur Mamas Kopf und Arm gucken aus dem Haufen | **Mama:** Mir geht es gut! Hol Papa! Papa kann das! |
+| Papa, Augen zu | **Papa:** Mach ihn mal aus und wieder an. **Bruno:** Dich? |
+| Ein Auge geht auf, leerer Akku blinkt, Papa geht aus | **Papa:** Ich schlafe nicht. Ich bin im Energiesparmodus. |
+| Mama läuft mit Gardinen-Umhang und Handy herum | **Mama:** Sabine! Wir haben kein WLAN! Nein, keiner ist verletzt! |
+| Sie merkt, dass Bruno sie ansieht | **Mama:** Sabine, der Junge guckt mich an. In echt! |
+| Nacht, Papa tanzt ums Lagerfeuer, Hefte mit einer Fünf | **Erzähler:** Zehn Minuten ohne WLAN. **Papa:** Ich hab Feuer gemacht! Mit deinen Mathe-Hausaufgaben! |
+| Nah auf Bruno | **Bruno:** Danke. |
+| Papa vor seiner Wandmalerei | **Papa:** Das hier war das WLAN. Unsere Enkel sollen es wissen. |
+| Mama liest mit Tränen | **Mama:** Und dann gründlich ausspülen. So ein schönes Ende! **Bruno:** Das ist Shampoo. |
+| Alle steif auf dem Sofa | **Mama:** Wir könnten ja mal reden. **Papa:** Gute Idee! Wie läuft es im Kindergarten? **Bruno:** Ich bin vierzehn. |
+| Papa beugt sich vor | **Papa:** Vierzehn? Und seit wann hast du eine Brille? **Bruno:** Seit sechs Jahren. |
+| Zelt vom Hund, Serie mit sprechenden Würsten | **Wurst:** Rudi, ich muss dir etwas sagen. |
+| Der Hund rückt ein Stück | **Mama (ruft):** Bruno! Hast du das WLAN gefunden? Papa holt schon die Blockflöte! |
+| Bruno sitzt beim Hund und isst Chips | **Bruno:** Nö. |
+| Bildschirm | **Wurst:** Ich bin vegan. |
+| Beide hören auf zu kauen, gucken sich an, kauen weiter | |

@@ -65,7 +65,7 @@ def leg(Z,x,t,g,pan=0):
     x=x[:max(0,Z.shape[1]-k)]; Z[0,k:k+len(x)]+=x*g*np.cos((pan+1)*np.pi/4)*1.414; Z[1,k:k+len(x)]+=x*g*np.sin((pan+1)*np.pi/4)*1.414
 fehlt=sorted({n for _,n,_ in P['laute'] if n not in K}|{e[0] for L in K.values() for e in L if e[1] and not len(lade(e[0]))}); print('fehlt:',fehlt or 'nichts')
 # ---------- Stimmen ----------
-ST=np.zeros((2,N)); PAN={'n':0,'t':-.08,'f':.12,'p':.08}; VOL={'n':1,'t':1,'f':1,'p':.95}; LAUT={'f1':1.4,'f3':1.1,'t5':1.1,'t2':1.1}; FERN={'f1','f5'}
+ST=np.zeros((2,N)); PAN={'n':0,'t':-.08,'f':.12,'p':.08,'w':.05}; VOL={'n':1,'t':1,'f':1,'p':.95,'w':.95}; LAUT={'f1':1.3,'t8':1.1,'t3':1.1,'t4':1.1}; FERN={'f1','f11'}; TV={'w1','w2'}
 def stimme(i):
     w=wave.open(f'v/{i}_f.wav'); return np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
 def laut(x):
@@ -75,6 +75,7 @@ for i,t in P['stimmen']:
     x=stimme(i)
     if i in FERN: # ruft aus einem anderen Zimmer: dumpfer, mehr Raum
         y=filt(x,2600,180); d=int(.045*SR); y=np.concatenate([y,np.zeros(4*d)]); [y.__setitem__(slice(j*d,j*d+len(x)),y[j*d:j*d+len(x)]+.3**j*filt(x,1800,250)) for j in(1,2,3)]; x=y
+    if i in TV:x=filt(x,5200,420) # aus dem Laptop
     leg(ST,x*(.15/laut(x)),t,VOL[i[0]]*LAUT.get(i,1),PAN[i[0]])
 # ---------- Geräusche ----------
 GE=np.zeros((2,N)); letzte={}
@@ -83,12 +84,12 @@ for t,n,g in sorted(P['laute']):
     for e in K.get(n,[]):
         v,x=ton((e[0],e[1],e[2]*(1+.05*((c*7)%5-2)/2),*e[3:])); leg(GE,x,t+v/SR,g*.74,((c*37)%7-3)*.06)
 # ---------- Umgebung: Regen draußen laut, drinnen dumpf, im Bett noch leiser ----------
-UM=np.zeros((2,N)); sz=P['szenen']; sum_=filt(np.random.default_rng(3).normal(0,.02,N),180); nachtab=int(sz[8][0]*SR)
+UM=np.zeros((2,N)); sz=P['szenen']; sum_=filt(np.random.default_rng(3).normal(0,.02,N),180); nachtab=int(sz[14][0]*SR)
 def dauer_ton(f,tp):
     x=lade(f); x=np.concatenate([x[:-SR//2],x[-SR//2:]*np.linspace(1,0,SR//2)+x[:SR//2]*np.linspace(0,1,SR//2)]); return filt(np.tile(x,int(D/10)+2)[:N],tp)
 vo=dauer_ton(O+'forest-1.mp3',2600); gr=dauer_ton(O+'crickets-1.mp3',3200); k1=np.ones(N); k1[nachtab:]=0; k2=1-k1; gl=np.ones(8820)/8820; k1=np.convolve(k1,gl,'same'); k2=np.convolve(k2,gl,'same'); UM[0]=vo*k1*.22+gr*k2*.3+sum_*.8; UM[1]=np.roll(vo,911)*k1*.22+np.roll(gr,1503)*k2*.3+sum_*.8
 # ---------- Musik als Noten, gespielt vom Soundfont ----------
-BPM=126; B4=60/BPM; E=[]; prog={0:45,1:70,2:71,3:9,4:47,5:57,6:10,7:13,8:80,10:81,11:38,12:46,13:52,14:116,15:79} # Zupf-Streicher, Fagott, Klarinette, Glockenspiel, Pauke, Posaune, Spieluhr, Xylofon
+BPM=126; B4=60/BPM; E=[]; prog={0:45,1:70,2:71,3:9,4:47,5:57,6:10,7:13,8:74 if any(m=='floete' for _,_,m in P['musik']) else 80,10:81,11:38,12:46,13:52,14:116,15:79} # Zupf-Streicher, Fagott, Klarinette, Glockenspiel, Pauke, Posaune, Spieluhr, Xylofon
 def no(k,t,d,n,v):
     if 0<=t<D-.05 and not(k in(0,1,2,7) and t>D-.95 and not SCHL):E.append((t,0x90|k,n,v)); E.append((min(D-.02,t+d),0x80|k,n,0))
 SCHL=0; M=P['musik']; modus=lambda t:next((m for a,b,m in M if a<=t<b),'aus'); start=M[0][0]
@@ -121,6 +122,11 @@ for a,b,m in M:
             t=a+.03+j*.2; j%4 in(0,3) and no(14,t,.15,48 if j%4==0 else 55,104); j%2 and no(7,t,.05,65,34)
         for j,x in enumerate((69,72,74,72,69,67,69,None,69,72,76,74,72,69)):
             if x and a+.43+j*.2<b-.1:no(15,a+.43+j*.2,.19,x,88)
+    if m=='hektik': # Mama in Panik: schnelles Zupfen, Fagott hinterher
+        for j in range(int((b-a)/.155)):
+            t=a+.03+j*.155; no(0,t,.1,(50,62,65,62,49,61,64,61,48,60,63,60,49,61,64,67)[j%16],74); j%4==2 and no(1,t,.12,(38,37,36,37)[j//4%4],56); j%8==7 and no(11,t,.08,86,40)
+    if m=='floete': # Papa übt Blockflöte: Alle meine Entchen, schief
+        for j,(x,d) in enumerate(((72,.2),(74,.2),(76,.2),(78,.2),(79,.38),(80,.42))):no(8,a+.1+[0,.2,.4,.6,.8,1.2][j],d,x,96)
     if m=='schmalz': # Liebesfilm
         for j,x in enumerate((72,71,72,76,74,69,71,72,77,76)):
             if a+.05+j*.34<b-.1:no(6,a+.05+j*.34,.6,x,84)
@@ -164,7 +170,7 @@ for a,b,m in M:
     if m!='aus':huell[int(a*SR):int(b*SR)]=1
 g=np.ones(int(.12*SR))/int(.12*SR); MU*=np.convolve(huell,g,'same')
 # jeder Musikteil bekommt seine eigene Lautstärke (dB unter der Stimme), sonst verschwindet das Zupfen neben den Posaunen
-PEG={'engel':-19,'steinzeit':-17,'schmalz':-20,'an':-10,'leise':-15,'tick':-15,'drama':-8,'schlaf':-12,'schluss':-7,'spiel':-13,'sieg':-8,'werbung':-11,'drama2':-9}; gm=np.ones(N)
+PEG={'hektik':-23,'floete':-20,'engel':-19,'steinzeit':-17,'schmalz':-22,'an':-10,'leise':-15,'tick':-15,'drama':-8,'schlaf':-12,'schluss':-7,'spiel':-13,'sieg':-8,'werbung':-11,'drama2':-9}; gm=np.ones(N)
 def teilpegel(m):
     x=np.concatenate([MU[:,int(a*SR):int(b*SR)] for a,b,q in M if q==m],1); h=np.sqrt((x[:,:x.shape[1]//2205*2205].reshape(2,-1,2205)**2).mean((0,2))); h=h[h>.15*h.max()]; return np.sqrt((h**2).mean())
 for m in PEG:

@@ -32,7 +32,7 @@ Neu sind jedes Mal: die besondere Figur, der Gag im Hintergrund, der Trick und d
 | Mama | Küche bei Nacht | Grollo, Blobb, winzige Mama | Waschzettel am Fell | Salto mit Müslischale | alle in einem Bett |
 | Der Betonmann | Küche bei Nacht | Betonmann | steht die ganze Zeit da, nur die Augen bewegen sich | keiner | steht plötzlich neben Bruno, Monster am Fenster |
 | Essen ist fertig! | Zimmer, Küche am Tag, Wohnzimmer | Mama, Papa auf dem Sofa, laufender Auflauf | Kartoffel als Endgegner, Papa guckt mit den Ohren | Schälen in Turbo | drei Stunden später, Dackel hat das Level gewonnen |
-| Das WLAN ist weg | Wohnzimmer am Tag und bei Nacht, Deckenzelt | neue Mama, Papa, Hund mit Router | Mama auf dem Stuhl mit Laptop, Steinzeit nach zehn Minuten, Shampoo als Buch | keiner | Bruno hält zum Hund: "Nö." |
+| Das WLAN ist weg | Wohnzimmer am Tag und bei Nacht, Deckenzelt | neue Mama, Papa, Hund mit Router | Mama auf dem Stuhl mit Laptop, Anruf bei Sabine, Energiesparmodus, Steinzeit, Shampoo als Buch, Wurst-Serie | keiner | "Nö.", dann sagt die Wurst: "Ich bin vegan." |
 
 Schon doppelt benutzt und deshalb erst mal Pause: Küche bei Nacht, Grollo, Cornflakes, Preisschild, Salto. Die nächste Folge spielt woanders und hat einen anderen Gegner, außer der Nutzer wünscht es anders.
 

@@ -32,12 +32,12 @@ ausdrücklich darum gebeten: Alles, was er zum Stil schreibt, und jede Änderung
 | "mit den Stimmen machen wir nicht weiter, wir verbessern die Personen" | Brunos Stimme so lassen, Arbeit in Figuren stecken |
 | "Der Betonmann soll vielleicht in einem Video drin sein, nicht in allen, und immer unterschiedliche Sachen" | **Jede Folge bekommt etwas Neues.** Besondere Figuren und ihr Gag gelten nur für eine Folge. Keinen Dauerwitz daraus machen, außer der Nutzer wünscht es. Liste der verbrauchten Sachen: `serie-und-plan.md`, "Schon benutzt" |
 | "Die Storys sind immer zu kurz und dann nicht mehr witzig" | **Mehr Geschichte:** mindestens fünf Stationen, an jeder geht etwas Neues schief. Ideen nie nur als Witz plus Schluss zeigen, sondern gleich ganz erzählen. Regeln: `alltag.md`, "Genug Geschichte" |
-| "Da passiert zu wenig, zu wenig gesagt manchmal, mach es viel besser mit dem, was die sagen, die anderen sollen mehr reden" (zu Folge 13, Version 1) | **Die anderen reden viel, Bruno wenig.** Rund 130 bis 160 Wörter, davon Bruno höchstens 20. Keine stumme Szene länger als 2 Sekunden, etwa alle 2 Sekunden ein neues Bild. Genaue Regeln: `bruno-sketch.md`, "Viel Gerede, viel los" |
+| "Da passiert zu wenig, zu wenig gesagt manchmal, mach es viel besser mit dem, was die sagen, die anderen sollen mehr reden" (zu Folge 13, Version 1) | **Die anderen reden viel, Bruno wenig.** Rund 130 bis 160 Wörter pro Minute Film, davon Bruno höchstens 20. Keine stumme Szene länger als 2 Sekunden, etwa alle 2 Sekunden ein neues Bild. Genaue Regeln: `bruno-sketch.md`, "Viel Gerede, viel los" |
 | Lange Liste: Storytime, Kamera, Geräusche, Lippen, Räume | Steht in `storytime.md` |
 
 ## Auf Probe
 **Folge 13, Version 2** (Nutzer zu Version 1: "zu wenig passiert, zu wenig gesagt, die anderen sollen mehr reden"). Zurücknehmen: `git log --grep "Folge 13 Version 2"`, dann `git revert <Nummer>`.
-- **47 Wörter wurden rund 155.** Bruno hat davon nur 18. Mama jammert über ein Kuchenvideo, telefoniert mit Sabine und liest Shampoo vor. Papa redet im Schlaf und erklärt seine Kunst.
+- **47 Wörter wurden rund 160.** Bruno hat davon nur 20. Länge: 69 Sekunden. Mama jammert über ein Kuchenvideo, telefoniert mit Sabine und liest Shampoo vor. Papa redet im Schlaf und erklärt seine Kunst.
 - **Jede Figur hat ihre eigene Art Quatsch:** Mama macht aus Kleinkram ein Drama, Papa ist stolz auf Unsinn, Bruno verbessert mit einem Wort.
 - **Was gesagt wird, sieht man auch:** "Keiner atmet!" und sogar Papas Zzz bleibt in der Luft stehen. "Energiesparmodus" und über Papa blinkt ein leerer Akku. "Mathe-Hausaufgaben" und die Hefte mit der Fünf liegen im Feuer.
 - **Ein Grund für das letzte Wort:** Bruno sagt erst "Nö.", als die Serie gerade spannend ist. Danach kommt noch ein Witz obendrauf ("Ich bin vegan." sagt die Wurst).
