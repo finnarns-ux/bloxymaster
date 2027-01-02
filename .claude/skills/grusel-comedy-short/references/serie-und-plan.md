@@ -17,6 +17,20 @@ Damit dreht sich das Gruselhaus um: Nicht der Gast ist das Problem für das Haus
 5. **Die Bewertung:** ein Stern, drei kurze Sätze, der letzte trifft.
 6. **Das Regal:** Im Flur steht ein Regal mit allen geklauten Sachen. Jede Folge steht eine mehr darin. Wer alles kennt, sucht danach.
 
+## Jede Folge etwas Neues
+Wunsch des Nutzers: nicht dieselbe Sache in allen Videos, sondern **immer unterschiedliche**. Fest bleibt nur Bruno mit seiner Art und der Look.
+Neu sind jedes Mal: die besondere Figur, der Gag im Hintergrund, der Trick und der Schluss. Auch Ort und Essen möglichst wechseln. Vor jedem Skript in diese Liste schauen und danach ergänzen.
+
+**Schon benutzt**
+| Folge | Ort | Besondere Figur | Gag | Trick | Schluss |
+|---|---|---|---|---|---|
+| Ein Stern. | Flur, Küche | Einbrecher mit langen Haaren | Dackel klaut die Haare | siehe Folge | schlechte Bewertung |
+| Geisterbahn | Geisterbahn | Graf, Hexe, Mumie | Schulnoten, Preisschild am Grafen | Salto im Wagen | Bruno arbeitet dort |
+| Mama | Küche bei Nacht | Grollo, Blobb, winzige Mama | Waschzettel am Fell | Salto mit Müslischale | alle in einem Bett |
+| Der Betonmann | Küche bei Nacht | Betonmann | steht die ganze Zeit da, nur die Augen bewegen sich | keiner | steht plötzlich neben Bruno, Monster am Fenster |
+
+Küche bei Nacht und Grollo kamen zweimal hintereinander. Die nächste Folge spielt woanders und hat einen anderen Gegner, außer der Nutzer wünscht es anders.
+
 ## Erste Staffel
 | Nr | Gast | Er will | Bruno isst | Wurst klaut | Bewertung |
 |---|---|---|---|---|---|
